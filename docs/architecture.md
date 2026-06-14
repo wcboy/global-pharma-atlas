@@ -8,6 +8,46 @@ lifecycle is documented in `docs/deployment.md` and controlled by `ops/`.
 Within `src/bot003/` itself there is no internal LLM, no Telegram bot, and no
 autonomous agent loop.
 
+## Repository layout
+
+This is a single-repo monorepo. One detail surprises newcomers: **bot003 lives at the
+repository root** (`src/bot003/`, `tests/`, `ops/`, `scripts/`, `data/`), while the other
+four modules live under `backend/`. This is deliberate, not disorganization — bot003 is
+both *a* module and *the* umbrella project. It owns the data lake (`data/`), the
+full-stack lifecycle (`ops/`), and the read-only query layer the dashboard actually talks
+to; the other four are services it composes.
+
+```
+global-pharma-atlas/
+├── src/bot003/         # bot003 core — the umbrella module (query + viz + MCP + Flask)
+├── web/                # React shell (consumes bot003, embeds bot050/bot100)
+├── ops/                # full-stack lifecycle scripts (start/stop/health/restart)
+├── data/               # the data lake (gitignored; ~100 GB, not shipped)
+├── tests/              # bot003 core tests
+├── docs/               # architecture, API, deployment, specs
+└── backend/
+    ├── bot001/         # scrapers + raw→washed ETL
+    ├── bot002/         # entity resolution + DuckDB warehouse builder
+    ├── bot050/         # policy stakeholder-graph service (FastAPI)
+    └── bot100/         # policy-research agent (chat/tool server)
+```
+
+### Module map
+
+| Codename | Role | Path | Port | Install |
+|---|---|---|---|---|
+| bot001 | Scrapers + raw→washed ETL | `backend/bot001/` | — (MCP stdio) | `requirements.txt` |
+| bot002 | Entity resolution + warehouse build | `backend/bot002/` | — (MCP stdio) | `pyproject.toml` |
+| bot003 | Read-only query + viz core | `src/bot003/` (repo root) | 5001 (Flask) | `pyproject.toml` |
+| bot050 | Policy stakeholder graph | `backend/bot050/` | 8050 (FastAPI) | `pyproject.toml` |
+| bot100 | Policy-research agent | `backend/bot100/` | 8100 (chat server) | `pyproject.toml` |
+| web | React 19 + Vite shell | `web/` | 5173 (Vite) | `npm` |
+
+The `bot0NN` names are historical internal codenames; the public module names in the
+[README module table](../README.md#whats-included) map one-to-one onto them. Renaming the
+directories would churn load-bearing import paths and configuration, so the codenames stay
+and this table is the canonical mapping.
+
 ## System overview
 
 ```
