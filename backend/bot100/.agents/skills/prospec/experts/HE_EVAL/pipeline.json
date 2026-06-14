@@ -1,0 +1,158 @@
+{
+  "expert": "HE_EVAL",
+  "version": "1.1",
+  "full_name": "Expert on Health Economic Evaluation",
+  "description": "卫生经济学评价路径。覆盖决策树/Markov模型构建、参数整理、BIA测算、敏感性分析、长期情景模拟到CHEERS合规报告的全流程。",
+  "methodology": "Decision Tree / Markov Model + Budget Impact Analysis + Probabilistic Sensitivity Analysis",
+
+  "pre_create": {
+    "enabled": false
+  },
+
+  "circuit_breaker": {
+    "max_retries_default": 3,
+    "escalation_channel": "omni_channel",
+    "escalation_message_template": "🚨 ProSpec Circuit Breaker: Stage [{stage_id}] 在第 {retry_count} 次重试后持续 FAIL。\n原因: {last_eval_summary}\n状态已切换为 blocked_needs_human，请人工介入。"
+  },
+
+  "stages": [
+    {
+      "id": "S1_LITERATURE",
+      "name": "文献综述与研究设计",
+      "description": "检索卫生经济学评价文献,确定评价框架、模型类型、比较方案",
+      "skills": ["deep_research"],
+      "gate_type": "user_approval",
+      "depends_on": [],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "literature_review.md", "description": "CEA/CUA/BIA文献综述"},
+        {"file": "study_design.json", "description": "研究设计(模型类型/比较方案/视角)"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S2_MODEL_CONSTRUCTION",
+      "name": "决策模型构建",
+      "description": "构建决策树或Markov模型,定义健康状态、转移概率、周期长度",
+      "skills": ["doc_processing"],
+      "gate_type": "user_approval",
+      "depends_on": ["S1_LITERATURE"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "model_structure.md", "description": "模型结构说明(含状态转移图)"},
+        {"file": "model_code.py", "description": "可执行的模型代码"},
+        {"file": "state_transitions.json", "description": "状态转移概率矩阵"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S3_PARAMETERS",
+      "name": "参数整理与数据准备",
+      "description": "从文献/数据库整理模型参数(成本/效用/转移概率/折现率)",
+      "skills": ["web_scraping", "pdf_extraction", "doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S2_MODEL_CONSTRUCTION"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "parameter_table.csv", "description": "完整参数表(值/分布/来源/CI)"},
+        {"file": "data_sources.md", "description": "数据来源说明"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S4_BIA",
+      "name": "预算影响分析",
+      "description": "测算政策变化对医保基金的3-5年预算影响",
+      "skills": ["its_analysis", "doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S3_PARAMETERS"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "bia_results.csv", "description": "年度预算影响测算表"},
+        {"file": "bia_report.md", "description": "BIA分析报告"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S5_SENSITIVITY",
+      "name": "敏感性分析",
+      "description": "单因素/多因素/概率敏感性分析(PSA),含龙卷风图和CEAC",
+      "skills": ["its_analysis"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S4_BIA"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": true,
+      "deliverables": [
+        {"file": "sensitivity_results.csv", "description": "敏感性分析结果表"},
+        {"file": "tornado_plot.png", "description": "龙卷风图(单因素)"},
+        {"file": "scatter_plot.png", "description": "CE平面散点图(PSA)"},
+        {"file": "ceac.png", "description": "成本效果可接受性曲线"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S6_SCENARIO",
+      "name": "长期情景模拟",
+      "description": "多情景对比(乐观/基准/悲观+政策变体)的长期模拟",
+      "skills": ["its_analysis", "doc_processing"],
+      "gate_type": "user_approval",
+      "depends_on": ["S5_SENSITIVITY"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "scenario_results.csv", "description": "多情景模拟结果"},
+        {"file": "scenario_comparison.png", "description": "情景对比图"},
+        {"file": "scenario_report.md", "description": "情景分析报告"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S7_REPORT",
+      "name": "卫生经济学评价报告",
+      "description": "按CHEERS 2022清单汇总为完整卫生经济学评价报告",
+      "skills": ["deep_research"],
+      "gate_type": "user_approval",
+      "depends_on": ["S5_SENSITIVITY", "S6_SCENARIO"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "final_report.md", "description": "完整卫生经济学评价报告"},
+        {"file": "cheers_checklist.md", "description": "CHEERS 2022合规清单"},
+        {"file": "appendix/", "description": "附录(参数表/代码/敏感性详表)"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "project": "bot100-claw-refactor",
+  "expert": "ARCHITECTURE_PORTING",
+  "version": "2.0",
+  "created": "2026-04-01",
+  "revised": "2026-04-01",
+  "revision_note": "Plan revised after deep review: claw-code as reference only, dual-executor architecture with per-action granularity",
+  "stages": [
+    {
+      "id": "S1_DESIGN_EXTRACT",
+      "name": "Design Principles & Tool Inventory",
+      "status": "done",
+      "passes": false,
+      "sprint_contract": null,
+      "eval_score": null,
+      "gate_type": "auto_advance",
+      "deliverables": [
+        "src/harness/DESIGN.md",
+        "src/harness/tool_inventory.json"
+      ]
+    },
+    {
+      "id": "S2_CORE_HARNESS",
+      "name": "Build HarnessRuntime + ToolRegistry + Dual Executors + SessionStore",
+      "status": "done",
+      "passes": false,
+      "sprint_contract": null,
+      "eval_score": null,
+      "gate_type": "auto_advance",
+      "depends_on": ["S1_DESIGN_EXTRACT"],
+      "deliverables": [
+        "src/harness/runtime.py",
+        "src/harness/registry.py",
+        "src/harness/executors.py",
+        "src/harness/session_store.py"
+      ]
+    },
+    {
+      "id": "S3_TOOL_MIGRATION",
+      "name": "Convert _action_* handlers to BaseTool subclasses",
+      "status": "done",
+      "passes": false,
+      "sprint_contract": null,
+      "eval_score": null,
+      "gate_type": "auto_advance",
+      "depends_on": ["S2_CORE_HARNESS"],
+      "deliverables": [
+        "src/harness/tools.py",
+        "src/harness/tools/"
+      ]
+    },
+    {
+      "id": "S4_INTEGRATION",
+      "name": "Wire ContextRouter + OmniNotifier into Harness",
+      "status": "done",
+      "passes": false,
+      "sprint_contract": null,
+      "eval_score": null,
+      "gate_type": "user_approval",
+      "depends_on": ["S3_TOOL_MIGRATION"],
+      "deliverables": [
+        "src/harness/integration.py"
+      ]
+    },
+    {
+      "id": "S5_DAEMON_REPLACEMENT",
+      "name": "Replace TicketConsumer with HarnessRuntime",
+      "status": "done",
+      "passes": false,
+      "sprint_contract": null,
+      "eval_score": null,
+      "gate_type": "user_approval",
+      "depends_on": ["S4_INTEGRATION"],
+      "deliverables": [
+        "worker_daemon.py"
+      ]
+    }
+  ]
+}

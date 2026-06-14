@@ -1,0 +1,121 @@
+{
+  "project_id": "ievbp-dental-implant-v2",
+  "stage": "S1_SCRAPING",
+  "started_at": "2026-04-08T10:00:00Z",
+  "last_updated": "2026-04-08T22:36:01Z",
+  "status": "completed_batch_1",
+  "config": {
+    "batch_size": 6,
+    "max_concurrent_crawl": 5,
+    "inter_request_delay_sec": 3,
+    "llm_mode": "serial_within_batch",
+    "llm_provider": "modelarts_maas",
+    "llm_model": "deepseek-v3.2"
+  },
+  "batches": {
+    "1": {
+      "provinces": [
+        "beijing",
+        "tianjin",
+        "hebei",
+        "shanxi",
+        "neimenggu",
+        "liaoning"
+      ],
+      "status": "completed",
+      "started_at": "2026-04-08T22:35:29Z",
+      "completed_at": "2026-04-08T22:36:01Z",
+      "success_count": 6,
+      "failure_count": 0
+    },
+    "2": {
+      "provinces": [
+        "jilin",
+        "heilongjiang",
+        "shanghai",
+        "jiangsu",
+        "zhejiang",
+        "anhui"
+      ],
+      "status": "pending",
+      "started_at": null,
+      "completed_at": null,
+      "success_count": 0,
+      "failure_count": 0
+    },
+    "3": {
+      "provinces": [
+        "fujian",
+        "jiangxi",
+        "shandong",
+        "henan",
+        "hubei",
+        "hunan"
+      ],
+      "status": "pending",
+      "started_at": null,
+      "completed_at": null,
+      "success_count": 0,
+      "failure_count": 0
+    },
+    "4": {
+      "provinces": [
+        "guangdong",
+        "guangxi",
+        "hainan",
+        "chongqing",
+        "sichuan",
+        "guizhou"
+      ],
+      "status": "pending",
+      "started_at": null,
+      "completed_at": null,
+      "success_count": 0,
+      "failure_count": 0
+    },
+    "5": {
+      "provinces": [
+        "yunnan",
+        "xizang",
+        "shaanxi",
+        "gansu",
+        "qinghai",
+        "ningxia"
+      ],
+      "status": "pending",
+      "started_at": null,
+      "completed_at": null,
+      "success_count": 0,
+      "failure_count": 0
+    },
+    "6": {
+      "provinces": [
+        "xinjiang",
+        "xinjiang_bingtuan"
+      ],
+      "status": "pending",
+      "started_at": null,
+      "completed_at": null,
+      "success_count": 0,
+      "failure_count": 0
+    }
+  },
+  "overall_stats": {
+    "total_provinces": 32,
+    "completed_provinces": 6,
+    "failed_provinces": 0,
+    "pending_provinces": 26,
+    "completion_rate": 1.0
+  },
+  "url_tracking": {
+    "downloaded_urls": [],
+    "queries_completed": {},
+    "last_page": 0,
+    "stats": {
+      "ok": 0,
+      "dedup": 0,
+      "fail": 0
+    }
+  },
+  "notes": "S1_SCRAPING 已初始化，等待 E2 Collector 启动。使用 start_s1_scraping.py 启动批次爬取。"
+}

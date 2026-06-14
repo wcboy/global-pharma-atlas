@@ -1,0 +1,490 @@
+{
+  "expert": "IEVBP",
+  "version": "4.2",
+  "pipeline_version": "4.2",
+  "full_name": "Expert Council on the Implementation Effects of Volume-Based Procurement Policies",
+  "description": "v4.2 Expert Council 架构: 5 子专家混合执行 + 时序政策状态机 (S3.5) + 多干预点 ITS 默认 + E5 语义审查。修复 v4.1 静态全时回溯打标导致的 β₂ 符号翻转问题。",
+  "methodology": "Interrupted Time Series (ITS) — Multi-Intervention Segmented Linear Regression",
+  "model_formula_single": "Y_t = β₀ + β₁·T + β₂·X_t + β₃·(T·X_t) + ε_t",
+  "model_formula_multi": "Y_t = β₀ + β₁·T + Σᵢ (β₂ᵢ·X_{i,t} + β₃ᵢ·(T - T₀ᵢ)·X_{i,t}) + ε_t  — 默认使用，单干预降级需显式声明 single_intervention_justification",
+  "read_methodology_reference": {
+    "framework": "READ (Ready materials / Extract data / Analyse data / Distil findings)",
+    "source": "Dalglish S L, Khalid H, McMahon S A. Document analysis in health policy research: the READ approach. Health Policy and Planning, 2020, 35(10): 1424-1431. DOI: 10.1093/heapol/czaa064.",
+    "local_alignment_doc": "principles/read_alignment.md",
+    "thesis_back_reference": "../../../../../../05_Drafts/chapters_v4/chapter_5_case_implementation.md §5.1.4",
+    "note": "READ 不是 IEVBP 的原创原则，仅为 pipeline 引用并工程化的方法学传统。每个 stage 通过 read_phase 字段声明其在 READ 四步中的位置；E5 Supervisor 通过 criteria.json :: E5-K7..K10 横向验收方法学合规性。"
+  },
+  "version_dispatch": {
+    "note": "harness.json 可通过 pipeline_version 字段选择行为。未声明则默认 4.2。4.1 行为仅在 harness 显式 pipeline_version=\"4.1\" 时启用（向下兼容）。",
+    "default": "4.2",
+    "supported": ["4.1", "4.2"]
+  },
+
+  "pre_create": {
+    "enabled": true,
+    "agent": "E1_strategist",
+    "execution_mode": "role_switch",
+    "rounds": 5,
+    "output": "requirement_analysis.md",
+    "trigger_timing": "before_prospec_create",
+    "interruption_policy": {
+      "on_user_interrupt": "discard_progress",
+      "resume_allowed": false,
+      "notification": "需求分析对话已中断，下次需重新开始。"
+    }
+  },
+
+  "council": {
+    "architecture": "hybrid",
+    "description": "E1/E3/E4 为角色切换 (Role-Switch)，E2/E5 为真裂变 (True Fission)",
+    "members": {
+      "E1_strategist": {
+        "execution": "role_switch",
+        "stages": ["S0_SCOPE_CONFIRMATION"],
+        "definition": "council/E1_strategist.md"
+      },
+      "E2_collector": {
+        "execution": "true_fission",
+        "stages": ["S1_SCRAPING", "S2_CLEANING", "S3_LLM_EXTRACTION"],
+        "definition": "council/E2_collector.md",
+        "fission_config": {
+          "type": "province_batch",
+          "batch_size": 6,
+          "max_concurrent_crawl": 5,
+          "inter_request_delay_sec": 3,
+          "llm_mode": "serial_within_batch",
+          "llm_provider": "modelarts_maas",
+          "llm_model": "deepseek-v3.2",
+          "llm_max_tokens": 4096,
+          "llm_temperature": 0.05,
+          "content_truncation_chars": 20000,
+          "worker_script": "scripts/province_worker.py"
+        }
+      },
+      "E3_data_architect": {
+        "execution": "role_switch",
+        "stages": ["S4_DATABASE_CONSTRUCTION"],
+        "definition": "council/E3_data_architect.md"
+      },
+      "E4_analyst": {
+        "execution": "role_switch",
+        "stages": ["S5_ITS_MODELING", "S6_VISUALIZATION", "S7_REPORT"],
+        "definition": "council/E4_analyst.md"
+      },
+      "E5_supervisor": {
+        "execution": "true_fission",
+        "stages": ["*"],
+        "definition": "council/E5_supervisor.md",
+        "knowledge_injection": [
+          "knowledge/LEARNINGS.md",
+          "knowledge/ERRORS.md",
+          "knowledge/failure_logs.json",
+          "knowledge/cleaning_playbook.md"
+        ],
+        "intervention_modes": {
+          "pre_brief": {"type": "advisory", "triggers_before": "stage_start"},
+          "mid_check": {"type": "advisory_to_blocking", "triggers_after": "batch_complete", "escalation_threshold": "batch_json_parse_failure_rate > 0.5"},
+          "post_review": {"type": "blocking", "triggers_after": "stage_complete"}
+        }
+      }
+    }
+  },
+
+  "_v4_changelog": [
+    "BREAKING: EXPERT.md 升级为 Expert Council Charter",
+    "added: council/ 目录，含 5 个子专家定义文件",
+    "added: council.members 到 pipeline.json, 每个 Stage 指定 council_owner",
+    "added: supervisor_hooks 到每个 Stage, 定义 E5 的介入时机",
+    "added: fission_config 到 S1/S2/S3, 定义 E2 的省份级并行参数",
+    "modified: Evaluator 升级为 E5 Supervisor (knowledge-aware)",
+    "preserved: 所有 v3 stage definitions, deliverables, criteria 保持不变"
+  ],
+
+  "_v4_2_changelog": [
+    "🔴 P1: added S3.5_POLICY_TIMELINE stage — 时序政策状态机，产出 policy_events.json 替代 v4.1 静态 source_class 打标 (修复瑞舒中选仿制 DDDs β₂ 符号翻转)",
+    "🔴 P2: S5_ITS_MODELING 新增 intervention_points[] 数组字段，多干预点成为默认；单干预降级需显式声明 single_intervention_justification",
+    "🔴 P3: E5 post_review 新增 K6 temporal_validity 语义审查 (见 criteria.json E5_supervisor_dimensions)",
+    "🟡 P4: S7_REPORT 新增 hac_disclosure_gate — lost_significance 条目必须在 final_report 中命中关键词，否则 FAIL",
+    "🟡 P5: S0 deliverables 新增 hypothesis_table.csv，每条 H-positive 必须配 H-null + ≥1 条 direction-agnostic",
+    "🟡 P6: criteria.json S5 golden_master 升级为三层 (paper / arithmetic_identities / domain_facts)",
+    "🟡 P7: S3 即使 SKIP LLM 也强制跑 scripts/policy_facts_crosscheck.py，错配率>1% 触发 mid_check escalation",
+    "evidence: projects/statin-vbp-its-replication/data/appendix/golden_master_comparison.md (2026-04-22)"
+  ],
+
+  "_read_internalization_changelog": [
+    "added (2026-05-14): read_methodology_reference top-level block — 引用 Dalglish 2020 + principles/read_alignment.md",
+    "added (2026-05-14): 9 stages 各加 read_phase 字段 (S0/S1/S2→R, S3/S3.5→E, S4/S5/S6→A, S7→D) + read_phase_note 一行说明",
+    "added (2026-05-14): criteria.json :: E5_supervisor_dimensions.checks 新增 K7-K10 (R/E/A/D Compliance) 由 E5 post_review 横向验收",
+    "added (2026-05-14): council/E{1..5}_*.md 各加 §1.x 'READ 方法学职责' 声明",
+    "thesis_sync (2026-05-14): 05_Drafts/chapters_v4/chapter_5_case_implementation.md §5.1.4 同步回写 IEVBP × READ 映射小节",
+    "scope_exclusion: 不写 scripts/e5_checks/check_k{7..10}_*.py 自动化脚本 (本次决议: 语义型方法学合规依赖 E5 prompt 文档+主观判断, 自动化易过拟合到形式检查)",
+    "attribution: READ 不是 IEVBP 原创原则; 来源 Dalglish S L, Khalid H, McMahon S A (2020), Health Policy and Planning, 35(10):1424-1431"
+  ],
+
+  "circuit_breaker": {
+    "max_retries_default": 3,
+    "escalation_channel": "omni_channel",
+    "escalation_message_template": "🚨 ProSpec Circuit Breaker: Stage [{stage_id}] 在第 {retry_count} 次重试后持续 FAIL。\n原因: {last_eval_summary}\n状态已切换为 blocked_needs_human，请人工介入。"
+  },
+
+  "stages": [
+    {
+      "id": "S0_SCOPE_CONFIRMATION",
+      "name": "政策研判与范围确认",
+      "phase": 1,
+      "read_phase": "R",
+      "read_phase_note": "READ-R: Ready materials — 入选/排除标准 + 假设三类制定 (Dalglish 2020 §READ-R; principles/read_alignment.md §3.1)",
+      "council_owner": "E1_strategist",
+      "description": "学习政策背景，确认集采类型(国家/省际联盟)、覆盖省份、时间范围、关键词组合。生成范围确认报告，等待用户审批。",
+      "skills": ["deep_research", "web_scraping"],
+      "gate_type": "user_approval",
+      "depends_on": [],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {
+        "pre_brief": true,
+        "mid_check": false,
+        "post_review": true
+      },
+      "deliverables": [
+        {"file": "scope_report.md", "description": "政策范围确认报告（含建议搜索关键词和排除项）"},
+        {"file": "region_list.json", "description": "确认的目标省份/地区列表"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S1_SCRAPING",
+      "name": "政策文件爬取",
+      "phase": 2,
+      "read_phase": "R",
+      "read_phase_note": "READ-R: Ready materials — 原始材料收集 + source_type 四级分类 (Dalglish 2020 §READ-R; principles/read_alignment.md §3.1)",
+      "council_owner": "E2_collector",
+      "description": "按确认的搜索范围逐省抓取政策原文(HTML/PDF)，通过MinerU解析为Markdown，附件自动下载。支持省份级批次并行。",
+      "skills": ["web_scraping", "policy_scraping", "mineru_parser", "chrome_cdp_bridge"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S0_SCOPE_CONFIRMATION"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {
+        "pre_brief": true,
+        "mid_check": true,
+        "mid_check_interval": 1,
+        "post_review": true
+      },
+      "scraping_priority": [
+        "1. 省级医保局官网 (HTML) → MinerU → .md",
+        "2. 国务院/国家医保局官网 (HTML) → MinerU",
+        "3. 政府采购平台 (SPA) → Playwright + CDP",
+        "4. PDF 附件 → pdfplumber / MinerU PDF 模式",
+        "5. 扫描版PDF → MinerU OCR 模式 [F007]"
+      ],
+      "deliverables": [
+        {"file": "data/raw/{province}/{province}.md", "description": "每省一个政策原文 Markdown"},
+        {"file": "scrape_progress.json", "description": "爬取进度追踪器 (可恢复)"},
+        {"file": "scrape_log.json", "description": "爬取日志 (URL/status/fallback 记录)"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S2_CLEANING",
+      "name": "HTML 清洗与文本标准化",
+      "phase": 2,
+      "read_phase": "R",
+      "read_phase_note": "READ-R: Ready materials — 材料标准化, 清洗规则前置定义 (cleaning_playbook.md 引用一致, principles/read_alignment.md §3.1)",
+      "council_owner": "E2_collector",
+      "description": "对爬取的.md文件进行二次清洗：HTML残留删除、table转pipe-table、去广告、去导航栏、标准化段落",
+      "skills": ["doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S1_SCRAPING"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {
+        "pre_brief": false,
+        "mid_check": false,
+        "post_review": true
+      },
+      "cleaning_rules": [
+        "HTML <table> → Markdown pipe-table（禁止直接删除表格）",
+        "<div>, <span>, <script>, <style> → 删除",
+        "重复空行 → 单空行",
+        "网页导航/面包屑/版权声明/Cookie横幅 → 删除",
+        "保留政策正文段落结构"
+      ],
+      "deliverables": [
+        {"file": "data/raw/{province}/{province}.md", "description": "清洗后的Markdown (覆写原文, git追踪)"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S3_LLM_EXTRACTION",
+      "name": "LLM 驱动的结构化字段提取",
+      "phase": 2,
+      "read_phase": "E",
+      "read_phase_note": "READ-E: Extract data — codebook (extraction_schema.json) 事前 frozen + 逐字段证据追溯 + policy_facts 交叉验证 (Dalglish 2020 §READ-E; principles/read_alignment.md §3.2)",
+      "council_owner": "E2_collector",
+      "description": "使用 LLM 从清洗后政策文本提取结构化 JSON。指标库动态生成，不硬编码。包含搜索补全 fallback。",
+      "skills": ["pdf_extraction", "doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S2_CLEANING"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {
+        "pre_brief": true,
+        "mid_check": true,
+        "mid_check_interval": 1,
+        "post_review": true
+      },
+      "extraction_architecture": {
+        "schema_generation": "Agent 阅读 3-5 省样本后提出提取维度 → 用户确认 → 固化为 extraction_schema.json",
+        "prompt_design": "使用 __PLACEHOLDER__ 占位符（非 {}），明确区分易混淆字段",
+        "dual_track": {
+          "path_a": "LLM API 逐次调用 (deepseek-v3.2 via ModelArts MaaS, 串行)",
+          "path_b": "Province Worker batch (asyncio 并行爬取 + 串行 LLM)"
+        },
+        "search_fallback": {
+          "trigger": "核心字段(文号/执行日期)提取为空 OR file_size < 2KB (source_gap)",
+          "action": "search_completer.py 4-stage pipeline",
+          "max_attempts": 2,
+          "on_final_fail": "标记 needs_manual_review"
+        },
+        "search_completer": {
+          "script": "scripts/search_completer.py",
+          "stage_id": "S3.5",
+          "description": "搜索增强补全：Gap Detection → Search Completion → Dual Validation → Merge",
+          "provider": "lemon_api",
+          "model": "gemini-2.5-flash-preview-04-17",
+          "endpoint": "https://new.lemonapi.site/v1/chat/completions",
+          "api_key_env": "LEMON_API_KEY",
+          "temperature": 0.1,
+          "max_tokens": 2048,
+          "inter_request_delay_sec": 3,
+          "gap_classification": {
+            "source_gap": "file_size < 2000B → 文档过薄，搜索省级原文",
+            "extraction_gap": "file_size >= 2000B 且字段空 → LLM漏提(非搜索目标)",
+            "search_candidate": "在 SEARCH_PRIORITY_FIELDS 中且值为空",
+            "policy_absent": "prepayment/surplus_retention/reimbursement → 政策设计缺失"
+          },
+          "dual_validation": {
+            "golden_master": "policy_extract_v2.json",
+            "confidence_levels": {
+              "high": "Golden Master 匹配 → 自动合入",
+              "low": "仅搜索结果, 无锚点 → 合入但标记 source_type:search_grounded",
+              "conflict": "与 Golden Master 不一致 → 禁止合入, 隔离至 completion_conflicts.json"
+            },
+            "authority_check": "province ↔ issuing_authority 一致性 (ERR-009)"
+          },
+          "outputs": {
+            "completed_dataset": "policy_fields_completed.json",
+            "conflict_isolation": "completion_conflicts.json",
+            "report": "completion_report.md"
+          },
+          "references": ["ERR-011", "ERR-012", "LRN-013", "LRN-014"]
+        }
+      },
+      "deliverables": [
+        {"file": "policy_fields.json", "description": "结构化提取结果 (嵌套 JSON)"},
+        {"file": "policy_fields.csv", "description": "CSV 副本 (UTF-8 BOM, Excel 兼容)"},
+        {"file": "extraction_schema.json", "description": "本项目的提取维度定义"},
+        {"file": "extraction_coverage.md", "description": "覆盖率矩阵 (维度×省份)"},
+        {"file": "policy_fields_completed.json", "description": "搜索补全后的完整数据集"},
+        {"file": "completion_conflicts.json", "description": "补全冲突隔离 (待人工审阅)"},
+        {"file": "completion_report.md", "description": "搜索补全报告 (gap分类+验证结果)"},
+        {"file": "policy_facts_crosscheck.json", "description": "P7 v4.2: knowledge/policy_facts/ 与 policy_fields 错配报告 (mismatch_rate < 1% 方可放行)"}
+      ],
+      "skip_llm_fallback": {
+        "crosscheck_mandatory": true,
+        "note": "v4.2 P7: S3 即使 SKIP LLM (源 CSV 已结构化) 也必须跑 scripts/policy_facts_crosscheck.py 做最低限度独立校验，防止仅依赖源 CSV 自述字段。",
+        "script": "scripts/policy_facts_crosscheck.py",
+        "escalation_threshold": "mismatch_rate > 0.01 → mid_check escalation, 要求 E5 介入核查"
+      },
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S3.5_POLICY_TIMELINE",
+      "name": "时序政策状态机构建 (v4.2 P1)",
+      "phase": 2,
+      "read_phase": "E",
+      "read_phase_note": "READ-E: Extract data — 时序事件结构化 (policy_events.json schema 合规), 替代 v4.1 全时回溯静态打标 (Dalglish 2020 §READ-E; principles/read_alignment.md §3.2)",
+      "council_owner": "E3_data_architect",
+      "description": "🔴 v4.2 P1 新增。把政策状态从 v4.1 的「企业一维静态属性」升级为「(企业, 月份) 二维映射」。读 policy_fields.json + knowledge/policy_facts/*.json，产出 policy_events.json (schema: schemas/policy_events.schema.json)，供 S4 的 source_class 打标与 S5 的多干预点 ITS 使用。",
+      "skills": ["data-analyst"],
+      "gate_type": "user_approval",
+      "depends_on": ["S3_LLM_EXTRACTION"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {
+        "pre_brief": true,
+        "mid_check": false,
+        "post_review": true
+      },
+      "rationale": "v4.1 的 source_class = CASE WHEN 扩围中选='中选' 全时回溯，导致 2019-09 才中选的企业在 2018-01 也被标为'中选仿制'，直接造成瑞舒中选仿制 DDDs β₂ 从论文 +347.87 翻成 v4.1 的 -145.29 (符号翻转)。证据: projects/statin-vbp-its-replication/data/appendix/golden_master_comparison.md §7.2 (c)",
+      "reference_implementation": "scripts/policy_timeline.py — PolicyTimeline.classify(firm, year_month, generic_name, enterprise_nature)",
+      "deliverables": [
+        {"file": "policy_events.json", "description": "政策事件时间线 (符合 schemas/policy_events.schema.json); events[].effective_date + eligible_firms[]"},
+        {"file": "policy_events_audit.md", "description": "时间线覆盖率与事实库一致性说明"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S4_DATABASE_CONSTRUCTION",
+      "name": "数据库构建",
+      "phase": 3,
+      "read_phase": "A",
+      "read_phase_note": "READ-A: Analyse data — 分析底座搭建 (PolicyTimeline.classify() 打标, 禁用 v4.1 全时回溯). 注: S4 属 A 而非 E, 因其产物 procurement.db + panel_data.csv 已是 ITS 输入面板而非抽取原料 (principles/read_alignment.md §2 + §3.3)",
+      "council_owner": "E3_data_architect",
+      "description": "将政策提取数据(JSON) + 用户提供的定量数据(价格/采购量时序) 整合为分析用数据库。v4.2: source_class 打标必须使用 scripts/policy_timeline.py 的 PolicyTimeline.classify(firm, ym, ...)，禁止用 v4.1 的 CASE WHEN 全时回溯。",
+      "skills": ["doc_processing", "data-analyst"],
+      "gate_type": "user_approval",
+      "depends_on": ["S3_LLM_EXTRACTION", "S3.5_POLICY_TIMELINE"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {
+        "pre_brief": true,
+        "mid_check": false,
+        "post_review": true
+      },
+      "deliverables": [
+        {"file": "analysis_db.sqlite", "description": "分析用 SQLite 数据库"},
+        {"file": "panel_data.csv", "description": "ITS 面板数据 (替代 SQLite 的平面文件版)"},
+        {"file": "schema_design.md", "description": "Schema 设计文档"},
+        {"file": "data_profile_s4.json", "description": "脱水检查报告"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S5_ITS_MODELING",
+      "name": "ITS 模型构建与估计 (v4.2 多干预点默认)",
+      "phase": 4,
+      "read_phase": "A",
+      "read_phase_note": "READ-A: Analyse data — 分析框架事前 frozen (intervention_points[] 与模型形式) + 诊断检验 + HAC 双跑 + H-null 反思 (Dalglish 2020 §READ-A; principles/read_alignment.md §3.3)",
+      "council_owner": "E4_analyst",
+      "description": "间断时间序列分段回归,估计政策即时效应(β₂ᵢ)与趋势变化效应(β₃ᵢ),含诊断检验。v4.2: intervention_points[] 数组成为默认，每个干预点独立一组 (β₂, β₃)。单干预点降级需声明 single_intervention_justification。",
+      "skills": ["its_analysis"],
+      "gate_type": "user_approval",
+      "depends_on": ["S4_DATABASE_CONSTRUCTION"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": true,
+      "supervisor_hooks": {
+        "pre_brief": true,
+        "mid_check": false,
+        "post_review": true
+      },
+      "intervention_points": {
+        "type": "array",
+        "description": "v4.2 P1: 政策干预点时间数组 (YYYY-MM)。harness.instantiated_variables.intervention_points[] 覆写本字段。典型国家集采: ['2019-04', '2019-09'] (4+7 试点 + 扩围)。",
+        "default": [],
+        "single_intervention_justification": {
+          "required_when": "array length < 2",
+          "description": "若只声明一个干预点，必须在 harness 中写明理由，并在 policy_events.json 中验证所有 generic_name 确实都只在此月份有中选事件 (否则属于 staggered rollout, 应使用多干预点)。",
+          "e5_k6_check": "E5 post_review 会运行 scripts/e5_checks/check_k6_temporal_validity.py 自动识别是否 staggered"
+        },
+        "model_formula_reference": "见 pipeline.json.model_formula_multi"
+      },
+      "robustness_symmetry_check": {
+        "required": true,
+        "script": "scripts/robustness_symmetry_check.py",
+        "output": "hac_flip_summary.json",
+        "note": "v4.2 P4: 扫描 OLS vs HAC 结果, 分 newly_significant / lost_significance 两类。S7 hac_disclosure_gate 将据此 FAIL 未对称披露的报告。"
+      },
+      "deliverables": [
+        {"file": "regression_results.csv", "description": "回归系数表(β/SE/P/CI)，多干预点情况下列结构: β₂_pilot / β₂_expansion / β₃_pilot / β₃_expansion / ..."},
+        {"file": "regression_results_hac.csv", "description": "HAC 稳健 SE 版本 (Newey-West lag=2)"},
+        {"file": "hac_flip_summary.json", "description": "v4.2 P4: OLS→HAC 显著性翻转对称披露 JSON (newly_significant + lost_significance)"},
+        {"file": "model_diagnostics.md", "description": "自相关/异方差/正态性检验"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S6_VISUALIZATION",
+      "name": "可视化与图表生成",
+      "phase": 4,
+      "read_phase": "A",
+      "read_phase_note": "READ-A: Analyse data — 可视化分析诊断 (反事实线 + 干预标记) (Dalglish 2020 §READ-A; principles/read_alignment.md §3.3)",
+      "council_owner": "E4_analyst",
+      "description": "ITS趋势图(含反事实虚线)、政策效应分解图、敏感性分析图",
+      "skills": ["its_analysis"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S5_ITS_MODELING"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {
+        "pre_brief": false,
+        "mid_check": false,
+        "post_review": true
+      },
+      "deliverables": [
+        {"file": "its_plot.png", "description": "ITS 主趋势图 (300DPI, 12×6in)"},
+        {"file": "effect_decomposition.png", "description": "政策效应分解图"},
+        {"file": "sensitivity.png", "description": "敏感性分析图(不同窗口期)"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S7_REPORT",
+      "name": "研究报告撰写",
+      "phase": 4,
+      "read_phase": "D",
+      "read_phase_note": "READ-D: Distil findings — 断言回证据链 + HAC 对称披露 + §局限性 + §H-null 反思 + ≥3 ITS 文献 + 1 处 Dalglish READ 引用 (Dalglish 2020 §READ-D; principles/read_alignment.md §3.4)",
+      "council_owner": "E4_analyst",
+      "description": "汇总为结构化实证研究报告,含方法论章节、实证结果、政策建议。v4.2: 必须对称披露 HAC 稳健性翻转项。",
+      "skills": ["deep_research"],
+      "gate_type": "user_approval",
+      "depends_on": ["S5_ITS_MODELING", "S6_VISUALIZATION"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {
+        "pre_brief": true,
+        "mid_check": false,
+        "post_review": true
+      },
+      "hac_disclosure_gate": {
+        "rationale": "v4.2 P4: v4.1 的 final_report §4.1 只讲了有利的 HAC 显著性翻转 (瑞舒原研 DDDs p=0.111 → 0.027), 却未披露不利的 (瑞舒合并 DDDs p=0.024 → 0.140 失去显著性), 属选择性强调。此 gate 强制对称披露。",
+        "trigger": "hac_flip_summary.lost_significance 数组非空",
+        "required_keywords_any": ["HAC下失显", "HAC 下失显", "失去显著性", "稳健性削弱", "lost significance", "异方差稳健性让显著性消失"],
+        "on_fail": "Evaluator FAIL + 引用 ERR-026 + 要求 E4 在 final_report §4 中新增'稳健性翻转完整清单'小节",
+        "evidence_reference": "projects/statin-vbp-its-replication/data/appendix/golden_master_comparison.md §7.3"
+      },
+      "deliverables": [
+        {"file": "final_report.md", "description": "完整实证研究报告 (必须对称披露 HAC 翻转)"},
+        {"file": "appendix/", "description": "附录目录(数据字典/代码/扩展表)"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "expert": "POLICY_GRAPH",
+  "version": "1.0",
+  "description": "Evaluator 评分标准 — 论文 D3 Policy Graph Skill 包",
+  "scoring": {
+    "pass_threshold": 75,
+    "dimensions": [
+      {
+        "id": "schema_fidelity",
+        "name": "Schema 忠实度",
+        "weight": 0.25,
+        "threshold": 75,
+        "rubric": {
+          "90-100": "实体、关系和四段链全部符合附录 C 枚举与必填字段",
+          "70-89": "核心对象符合 schema，少量 other/partial 有说明",
+          "50-69": "对象字段或类型偏离 schema",
+          "0-49": "未按 D3 schema 抽取"
+        }
+      },
+      {
+        "id": "evidence_traceability",
+        "name": "证据可追溯性",
+        "weight": 0.30,
+        "threshold": 75,
+        "rubric": {
+          "90-100": "所有对象均有 quote/offset/citation/source_refs",
+          "70-89": "主要对象有证据，少量需人工复核",
+          "50-69": "证据覆盖不足",
+          "0-49": "图谱对象无法回到原文"
+        }
+      },
+      {
+        "id": "chain_integrity",
+        "name": "四段链完整性",
+        "weight": 0.25,
+        "threshold": 70,
+        "rubric": {
+          "90-100": "issue/cause/measure/expected_outcome 齐备且 implicit/inferred 明确标注",
+          "70-89": "完整链为主，partial_chain 有说明",
+          "50-69": "缺段链较多且解释不足",
+          "0-49": "问题和方案无法形成可审计链条"
+        }
+      },
+      {
+        "id": "bot050_alignment",
+        "name": "BOT050 对齐",
+        "weight": 0.20,
+        "threshold": 70,
+        "rubric": {
+          "90-100": "抽取对象能映射到 BOT050 scenes/documents/entities/relations/issues/solutions",
+          "70-89": "核心映射清晰",
+          "50-69": "部分对象不能写回或导出",
+          "0-49": "形成与 BOT050 脱节的平行 schema"
+        }
+      }
+    ]
+  },
+  "anti_leniency_rules": [
+    "禁止把 partial_chain 写成完整链",
+    "无 source_refs/citations 的对象不能标记为 export-ready",
+    "可视化截图不替代专家复核",
+    "未覆盖全材料时必须保留材料缺口"
+  ]
+}

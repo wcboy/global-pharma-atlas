@@ -1,0 +1,64 @@
+{
+  "expert": "POLICY_METHODS",
+  "version": "1.0",
+  "description": "Evaluator 评分标准 — 论文 D1 方法学 Skill 包",
+  "scoring": {
+    "pass_threshold": 75,
+    "dimensions": [
+      {
+        "id": "skill_contract_compliance",
+        "name": "Skill 合同合规",
+        "weight": 0.25,
+        "threshold": 70,
+        "rubric": {
+          "90-100": "全部调用遵守 D1 inputs/output_schema/evidence/failure_modes",
+          "70-89": "核心字段合规，少量 optional 或边界说明不足",
+          "50-69": "输出结构部分偏离 Skill 合同",
+          "0-49": "未按 D1 Skill 合同执行"
+        }
+      },
+      {
+        "id": "evidence_traceability",
+        "name": "证据可追溯性",
+        "weight": 0.30,
+        "threshold": 75,
+        "rubric": {
+          "90-100": "每条 claim/tool/stance/metric 都有 source_offset/source_quote 或来源链接",
+          "70-89": "主要结论有证据，少量低风险字段需复核",
+          "50-69": "证据绑定不完整",
+          "0-49": "大量无证据结论"
+        }
+      },
+      {
+        "id": "methodological_rigor",
+        "name": "方法严谨性",
+        "weight": 0.25,
+        "threshold": 70,
+        "rubric": {
+          "90-100": "分类、比较、评估和利益相关者判断均有明确框架和边界",
+          "70-89": "方法框架基本明确",
+          "50-69": "方法依据和分类边界不足",
+          "0-49": "方法随意，无法复核"
+        }
+      },
+      {
+        "id": "boundary_disclosure",
+        "name": "边界披露",
+        "weight": 0.20,
+        "threshold": 70,
+        "rubric": {
+          "90-100": "所有 NULL/N/A/needs_review/human_review_required 均清楚披露",
+          "70-89": "主要缺口披露充分",
+          "50-69": "缺口记录散落或不完整",
+          "0-49": "把缺口写成完成结论"
+        }
+      }
+    ]
+  },
+  "anti_leniency_rules": [
+    "禁止把无来源政策判断写成完成结论",
+    "政策工具分类必须检查五类枚举是否过载",
+    "跨国比较必须记录不可比口径和缺失原因",
+    "政策评估必须区分 observed、plausible 和 hypothetical"
+  ]
+}

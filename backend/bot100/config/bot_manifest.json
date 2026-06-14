@@ -1,0 +1,17 @@
+{
+  "bot_id": "BOT100",
+  "name": "Policy & ITS Analysis Agent",
+  "description": "科研政策文本自动化获取、非结构化要素提取及间断时间序列（ITS）可视化模型代理。",
+  "version": "1.0.0",
+  "type": "research-assistant",
+  "capabilities": [
+    "Web Scraping (Playwright/Scrapling)",
+    "PDF Data Extraction (MinerU/OpenDataLoader)",
+    "ITS Statistical Modeling (statsmodels)",
+    "Data Visualization (matplotlib/seaborn)"
+  ],
+  "dependencies": {
+    "python": ">=3.10",
+    "skills": ["scrapling-official", "opendataloader-pdf", "mineru", "data-analyst", "academic-deep-research"]
+  }
+}

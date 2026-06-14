@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "extraction_schema.schema.json",
+  "title": "IEVBP Extraction Schema Definition",
+  "description": "S3 提取维度定义文件的 schema。定义 LLM 需要提取的字段名称、类型、是否必填，供 prompt 构建使用。",
+  "type": "object",
+  "required": ["schema_version", "fields"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "description": "提取 schema 版本号"
+    },
+    "description": {
+      "type": "string",
+      "description": "该提取 schema 的用途说明"
+    },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "level"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "字段名 (英文 key，对应 policy_fields.json 的 key)"
+          },
+          "name_zh": {
+            "type": "string",
+            "description": "字段中文名 (用于 prompt 提示)"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["string", "date", "number", "boolean", "json"],
+            "description": "字段数据类型"
+          },
+          "level": {
+            "type": "string",
+            "enum": ["L1", "L2", "L3"],
+            "description": "字段层级 (L1=核心, L2=实施细节, L3=扩展)"
+          },
+          "required": {
+            "type": "boolean",
+            "default": false,
+            "description": "是否为必填字段"
+          },
+          "search_priority": {
+            "type": "boolean",
+            "default": false,
+            "description": "是否为搜索补全优先字段 (source_gap 触发时优先搜索)"
+          },
+          "description": {
+            "type": "string",
+            "description": "字段说明 (供 LLM prompt 使用)"
+          },
+          "example": {
+            "type": "string",
+            "description": "示例值"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

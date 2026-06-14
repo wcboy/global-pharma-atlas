@@ -1,0 +1,34 @@
+@import "@xyflow/react/dist/style.css";
+@import "tailwindcss";
+
+/* Tailwind 4 theme block — registers BOT050's semantic colors as
+   first-class utilities (bg-actor-*, text-edge-*, etc.). These mirror
+   tailwind.config.ts's `theme.extend.colors` so when BOT050 is consumed
+   from a host app whose own Tailwind setup ignores tailwind.config.ts
+   (e.g. BOT003 web has no config file, only index.css @theme), the
+   utilities still resolve. Tailwind 4 generates these globally; the
+   names are BOT050-specific so collision risk with hosts is nil. */
+@theme {
+  /* Actor-type semantic colors (per spec §4.2 ACTOR_VISUAL) */
+  --color-actor-government: #a83b9a;
+  --color-actor-payer: #a8633b;
+  --color-actor-provider: #3ba87a;
+  --color-actor-supplier: #a89c3b;
+  --color-actor-patient: #3b6ea8;
+  --color-actor-intermediary: #888888;
+  --color-actor-other: #666666;
+  /* Edge-type semantic colors (per spec §4.3 EDGE_VISUAL) */
+  --color-edge-money: #fac858;
+  --color-edge-info: #5470c6;
+  --color-edge-service: #91cc75;
+  --color-edge-policy: #a83b9a;
+  --color-edge-contractual: #888888;
+  --color-edge-other: #666666;
+}
+
+/* Scope custom utilities under .bot050-root so host apps (e.g., BOT003)
+   are unaffected when @bot050/ui is consumed as a library. */
+.bot050-root {
+  font-family: system-ui, -apple-system, "Helvetica Neue", "Segoe UI", "PingFang SC", sans-serif;
+  color-scheme: light dark;
+}

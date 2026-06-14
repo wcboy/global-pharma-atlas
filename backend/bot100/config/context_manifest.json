@@ -1,0 +1,129 @@
+{
+  "version": "1.0",
+  "layers": {
+    "core": {
+      "description": "Every session loads these. Minimal identity.",
+      "components": [
+        {"id": "memory_index", "path": "memory/INDEX.md", "max_lines": 150},
+        {"id": "identity", "path": "IDENTITY.md"},
+        {"id": "soul", "path": "SOUL.md"},
+        {"id": "tools", "path": "TOOLS.md", "max_lines": 30}
+      ]
+    },
+    "domain": {
+      "description": "Loaded based on task intent classification.",
+      "components": [
+        {
+          "id": "scraping_ctx",
+          "paths": [
+            "memory/3_methods_tools/scraping_patterns.md",
+            "memory/4_entities/policy_sources.md",
+            "memory/3_methods_tools/tool_hierarchy.md"
+          ],
+          "triggers": ["scrape", "scrape_policy", "scrape_web", "web_search", "Baidu_Search"],
+          "skills": ["policy_scraping", "web_scraping", "chrome_cdp_bridge"]
+        },
+        {
+          "id": "its_ctx",
+          "paths": [
+            "memory/1_core_knowledge/its_methodology.md",
+            "memory/3_methods_tools/its_statsmodels_recipes.md",
+            "memory/3_methods_tools/tool_hierarchy.md"
+          ],
+          "triggers": ["run_its_analysis"],
+          "skills": ["its_analysis"]
+        },
+        {
+          "id": "prospec_ctx",
+          "paths": [
+            ".agents/skills/prospec/protocol/PROSPEC.md"
+          ],
+          "triggers": ["prospec_create", "prospec_resume", "prospec_status", "prospec_eval"],
+          "skills": ["prospec"],
+          "dynamic_loader": "load_active_harness"
+        },
+        {
+          "id": "research_ctx",
+          "paths": [
+            "memory/1_core_knowledge/policy_analysis_framework.md",
+            "memory/3_methods_tools/tool_hierarchy.md"
+          ],
+          "triggers": ["deep_research", "parse_pdf"],
+          "skills": ["deep_research", "pdf_extraction"]
+        },
+        {
+          "id": "broadcast_ctx",
+          "paths": [
+            "memory/3_methods_tools/channel_api_services.md",
+            "memory/3_methods_tools/tool_hierarchy.md"
+          ],
+          "triggers": ["broadcast_findings"],
+          "skills": ["omni_channel"]
+        },
+        {
+          "id": "policy_graph_ctx",
+          "paths": [
+            "memory/3_methods_tools/policy_graph_tools.md",
+            "memory/3_methods_tools/tool_hierarchy.md",
+            ".agents/skills/prospec/experts/POLICY_GRAPH/EXPERT.md"
+          ],
+          "triggers": ["bot050_"],
+          "skills": ["prospec", "doc_processing"]
+        },
+        {
+          "id": "drug_price_ctx",
+          "paths": [
+            "memory/3_methods_tools/drug_price_tools.md",
+            "memory/3_methods_tools/tool_hierarchy.md",
+            ".agents/skills/prospec/experts/DRUG_PRICE_DB/EXPERT.md"
+          ],
+          "triggers": ["drug_price_"],
+          "skills": ["doc_processing"]
+        },
+        {
+          "id": "tool_governance_ctx",
+          "paths": [
+            "memory/3_methods_tools/tool_hierarchy.md",
+            "config/tool_catalog.json",
+            "TOOLS.md"
+          ],
+          "triggers": ["self_check", "tool_", "audit_agent_workspace"],
+          "skills": ["self_iteration"]
+        },
+        {
+          "id": "memory_governance_ctx",
+          "paths": [
+            "memory/5_preferences/memory_governance.md",
+            "memory/INDEX.md",
+            "memory/5_preferences/self_improving.md"
+          ],
+          "triggers": ["trigger_kairos_dream", "compact_conversation", "memory_", "bot100_read_context", "bot100_write_context"],
+          "skills": ["self_iteration"]
+        }
+      ]
+    },
+    "memory": {
+      "description": "Recency-weighted memory injection.",
+      "components": [
+        {
+          "id": "recent_learnings",
+          "path": "memory/learnings/LEARNINGS.md",
+          "strategy": "tail",
+          "max_lines": 50
+        },
+        {
+          "id": "recent_errors",
+          "path": "memory/learnings/ERRORS.md",
+          "strategy": "tail",
+          "max_lines": 20
+        },
+        {
+          "id": "self_improving",
+          "path": "memory/5_preferences/self_improving.md",
+          "strategy": "full",
+          "max_lines": 100
+        }
+      ]
+    }
+  }
+}

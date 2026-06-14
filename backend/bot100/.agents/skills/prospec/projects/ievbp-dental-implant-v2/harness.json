@@ -1,0 +1,555 @@
+{
+  "project_id": "ievbp-dental-implant-v2",
+  "expert_name": "IEVBP",
+  "version": "4.0",
+  "full_name": "Expert Council on the Implementation Effects of Volume-Based Procurement Policies",
+  "description": "v4.0 Expert Council 架构: 5 子专家混合执行 (E1策略/E2采集/E3建库/E4分析/E5监管)。口腔种植体集中带量采购政策实施效应的实证研究全自动管道。",
+  "methodology": "Interrupted Time Series (ITS) — Segmented Linear Regression",
+  "model_formula": "Y_t = β₀ + β₁·T + β₂·X_t + β₃·(T·X_t) + ε_t",
+  "research_question": "口腔种植体集中带量采购政策在各省份实施后，对种植牙价格、采购量、市场结构等维度的即时效应和趋势变化效应如何？",
+  "procurement_type": "省际联盟集采",
+  "procurement_item": "口腔种植体及配套材料",
+  "lead_province": "四川",
+  "covered_regions": [
+    "北京",
+    "天津",
+    "河北",
+    "山西",
+    "内蒙古",
+    "辽宁",
+    "吉林",
+    "黑龙江",
+    "上海",
+    "江苏",
+    "浙江",
+    "安徽",
+    "福建",
+    "江西",
+    "山东",
+    "河南",
+    "湖北",
+    "湖南",
+    "广东",
+    "广西",
+    "海南",
+    "重庆",
+    "四川",
+    "贵州",
+    "云南",
+    "西藏",
+    "陕西",
+    "甘肃",
+    "青海",
+    "宁夏",
+    "新疆",
+    "新疆兵团"
+  ],
+  "intervention_date": "2023-01",
+  "outcome_variable": "种植牙平均价格",
+  "unit_of_analysis": "省份",
+  "time_unit": "月度",
+  "pre_period": "12个月",
+  "post_period": "12个月",
+  "data_sources": [
+    "省级医保局官网",
+    "政府采购平台",
+    "统计年鉴"
+  ],
+  "geographic_scope": "省级",
+  "control_variables": [
+    "人均GDP",
+    "医保基金结余",
+    "人口老龄化程度",
+    "三级医院占比"
+  ],
+  "extraction_schema": "待生成",
+  "council_mode": "hybrid",
+  "council": {
+    "architecture": "hybrid",
+    "description": "E1/E3/E4 为角色切换 (Role-Switch)，E2/E5 为真裂变 (True Fission)",
+    "members": {
+      "E1_strategist": {
+        "execution": "role_switch",
+        "stages": [
+          "S0_SCOPE_CONFIRMATION"
+        ],
+        "definition": "council/E1_strategist.md"
+      },
+      "E2_collector": {
+        "execution": "true_fission",
+        "stages": [
+          "S1_SCRAPING",
+          "S2_CLEANING",
+          "S3_LLM_EXTRACTION"
+        ],
+        "definition": "council/E2_collector.md",
+        "fission_config": {
+          "type": "province_batch",
+          "batch_size": 6,
+          "max_concurrent_crawl": 5,
+          "inter_request_delay_sec": 3,
+          "llm_mode": "serial_within_batch",
+          "llm_provider": "modelarts_maas",
+          "llm_model": "deepseek-v3.2",
+          "llm_max_tokens": 4096,
+          "llm_temperature": 0.05,
+          "content_truncation_chars": 20000,
+          "worker_script": "scripts/province_worker.py"
+        }
+      },
+      "E3_data_architect": {
+        "execution": "role_switch",
+        "stages": [
+          "S4_DATABASE_CONSTRUCTION"
+        ],
+        "definition": "council/E3_data_architect.md"
+      },
+      "E4_analyst": {
+        "execution": "role_switch",
+        "stages": [
+          "S5_ITS_MODELING",
+          "S6_VISUALIZATION",
+          "S7_REPORT"
+        ],
+        "definition": "council/E4_analyst.md"
+      },
+      "E5_supervisor": {
+        "execution": "true_fission",
+        "stages": [
+          "*"
+        ],
+        "definition": "council/E5_supervisor.md",
+        "knowledge_injection": [
+          "knowledge/LEARNINGS.md",
+          "knowledge/ERRORS.md",
+          "knowledge/failure_logs.json",
+          "knowledge/cleaning_playbook.md"
+        ],
+        "intervention_modes": {
+          "pre_brief": {
+            "type": "advisory",
+            "triggers_before": "stage_start"
+          },
+          "mid_check": {
+            "type": "advisory_to_blocking",
+            "triggers_after": "batch_complete",
+            "escalation_threshold": "batch_json_parse_failure_rate > 0.5"
+          },
+          "post_review": {
+            "type": "blocking",
+            "triggers_after": "stage_complete"
+          }
+        }
+      }
+    }
+  },
+  "circuit_breaker": {
+    "max_retries_default": 3,
+    "escalation_channel": "omni_channel",
+    "escalation_message_template": "🚨 ProSpec Circuit Breaker: Stage [{stage_id}] 在第 {retry_count} 次重试后持续 FAIL。\n原因: {last_eval_summary}\n状态已切换为 blocked_needs_human，请人工介入。"
+  },
+  "stages": [
+    {
+      "id": "S0_SCOPE_CONFIRMATION",
+      "name": "政策研判与范围确认",
+      "phase": 1,
+      "council_owner": "E1_strategist",
+      "description": "学习政策背景，确认集采类型(国家/省际联盟)、覆盖省份、时间范围、关键词组合。生成范围确认报告，等待用户审批。",
+      "skills": [
+        "deep_research",
+        "web_scraping"
+      ],
+      "gate_type": "user_approval",
+      "depends_on": [],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {
+        "pre_brief": true,
+        "mid_check": false,
+        "post_review": true
+      },
+      "deliverables": [
+        {
+          "file": "scope_report.md",
+          "description": "政策范围确认报告（含建议搜索关键词和排除项）"
+        },
+        {
+          "file": "region_list.json",
+          "description": "确认的目标省份/地区列表"
+        }
+      ],
+      "passes": true,
+      "eval_score": 0.95,
+      "status": "completed",
+      "completed_at": "2026-04-08T10:00:00Z",
+      "notes": "基于现有项目 scope_report.md 和 region_list.json 已完成范围确认"
+    },
+    {
+      "id": "S1_SCRAPING",
+      "name": "政策文件爬取",
+      "phase": 2,
+      "council_owner": "E2_collector",
+      "description": "按确认的搜索范围逐省抓取政策原文(HTML/PDF)，通过MinerU解析为Markdown，附件自动下载。支持省份级批次并行。",
+      "skills": [
+        "web_scraping",
+        "policy_scraping",
+        "mineru_parser",
+        "chrome_cdp_bridge"
+      ],
+      "gate_type": "auto_advance",
+      "depends_on": [
+        "S0_SCOPE_CONFIRMATION"
+      ],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {
+        "pre_brief": true,
+        "mid_check": true,
+        "mid_check_interval": 1,
+        "post_review": true
+      },
+      "scraping_priority": [
+        "1. 省级医保局官网 (HTML) → MinerU → .md",
+        "2. 国务院/国家医保局官网 (HTML) → MinerU",
+        "3. 政府采购平台 (SPA) → Playwright + CDP",
+        "4. PDF 附件 → pdfplumber / MinerU PDF 模式",
+        "5. 扫描版PDF → MinerU OCR 模式 [F007]"
+      ],
+      "deliverables": [
+        {
+          "file": "data/raw/{province}/{province}.md",
+          "description": "每省一个政策原文 Markdown"
+        },
+        {
+          "file": "scrape_progress.json",
+          "description": "爬取进度追踪器 (可恢复)"
+        },
+        {
+          "file": "scrape_log.json",
+          "description": "爬取日志 (URL/status/fallback 记录)"
+        }
+      ],
+      "passes": true,
+      "eval_score": null,
+      "status": "completed",
+      "started_at": "2026-04-08T10:05:00Z",
+      "completed_at": "2026-04-08T22:36:01Z"
+    },
+    {
+      "id": "S2_CLEANING",
+      "name": "HTML 清洗与文本标准化",
+      "phase": 2,
+      "council_owner": "E2_collector",
+      "description": "对爬取的.md文件进行二次清洗：HTML残留删除、table转pipe-table、去广告、去导航栏、标准化段落",
+      "skills": [
+        "doc_processing"
+      ],
+      "gate_type": "auto_advance",
+      "depends_on": [
+        "S1_SCRAPING"
+      ],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {
+        "pre_brief": false,
+        "mid_check": false,
+        "post_review": true
+      },
+      "cleaning_rules": [
+        "HTML <table> → Markdown pipe-table（禁止直接删除表格）",
+        "<div>, <span>, <script>, <style> → 删除",
+        "重复空行 → 单空行",
+        "网页导航/面包屑/版权声明/Cookie横幅 → 删除",
+        "保留政策正文段落结构"
+      ],
+      "deliverables": [
+        {
+          "file": "data/raw/{province}/{province}.md",
+          "description": "清洗后的Markdown (覆写原文, git追踪)"
+        }
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "in_progress",
+      "started_at": "2026-04-08T22:36:01Z"
+    },
+    {
+      "id": "S3_LLM_EXTRACTION",
+      "name": "LLM 驱动的结构化字段提取",
+      "phase": 2,
+      "council_owner": "E2_collector",
+      "description": "使用 LLM 从清洗后政策文本提取结构化 JSON。指标库动态生成，不硬编码。包含搜索补全 fallback。",
+      "skills": [
+        "pdf_extraction",
+        "doc_processing"
+      ],
+      "gate_type": "user_approval",
+      "depends_on": [
+        "S2_CLEANING"
+      ],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {
+        "pre_brief": true,
+        "mid_check": true,
+        "mid_check_interval": 1,
+        "post_review": true
+      },
+      "extraction_architecture": {
+        "schema_generation": "Agent 阅读 3-5 省样本后提出提取维度 → 用户确认 → 固化为 extraction_schema.json",
+        "prompt_design": "使用 __PLACEHOLDER__ 占位符（非 {}），明确区分易混淆字段",
+        "dual_track": {
+          "path_a": "LLM API 逐次调用 (deepseek-v3.2 via ModelArts MaaS, 串行)",
+          "path_b": "Province Worker batch (asyncio 并行爬取 + 串行 LLM)"
+        },
+        "search_fallback": {
+          "trigger": "核心字段(文号/执行日期)提取为空 OR file_size < 2KB (source_gap)",
+          "action": "search_completer.py 4-stage pipeline",
+          "max_attempts": 2,
+          "on_final_fail": "标记 needs_manual_review"
+        },
+        "search_completer": {
+          "script": "scripts/search_completer.py",
+          "stage_id": "S3.5",
+          "description": "搜索增强补全：Gap Detection → Search Completion → Dual Validation → Merge",
+          "provider": "lemon_api",
+          "model": "gemini-2.5-flash-preview-04-17",
+          "endpoint": "https://new.lemonapi.site/v1/chat/completions",
+          "api_key_env": "LEMON_API_KEY",
+          "temperature": 0.1,
+          "max_tokens": 2048,
+          "inter_request_delay_sec": 3,
+          "gap_classification": {
+            "source_gap": "file_size < 2000B → 文档过薄，搜索省级原文",
+            "extraction_gap": "file_size >= 2000B 且字段空 → LLM漏提(非搜索目标)",
+            "search_candidate": "在 SEARCH_PRIORITY_FIELDS 中且值为空",
+            "policy_absent": "prepayment/surplus_retention/reimbursement → 政策设计缺失"
+          },
+          "dual_validation": {
+            "golden_master": "policy_extract_v2.json",
+            "confidence_levels": {
+              "high": "Golden Master 匹配 → 自动合入",
+              "low": "仅搜索结果, 无锚点 → 合入但标记 source_type:search_grounded",
+              "conflict": "与 Golden Master 不一致 → 禁止合入, 隔离至 completion_conflicts.json"
+            },
+            "authority_check": "province ↔ issuing_authority 一致性 (ERR-009)"
+          },
+          "outputs": {
+            "completed_dataset": "policy_fields_completed.json",
+            "conflict_isolation": "completion_conflicts.json",
+            "report": "completion_report.md"
+          },
+          "references": [
+            "ERR-011",
+            "ERR-012",
+            "LRN-013",
+            "LRN-014"
+          ]
+        }
+      },
+      "deliverables": [
+        {
+          "file": "policy_fields.json",
+          "description": "结构化提取结果 (嵌套 JSON)"
+        },
+        {
+          "file": "policy_fields.csv",
+          "description": "CSV 副本 (UTF-8 BOM, Excel 兼容)"
+        },
+        {
+          "file": "extraction_schema.json",
+          "description": "本项目的提取维度定义"
+        },
+        {
+          "file": "extraction_coverage.md",
+          "description": "覆盖率矩阵 (维度×省份)"
+        },
+        {
+          "file": "policy_fields_completed.json",
+          "description": "搜索补全后的完整数据集"
+        },
+        {
+          "file": "completion_conflicts.json",
+          "description": "补全冲突隔离 (待人工审阅)"
+        },
+        {
+          "file": "completion_report.md",
+          "description": "搜索补全报告 (gap分类+验证结果)"
+        }
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S4_DATABASE_CONSTRUCTION",
+      "name": "数据库构建",
+      "phase": 3,
+      "council_owner": "E3_data_architect",
+      "description": "将政策提取数据(JSON) + 用户提供的定量数据(价格/采购量时序) 整合为分析用数据库",
+      "skills": [
+        "doc_processing",
+        "data-analyst"
+      ],
+      "gate_type": "disabled",
+      "depends_on": [
+        "S3_LLM_EXTRACTION"
+      ],
+      "max_retries": 0,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {
+        "pre_brief": false,
+        "mid_check": false,
+        "post_review": false
+      },
+      "deliverables": [
+        {
+          "file": "analysis_db.sqlite",
+          "description": "分析用 SQLite 数据库"
+        },
+        {
+          "file": "panel_data.csv",
+          "description": "ITS 面板数据 (替代 SQLite 的平面文件版)"
+        },
+        {
+          "file": "schema_design.md",
+          "description": "Schema 设计文档"
+        },
+        {
+          "file": "data_profile_s4.json",
+          "description": "脱水检查报告"
+        }
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "disabled",
+      "notes": "此阶段已禁用：用户要求停止在政策清洗环节，无需定量数据分析"
+    },
+    {
+      "id": "S5_ITS_MODELING",
+      "name": "ITS 模型构建与估计",
+      "phase": 4,
+      "council_owner": "E4_analyst",
+      "description": "间断时间序列分段回归,估计政策即时效应(β₂)与趋势变化效应(β₃),含诊断检验",
+      "skills": [
+        "its_analysis"
+      ],
+      "gate_type": "disabled",
+      "depends_on": [
+        "S4_DATABASE_CONSTRUCTION"
+      ],
+      "max_retries": 0,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": true,
+      "supervisor_hooks": {
+        "pre_brief": false,
+        "mid_check": false,
+        "post_review": false
+      },
+      "deliverables": [
+        {
+          "file": "regression_results.csv",
+          "description": "回归系数表(β/SE/P/CI)"
+        },
+        {
+          "file": "model_diagnostics.md",
+          "description": "自相关/异方差/正态性检验"
+        }
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "disabled",
+      "notes": "此阶段已禁用：用户要求停止在政策清洗环节，无需ITS建模分析"
+    },
+    {
+      "id": "S6_VISUALIZATION",
+      "name": "可视化与图表生成",
+      "phase": 4,
+      "council_owner": "E4_analyst",
+      "description": "ITS趋势图(含反事实虚线)、政策效应分解图、敏感性分析图",
+      "skills": [
+        "its_analysis"
+      ],
+      "gate_type": "disabled",
+      "depends_on": [
+        "S5_ITS_MODELING"
+      ],
+      "max_retries": 0,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {
+        "pre_brief": false,
+        "mid_check": false,
+        "post_review": false
+      },
+      "deliverables": [
+        {
+          "file": "its_plot.png",
+          "description": "ITS 主趋势图 (300DPI, 12×6in)"
+        },
+        {
+          "file": "effect_decomposition.png",
+          "description": "政策效应分解图"
+        },
+        {
+          "file": "sensitivity.png",
+          "description": "敏感性分析图(不同窗口期)"
+        }
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "disabled",
+      "notes": "此阶段已禁用：用户要求停止在政策清洗环节，无需可视化图表"
+    },
+    {
+      "id": "S7_REPORT",
+      "name": "研究报告撰写",
+      "phase": 4,
+      "council_owner": "E4_analyst",
+      "description": "汇总为结构化实证研究报告,含方法论章节、实证结果、政策建议",
+      "skills": [
+        "deep_research"
+      ],
+      "gate_type": "disabled",
+      "depends_on": [
+        "S5_ITS_MODELING",
+        "S6_VISUALIZATION"
+      ],
+      "max_retries": 0,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {
+        "pre_brief": false,
+        "mid_check": false,
+        "post_review": false
+      },
+      "deliverables": [
+        {
+          "file": "final_report.md",
+          "description": "完整实证研究报告"
+        },
+        {
+          "file": "appendix/",
+          "description": "附录目录(数据字典/代码/扩展表)"
+        }
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "disabled",
+      "notes": "此阶段已禁用：用户要求停止在政策清洗环节，无需研究报告撰写"
+    }
+  ]
+}

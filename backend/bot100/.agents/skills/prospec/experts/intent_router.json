@@ -1,0 +1,283 @@
+{
+  "version": "1.0",
+  "description": "Natural language intent routing for Expert matching. Maps user input to appropriate Expert based on keywords and semantic patterns.",
+
+  "routing_layers": {
+    "layer_0_explicit": {
+      "description": "Explicit expert specification bypass - user directly names the expert",
+      "patterns": ["用\\s*{expert_id}", "使用\\s*{expert_id}", "/{expert_id}", "调用\\s*{expert_id}"],
+      "bypass_keyword_matching": true
+    },
+    "layer_1_keywords": {
+      "description": "Weighted keyword matching (Chinese + English)",
+      "match_mode": "substring",
+      "case_sensitive": false,
+      "weights": {
+        "primary": 0.4,
+        "secondary": 0.2,
+        "tertiary": 0.1,
+        "semantic_patterns": 0.3
+      },
+      "confidence_threshold": 0.5
+    },
+    "layer_2_llm": {
+      "description": "LLM disambiguation for ambiguous matches (multiple experts above threshold)",
+      "trigger_threshold": 2,
+      "max_tokens": 256,
+      "prompt_template": "用户输入：{user_input}\n\n匹配到的专家：\n{matched_experts}\n\n请判断最匹配的专家ID，只返回专家ID（如 IEVBP、HE_EVAL 等）。"
+    }
+  },
+
+  "experts": [
+    {
+      "expert_id": "IEVBP",
+      "enabled": true,
+      "pre_create": {
+        "enabled": true,
+        "agent": "E1_strategist",
+        "execution_mode": "role_switch",
+        "rounds": 5,
+        "output": "requirement_analysis.md",
+        "trigger_timing": "before_prospec_create",
+        "interruption_policy": {
+          "on_user_interrupt": "discard_progress",
+          "resume_allowed": false,
+          "notification": "需求分析对话已中断，下次需重新开始。"
+        }
+      },
+      "trigger_keywords": {
+        "primary": ["集采", "带量采购", "VBP", "volume-based procurement", "集中采购"],
+        "secondary": ["政策效果", "实施效应", "价格影响", "采购量变化", "政策落地"],
+        "tertiary": ["ITS", "间断时间序列", "分段回归", "准实验", "干预效应"]
+      },
+      "semantic_patterns": [
+        "分析.*集采.*效果",
+        "研究.*带量采购.*影响",
+        "评估.*VBP.*政策",
+        "集采.*政策.*效应",
+        "带量采购.*实施.*效果",
+        "政策.*价格.*影响"
+      ],
+      "description": "带量采购(VBP)政策实施效应的实证研究，使用ITS方法评估政策干预前后变化"
+    },
+    {
+      "expert_id": "HE_EVAL",
+      "enabled": true,
+      "pre_create": {
+        "enabled": false
+      },
+      "trigger_keywords": {
+        "primary": ["卫生经济学评价", "成本效果分析", "CEA", "CUA", "BIA", "成本效用分析"],
+        "secondary": ["Markov模型", "决策树", "成本效用", "预算影响", "药物经济学"],
+        "tertiary": ["QALY", "DALY", "ICER", "敏感性分析", "蒙特卡洛"]
+      },
+      "semantic_patterns": [
+        "经济学评价.*药品",
+        "成本效果.*分析",
+        "预算影响.*测算",
+        "药品.*经济.*评价",
+        "成本效用.*分析"
+      ],
+      "description": "卫生经济学评价，包括成本效果分析、成本效用分析、预算影响分析"
+    },
+    {
+      "expert_id": "SIMULATION",
+      "enabled": true,
+      "pre_create": {
+        "enabled": false
+      },
+      "trigger_keywords": {
+        "primary": ["博弈论", "系统动力学", "政策仿真", "机制分析"],
+        "secondary": ["Nash均衡", "演化博弈", "情景模拟", "杠杆点", "反馈回路"],
+        "tertiary": ["支付矩阵", "CLD", "SFD", "因果回路图", "存量流量图"]
+      },
+      "semantic_patterns": [
+        "仿真.*政策",
+        "博弈.*分析",
+        "系统动力学.*模型",
+        "政策.*机制.*分析",
+        "演化博弈.*研究"
+      ],
+      "description": "机制分析与政策仿真，使用博弈论或系统动力学建模"
+    },
+    {
+      "expert_id": "COMPARATIVE_POLICY",
+      "enabled": true,
+      "pre_create": {
+        "enabled": false
+      },
+      "trigger_keywords": {
+        "primary": ["政策比较", "跨国比较", "政策文本比较", "国际比较"],
+        "secondary": ["政策工具编码", "NATO编码", "内容分析", "政策差异"],
+        "tertiary": ["比较研究", "政策借鉴", "跨国政策", "国际经验"]
+      },
+      "semantic_patterns": [
+        "比较.*政策.*文本",
+        "跨国.*政策.*研究",
+        "政策.*编码.*分析",
+        "国际.*政策.*比较",
+        "政策文本.*对比"
+      ],
+      "description": "跨国政策文本比较研究，使用政策工具编码和内容分析方法"
+    },
+    {
+      "expert_id": "INDUSTRY_DATA",
+      "enabled": true,
+      "pre_create": {
+        "enabled": false
+      },
+      "trigger_keywords": {
+        "primary": ["行业数据", "医药数据", "市场规模", "产业数据"],
+        "secondary": ["数据量化", "描述统计", "数据整合", "市场分析"],
+        "tertiary": ["行业报告", "数据可视化", "产业分析", "医药市场"]
+      },
+      "semantic_patterns": [
+        "行业.*数据.*分析",
+        "医药.*市场.*规模",
+        "产业.*数据.*量化",
+        "数据.*整合.*分析"
+      ],
+      "description": "医药行业数据量化分析，多源数据整合与描述统计"
+    },
+    {
+      "expert_id": "QUALITATIVE",
+      "enabled": true,
+      "pre_create": {
+        "enabled": false
+      },
+      "trigger_keywords": {
+        "primary": ["质性研究", "扎根理论", "主题分析", "定性研究"],
+        "secondary": ["访谈分析", "编码分析", "焦点小组", "田野调查"],
+        "tertiary": ["现象学", "案例研究", "叙事分析", "民族志"]
+      },
+      "semantic_patterns": [
+        "质性.*研究.*分析",
+        "扎根理论.*编码",
+        "访谈.*分析.*研究",
+        "主题.*提取.*分析"
+      ],
+      "description": "质性研究分析，使用扎根理论或主题分析方法"
+    },
+    {
+      "expert_id": "STAKEHOLDER",
+      "enabled": true,
+      "pre_create": {
+        "enabled": false
+      },
+      "trigger_keywords": {
+        "primary": ["利益相关方", "stakeholder", "利益分析", "利益相关者"],
+        "secondary": ["权力利益矩阵", "网络分析", "利益博弈", "利益协调"],
+        "tertiary": ["政策参与者", "利益集团", "多方博弈", "利益冲突"]
+      },
+      "semantic_patterns": [
+        "利益相关.*分析",
+        "stakeholder.*分析",
+        "利益.*博弈.*研究",
+        "权力.*利益.*矩阵"
+      ],
+      "description": "利益相关方分析，使用权力-利益矩阵和网络分析方法"
+    },
+    {
+      "expert_id": "POLICY_METHODS",
+      "enabled": true,
+      "pre_create": {
+        "enabled": false
+      },
+      "trigger_keywords": {
+        "primary": ["政策文本", "方法学Skill", "方法 Skill", "政策工具分类", "policy text analysis"],
+        "secondary": ["content/context/process/actors", "content", "context", "process", "actors", "跨国比较", "政策评估"],
+        "tertiary": ["Moore 2015", "工具类型", "立场", "影响力", "证据绑定"]
+      },
+      "semantic_patterns": [
+        "政策文本.*分析",
+        "content.*context.*process.*actors",
+        "政策工具.*分类",
+        "方法学.*Skill",
+        "政策.*评估.*证据"
+      ],
+      "description": "论文 D1 方法学 Skill 包：政策文本分析、跨国比较、利益相关方分析、政策工具分类和政策评估"
+    },
+    {
+      "expert_id": "DRUG_PRICE_DB",
+      "enabled": true,
+      "pre_create": {
+        "enabled": false
+      },
+      "trigger_keywords": {
+        "primary": ["药价", "药品价格", "价格矩阵", "跨国药价", "price_type"],
+        "secondary": ["来源发现", "字段抽取", "异常检测", "异常审计", "BOT003主库", "Fact_Pricing"],
+        "tertiary": ["币种", "规格", "price field", "source discovery", "NULL + reason"]
+      },
+      "semantic_patterns": [
+        "药价.*来源.*字段",
+        "价格.*字段.*抽取",
+        "药品.*价格.*矩阵",
+        "price_type.*异常",
+        "PD-1.*药价"
+      ],
+      "description": "论文 D2 药价数据库 Skill 包：来源发现、价格字段抽取、口径对齐、异常审计和 BOT003 主库回放"
+    },
+    {
+      "expert_id": "POLICY_GRAPH",
+      "enabled": true,
+      "pre_create": {
+        "enabled": false
+      },
+      "trigger_keywords": {
+        "primary": ["Policy Graph", "政策图谱", "政策知识库", "政策实体", "issue-resolution"],
+        "secondary": ["实体关系", "关系抽取", "四段链", "问题方案", "source_refs", "BOT050"],
+        "tertiary": ["citation", "citations", "图谱可视化", "问题成因措施结果", "entity extraction"]
+      },
+      "semantic_patterns": [
+        "抽取.*实体.*关系",
+        "issue.*resolution",
+        "问题.*成因.*措施.*结果",
+        "Policy Graph.*场景",
+        "source_refs.*citations"
+      ],
+      "description": "论文 D3 Policy Graph Skill 包：政策实体、关系、issue-resolution 四段链、BOT050 可视化和专家复核"
+    },
+    {
+      "expert_id": "INTEGRATED_POLICY_RESEARCH",
+      "enabled": true,
+      "pre_create": {
+        "enabled": false
+      },
+      "trigger_keywords": {
+        "primary": ["端到端", "综合政策研究", "综合研究", "Agent流程", "Agent 工作流"],
+        "secondary": ["药价数据库", "Policy Graph", "方法学 Skill", "D1/D2/D3", "证据链"],
+        "tertiary": ["Planner", "Router", "Executor", "Evaluator", "baseline", "单轮 LLM"]
+      },
+      "semantic_patterns": [
+        "从.*研究问题.*报告",
+        "端到端.*政策.*研究",
+        "药价.*Policy Graph.*报告",
+        "D1.*D2.*D3",
+        "Agent.*单轮.*LLM"
+      ],
+      "description": "论文 D4 综合 Agent 工作流：Planner/Router/Executor/Evaluator 编排 D1 方法、D2 药价和 D3 Policy Graph"
+    }
+  ],
+
+  "fallback_behavior": {
+    "no_match": {
+      "action": "prompt_expert_selection",
+      "message": "我识别到您需要进行政策研究，但无法自动匹配到特定的研究方法。请选择：\n\n1. IEVBP - 带量采购政策实施效应研究\n2. HE_EVAL - 卫生经济学评价\n3. SIMULATION - 机制分析与政策仿真\n4. COMPARATIVE_POLICY - 跨国政策文本比较\n5. INDUSTRY_DATA - 医药行业数据量化\n6. QUALITATIVE - 质性研究分析\n7. STAKEHOLDER - 利益相关方分析\n8. POLICY_METHODS - 论文 D1 方法学 Skill 包\n9. DRUG_PRICE_DB - 论文 D2 药价数据库 Skill 包\n10. POLICY_GRAPH - 论文 D3 Policy Graph Skill 包\n11. INTEGRATED_POLICY_RESEARCH - 论文 D4 综合 Agent 工作流\n\n请回复编号或专家名称。"
+    },
+    "ambiguous_match": {
+      "action": "llm_disambiguation",
+      "message_template": "检测到多个可能的研究方法匹配，正在确认您的意图..."
+    }
+  },
+
+  "explicit_expert_bypass": {
+    "description": "When user explicitly specifies an expert, skip keyword matching",
+    "patterns": [
+      "用\\s*{expert_id}\\s*",
+      "使用\\s*{expert_id}\\s*",
+      "/{expert_id}",
+      "调用\\s*{expert_id}\\s*"
+    ],
+    "behavior": "direct_to_specified_expert"
+  }
+}

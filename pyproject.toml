@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bot003"
+version = "2.0.0"
+description = "BOT002 read-only data query + policy visualization MCP service + Flask dashboard"
+requires-python = ">=3.9"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "lamarwang" }]
+dependencies = [
+  "duckdb>=1.0",
+  "sqlglot>=23",
+  "flask>=3.0",
+  "flask-cors>=4.0",
+  "pydantic>=2.0",
+  "python-dotenv>=1.0",
+  "matplotlib>=3.7",
+  "plotly>=5.20",
+  "kaleido>=0.2.1",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-cov", "ruff", "black", "pre-commit", "pip-tools"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+# Bumped from py39 → py311 to match the active runtime (BOT003 .venv is Python
+# 3.14 per CLAUDE.md, but py311 is the CI target). py39 caused ruff to skip a
+# bunch of useful UP/N hints that target 3.10+ syntax.
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+# T3.1: same standardised set as bot050 / bot100. First enforcement surfaced
+# ~109 findings; 64 auto-fixable (applied), 45 deferred via the extended
+# ignore list below — they need semantic decisions (renaming attrs, picking
+# zip strict mode, etc.) that the standardisation roadmap tracks as a Tier 4
+# follow-up PR rather than blocking this configuration commit.
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "TCH"]
+ignore = [
+    "E501",  # line too long — relaxed per house style
+    "TC001", "TC002", "TC003",  # noisy TYPE_CHECKING moves (ruff alias for TCH*)
+    "SIM102", "SIM103", "SIM105", "SIM108",  # nested-if / contextlib-suppress
+    "E402",  # module-level import not at top — needed for sys.path hacks
+    "N818",  # exception class naming
+    "N802",  # http.server handler method names (do_GET)
+    # T4.7b deferred — pydantic field aliases / DataFrame locals:
+    "N806",  # non-lowercase var in func (mostly DataFrame column local copies)
+    "N815",  # mixed-case var in class scope (pydantic camelCase field aliases)
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+# First-enforcement: strict = false. Routes/util are largely typed already
+# but the analytics/ + scripts/ subtrees are dynamic. Tighten after the
+# initial finding-fix pass.
+python_version = "3.11"
+strict = false
+mypy_path = "src"
+packages = ["bot003"]
+
+[[tool.mypy.overrides]]
+module = ["duckdb.*", "plotly.*", "kaleido.*", "matplotlib.*", "scipy.*", "pandas.*"]
+ignore_missing_imports = true
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "-ra"
+# `scripts/` hosts the price-anomaly detector CLI (moved out of
+# src/bot003/qa/ in 2026-05). Add it so tests can do
+# `from price_anomaly_detector import ...` without the legacy
+# `bot003.qa.` prefix.
+pythonpath = ["scripts"]

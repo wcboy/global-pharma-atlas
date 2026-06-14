@@ -1,0 +1,137 @@
+{
+  "expert": "SIMULATION",
+  "version": "1.1",
+  "full_name": "Expert on Mechanism Analysis & Policy Simulation",
+  "description": "机制分析与政策仿真路径。覆盖博弈论支付矩阵/系统动力学流图构建、参数校准、多情景仿真到政策建议的全流程。",
+  "methodology": "Game Theory (Nash/Evolutionary) / System Dynamics (CLD+SFD) + Scenario Simulation",
+
+  "pre_create": {
+    "enabled": false
+  },
+
+  "circuit_breaker": {
+    "max_retries_default": 3,
+    "escalation_channel": "omni_channel",
+    "escalation_message_template": "🚨 ProSpec Circuit Breaker: Stage [{stage_id}] 在第 {retry_count} 次重试后持续 FAIL。\n原因: {last_eval_summary}\n状态已切换为 blocked_needs_human，请人工介入。"
+  },
+
+  "stages": [
+    {
+      "id": "S1_LITERATURE",
+      "name": "文献综述与模型框架设计",
+      "description": "文献综述+确定模型类型(博弈/系统动力学)+识别关键主体和变量",
+      "skills": ["deep_research"],
+      "gate_type": "user_approval",
+      "depends_on": [],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "literature_review.md", "description": "机制分析文献综述"},
+        {"file": "model_framework.json", "description": "模型框架(类型/主体/变量/假设)"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S2_MODEL_BUILD",
+      "name": "模型构建",
+      "description": "构建博弈支付矩阵/系统动力学流图,定义数学方程和参数",
+      "skills": ["doc_processing"],
+      "gate_type": "user_approval",
+      "depends_on": ["S1_LITERATURE"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "model_definition.md", "description": "模型数学定义"},
+        {"file": "model_code.py", "description": "可执行的仿真代码"},
+        {"file": "model_diagram.png", "description": "博弈树/支付矩阵或CLD/SFD图"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S3_CALIBRATION",
+      "name": "参数校准",
+      "description": "用历史数据或文献值校准模型参数,评估拟合质量",
+      "skills": ["web_scraping", "doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S2_MODEL_BUILD"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "parameter_table.csv", "description": "参数表(名称/值/来源/范围)"},
+        {"file": "calibration_report.md", "description": "校准报告(拟合指标)"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S4_SIMULATION",
+      "name": "仿真运行",
+      "description": "基准情景运行+均衡求解(博弈)或动态模拟(SD)+行为模式验证",
+      "skills": ["its_analysis"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S3_CALIBRATION"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": true,
+      "deliverables": [
+        {"file": "simulation_results.csv", "description": "仿真结果数据"},
+        {"file": "baseline_output.png", "description": "基准情景输出图"},
+        {"file": "equilibrium_analysis.md", "description": "均衡/动态分析报告"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S5_SCENARIOS",
+      "name": "多情景对比与政策建议",
+      "description": "多情景仿真(基准/政策变体/极端测试)+杠杆点识别+政策设计建议",
+      "skills": ["its_analysis", "doc_processing"],
+      "gate_type": "user_approval",
+      "depends_on": ["S4_SIMULATION"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "scenario_comparison.csv", "description": "多情景对比表"},
+        {"file": "scenario_plots/", "description": "情景对比图集"},
+        {"file": "policy_implications.md", "description": "政策建议与杠杆点分析"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S6_REPORT",
+      "name": "机制分析报告",
+      "description": "汇总为完整的机制分析与仿真报告",
+      "skills": ["deep_research"],
+      "gate_type": "user_approval",
+      "depends_on": ["S4_SIMULATION", "S5_SCENARIOS"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "final_report.md", "description": "完整机制分析与仿真报告"},
+        {"file": "appendix/", "description": "模型代码+参数表+仿真日志"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    }
+  ]
+}

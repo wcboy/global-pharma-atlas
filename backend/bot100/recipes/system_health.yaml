@@ -1,0 +1,29 @@
+version: 1
+title: "System Health Check"
+description: >
+  Quick system health verification workflow: runs self-check, reports
+  current queue status, and broadcasts health status. Useful as a
+  canary test or pre-flight check before larger pipelines.
+
+variables:
+  notify_channel:
+    required: false
+    default: "telegram"
+    description: "Channel to send health report to"
+
+steps:
+  - name: "self_check"
+    action: self_check
+    params: {}
+    on_fail: abort
+    timeout: 30
+
+  - name: "report"
+    action: broadcast_findings
+    params:
+      channels:
+        - "{{notify_channel}}"
+      text: "System health check passed"
+    depends_on: ["self_check"]
+    on_fail: continue
+    timeout: 60

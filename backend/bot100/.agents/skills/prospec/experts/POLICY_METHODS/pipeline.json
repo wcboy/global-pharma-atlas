@@ -1,0 +1,110 @@
+{
+  "expert": "POLICY_METHODS",
+  "version": "1.0",
+  "full_name": "Thesis D1 Method Skill Expert",
+  "description": "论文 D1 方法学 Skill 包路径。覆盖政策文本分析、跨国比较、利益相关方分析、政策工具分类和政策评估。",
+  "methodology": "Thesis D1 Skill package: policy text analysis, comparison, stakeholder mapping, policy instrument classification, policy evaluation",
+  "pre_create": {
+    "enabled": false
+  },
+  "circuit_breaker": {
+    "max_retries_default": 3,
+    "escalation_channel": "omni_channel",
+    "escalation_message_template": "ProSpec Circuit Breaker: POLICY_METHODS stage {stage_id} failed after {retry_count} retries: {last_eval_summary}"
+  },
+  "stages": [
+    {
+      "id": "S1_FRAME",
+      "name": "研究问题与方法 Skill 选择",
+      "description": "把用户问题拆成 D1 Skill 调用计划，明确材料范围、目标维度、输出 schema 和 fallback。",
+      "skills": ["deep_research", "doc_processing"],
+      "gate_type": "user_approval",
+      "depends_on": [],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "method_skill_plan.json", "description": "D1 Skill 调用计划与依赖关系"},
+        {"file": "input_manifest.md", "description": "政策材料、国家、药品、时间范围和人工确认点"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S2_TEXT_STRUCTURE",
+      "name": "政策文本四维结构化",
+      "description": "运行 skill_policy_text_analysis，生成 content/context/process/actors 对象和证据表。",
+      "skills": ["doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S1_FRAME"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "policy_text_analysis.json", "description": "四维结构化结果"},
+        {"file": "evidence_register.json", "description": "claim_id 到 source_offset/source_quote 的证据表"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S3_METHOD_BRANCHES",
+      "name": "方法分支执行",
+      "description": "按计划运行跨国比较、利益相关方、政策工具分类或政策评估分支。",
+      "skills": ["deep_research", "doc_processing", "web_scraping", "policy_scraping"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S2_TEXT_STRUCTURE"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "method_outputs/", "description": "各 D1 Skill 的结构化输出"},
+        {"file": "missing_log.csv", "description": "NULL/N/A/needs_review 记录"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S4_EVALUATOR_AUDIT",
+      "name": "证据与 schema 审计",
+      "description": "检查必填字段、枚举值、证据绑定、置信度阈值和跨 Skill 一致性。",
+      "skills": ["self_iteration"],
+      "gate_type": "user_approval",
+      "depends_on": ["S3_METHOD_BRANCHES"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "evaluation_audit.md", "description": "通过、部分通过、需补抽取和人工审核项"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S5_REPORT",
+      "name": "方法学分析报告",
+      "description": "生成带证据引用和边界声明的政策方法分析报告。",
+      "skills": ["doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S4_EVALUATOR_AUDIT"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "method_report.md", "description": "可审计政策方法分析报告"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    }
+  ]
+}

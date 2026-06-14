@@ -1,0 +1,58 @@
+{
+  "stage_id": "S0_SCOPE_CONFIRMATION",
+  "council_owner": "E1",
+  "description": "研究范围确认 — 品类、地域、时间线、关键词",
+  "steps": [
+    {
+      "id": "S0.1",
+      "action": "识别政策类型（国家集采 / 省际联盟 / 省级），确认牵头省份",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null,
+      "reset_reason": "test cleanup",
+      "reset_at": "2026-04-08T18:50:19.987283+00:00"
+    },
+    {
+      "id": "S0.2",
+      "action": "枚举完整目标省份/地区列表（含新疆兵团等非标行政区）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S0.3",
+      "action": "确认政策时间线（发文日期、执行日期、采购周期终止日、是否有接续批次）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S0.4",
+      "action": "设计 ≥4 组搜索关键词（正式标题/文号/品类+行政术语/排除词）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S0.5",
+      "action": "声明排除项（不采集的文件类型和来源）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S0.6",
+      "action": "输出 scope_report.md + region_list.json，通过 region_list.schema.json 验证",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S0.7",
+      "action": "用户确认研究范围（user_approval gate）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    }
+  ]
+}

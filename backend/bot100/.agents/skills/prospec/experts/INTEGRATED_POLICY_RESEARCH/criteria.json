@@ -1,0 +1,64 @@
+{
+  "expert": "INTEGRATED_POLICY_RESEARCH",
+  "version": "1.0",
+  "description": "Evaluator 评分标准 — 论文 D4 综合 Agent 工作流",
+  "scoring": {
+    "pass_threshold": 75,
+    "dimensions": [
+      {
+        "id": "orchestration_integrity",
+        "name": "编排完整性",
+        "weight": 0.25,
+        "threshold": 75,
+        "rubric": {
+          "90-100": "Planner/Router/Executor/Evaluator 对象齐备且任务拓扑可回放",
+          "70-89": "核心编排对象齐备",
+          "50-69": "任务依赖或角色边界不清",
+          "0-49": "直接生成报告，无可审计编排"
+        }
+      },
+      {
+        "id": "cross_skill_evidence",
+        "name": "跨 Skill 证据链",
+        "weight": 0.30,
+        "threshold": 75,
+        "rubric": {
+          "90-100": "D1/D2/D3 证据链、工具日志和缺失原因完整",
+          "70-89": "主要证据线完整",
+          "50-69": "部分证据线不完整",
+          "0-49": "综合结论无法追溯到输入和工具"
+        }
+      },
+      {
+        "id": "boundary_control",
+        "name": "边界控制",
+        "weight": 0.25,
+        "threshold": 75,
+        "rubric": {
+          "90-100": "所有缺口、人工复核和未完成项均阻断过度结论",
+          "70-89": "主要边界清楚",
+          "50-69": "存在过度概括风险",
+          "0-49": "把阶段性证据写成完成结论"
+        }
+      },
+      {
+        "id": "report_quality",
+        "name": "报告质量",
+        "weight": 0.20,
+        "threshold": 70,
+        "rubric": {
+          "90-100": "报告结构清楚，证据引用、表格和复核队列完整",
+          "70-89": "报告可用且边界明确",
+          "50-69": "报告结构或证据引用不足",
+          "0-49": "报告不可复核"
+        }
+      }
+    ]
+  },
+  "anti_leniency_rules": [
+    "禁止把 Agent 运行事实写成 Agent 优于 baseline 的结论",
+    "禁止用工程旁证替代人工评分或专家复核",
+    "任何 D1/D2/D3 子任务失败必须进入 cross_skill_audit",
+    "综合报告只能使用 Evaluator 通过或部分通过且披露边界的证据"
+  ]
+}

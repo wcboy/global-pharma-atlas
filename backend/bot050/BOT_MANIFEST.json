@@ -1,0 +1,44 @@
+{
+  "bot_id": "BOT050",
+  "version": "0.0.1",
+  "name": "BOT050 — Policy Graph",
+  "description": "Policy knowledge-graph editor: FastAPI backend with DuckDB persistence + LLM-driven entity/relation extraction + React Flow frontend npm package. Designed to be embedded as a panel in BOT003's web shell (post-MVP).",
+  "language": "Python 3.11+",
+  "platform": "macOS / Linux",
+  "entry_points": {
+    "backend": "uvicorn bot050.api.main:app --port 8050",
+    "frontend_dev": "cd frontend && npm run dev",
+    "frontend_build": "cd frontend && npm run build"
+  },
+  "interfaces": {
+    "http": {
+      "framework": "FastAPI",
+      "default_port": 8050,
+      "openapi": "/openapi.json",
+      "docs": "docs/api.md (auto-generated)"
+    },
+    "frontend_pkg": {
+      "name": "@bot050/ui",
+      "type": "npm",
+      "consumed_by": ["BOT003 (post-MVP)"]
+    }
+  },
+  "data_source": {
+    "name": "BOT050 graph database",
+    "format": "DuckDB",
+    "access": "read-write",
+    "default_path": "./data/graph.duckdb",
+    "env_override": "BOT050_DB_PATH"
+  },
+  "constraints": {
+    "write_scope": "BOT050/ only",
+    "python": ">=3.11",
+    "node": ">=20",
+    "llm_enabled": true,
+    "mcp_enabled": false,
+    "mcp_status": "deferred to post-MVP",
+    "no_telegram": true,
+    "no_internal_agent": true,
+    "embedding_target": "BOT003 web shell (post-MVP, M10)"
+  }
+}

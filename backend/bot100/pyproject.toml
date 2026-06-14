@@ -1,0 +1,136 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bot100"
+version = "0.1.0"
+description = "BOT100 — Harness orchestration + chat server (uvicorn FastAPI)"
+readme = "USAGE.md"
+requires-python = ">=3.11"
+license = {text = "AGPL-3.0-or-later"}
+authors = [{name = "lamarwang"}]
+# Pinned upper bounds intentionally loose; this project pulls in a heavy
+# scientific stack (pandas / numpy / statsmodels) where surprise major
+# bumps are rare. Tighten if a real CVE / regression surfaces.
+dependencies = [
+    "pandas",
+    "numpy",
+    "openai",
+    "statsmodels",
+    "matplotlib",
+    "seaborn",
+    "playwright",
+    "playwright-stealth",
+    "PyPDF2",
+    "pdfplumber",
+    "jupyter",
+    "requests",
+    "lxml",
+    "beautifulsoup4",
+    "pmdarima",
+    "httpx",
+    "python-dotenv",
+    "trafilatura",
+    "curl_cffi",
+    "scrapling",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pydantic>=2.0",
+    "python-multipart>=0.0.20",
+    "tiktoken>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9.0",
+    "pytest-asyncio>=0.23,<1.0",
+    "ruff>=0.4,<1.0",
+    "mypy>=1.10,<2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src", "server"]
+
+# ── ruff ────────────────────────────────────────────────────────────────────
+# Same lint set as bot050. We exclude the projects/ subtree on first pass:
+# it has its own one-off scripts (ievbp-dental-implant, fei-county-aging,
+# etc.) and enforcing the full set there before triaging would generate
+# noise that drowns out real findings in src/ + server/.
+#
+# CURRENT STATE (T3.1): First enforcement surfaced ~1360 findings, the
+# majority being `UP045` (Optional → X | None) and `I001` (import sort).
+# These are NOT yet fixed — the plan documents this as a follow-up cleanup
+# PR (Tier 4 in the standardisation roadmap). CI does not run ruff against
+# bot100 yet; the config sits here for local use and as the target spec for
+# the follow-up PR.
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "server", "tests"]
+extend-exclude = [
+    "venv",
+    "projects",
+    "data",
+    "memory",
+    "logs",
+    "tasks",
+    "recipes",
+    "docs",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "TCH"]
+# Same relaxations as bot050: TC*/SIM103/SIM105/SIM108/E402/N818 are noisy on
+# first enforcement; revisit after the initial drift-fix PR.
+ignore = [
+    "E501",
+    "TC001", "TC002", "TC003",
+    "SIM102", "SIM103", "SIM105", "SIM108", "SIM117",
+    "E402", "N818",
+    "N806",  # stats / telegram locals (X, EDIT_INTERVAL, …)
+    "B904",  # raise ValidationError(...) from e — follow-up
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+# ── mypy ────────────────────────────────────────────────────────────────────
+# First-enforcement: strict = false. Once the obvious findings clear we can
+# flip to strict the same way bot050 did.
+[tool.mypy]
+python_version = "3.11"
+strict = false
+mypy_path = "src"
+packages = ["harness", "server", "channels"]
+plugins = []
+exclude = ["projects/", "tasks/", "memory/", "venv/"]
+
+[[tool.mypy.overrides]]
+module = [
+    "uvicorn.*",
+    "playwright.*",
+    "playwright_stealth.*",
+    "trafilatura.*",
+    "curl_cffi.*",
+    "scrapling.*",
+    "pmdarima.*",
+    "statsmodels.*",
+    "tiktoken.*",
+    "PyPDF2.*",
+    "pdfplumber.*",
+]
+ignore_missing_imports = true
+
+# ── pytest ──────────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers --strict-config"
+markers = [
+    "live_llm: tests that hit a real LLM provider (excluded from CI; weekly manual)",
+    "slow: tests that take > 1s (excluded from default run via -m 'not slow')",
+]

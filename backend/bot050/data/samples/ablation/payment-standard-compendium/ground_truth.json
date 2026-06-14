@@ -1,0 +1,513 @@
+{
+  "_meta": {
+    "source_file": "source.md",
+    "source_origin": "samples/医保支付标准政策汇编.docx",
+    "annotated_by": "claude (draft) -> maintainer (review)",
+    "annotated_at": "2026-05-10",
+    "annotation_strategy": "high-recall salient core only — actors that appear 3+ times, instruments named explicitly, relations stated as policy directives. Per spec §6.5 ablation expects ground truth to be the stable core LLM 'should' recover, not exhaustive long tail.",
+    "controlled_vocab_version": "BOT050 persistence/types.py @ feature/bot050-hyperextract-borrow"
+  },
+  "entities": [
+    {
+      "label": "国务院办公厅",
+      "actor_type": "government",
+      "description_short": "国务院综合协调机构，主导医改顶层设计",
+      "aliases": ["国办"],
+      "attributes": {"level": "国家级", "role": "policy_issuer"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "国家医疗保障局",
+      "actor_type": "government",
+      "description_short": "医保支付标准 / 目录 / 集采 / 谈判主管部门",
+      "aliases": ["国家医保局", "医保局"],
+      "attributes": {"level": "国家级", "role": "payer_regulator", "established": "2018"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "人力资源社会保障部",
+      "actor_type": "government",
+      "description_short": "原医保支付管理职能在 2018 国家医保局成立前主导",
+      "aliases": ["人社部", "国家人社部"],
+      "attributes": {"level": "国家级", "role": "former_payer_regulator"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "国家发展和改革委员会",
+      "actor_type": "government",
+      "description_short": "原药品政府定价和价格改革主管部门",
+      "aliases": ["发改委", "发展改革委"],
+      "attributes": {"level": "国家级", "role": "price_regulator"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "国家卫生健康委员会",
+      "actor_type": "government",
+      "description_short": "医疗机构和医务人员监管、医改协同部门",
+      "aliases": ["卫健委", "国家卫生计生委", "卫生计生委", "国家卫生健康委办公厅"],
+      "attributes": {"level": "国家级"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "省级医保部门",
+      "actor_type": "government",
+      "description_short": "省级医保支付标准、集采、目录调整主管",
+      "aliases": ["省级医保局", "省医保部门"],
+      "attributes": {"level": "省级", "role": "payer_regulator"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "医保经办机构",
+      "actor_type": "intermediary",
+      "description_short": "医保基金支付经办、定点协议管理、谈判协调",
+      "aliases": ["国家医保经办机构", "地方医保经办机构", "医保基金管理中心"],
+      "attributes": {"role": "claims_admin"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "公立医院",
+      "actor_type": "provider",
+      "description_short": "医保支付方式改革覆盖的核心医疗机构",
+      "aliases": [],
+      "attributes": {"ownership": "public"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "定点医疗机构",
+      "actor_type": "provider",
+      "description_short": "和医保经办机构签订定点协议的医疗机构（含公立和社会办医）",
+      "aliases": ["定点机构"],
+      "attributes": {"contract_status": "designated"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "零售药店",
+      "actor_type": "provider",
+      "description_short": "门诊处方外流和'双通道'药品供应渠道",
+      "aliases": ["定点零售药店"],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "医药企业",
+      "actor_type": "supplier",
+      "description_short": "药品生产经营者，谈判药品和集采的供方",
+      "aliases": ["药品生产经营者", "谈判药品企业", "生产经营者"],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "参保患者",
+      "actor_type": "patient",
+      "description_short": "基本医保参保人员，自付分担方为政策受益与承担方",
+      "aliases": ["参保人员", "患者", "参保人"],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "医保支付标准",
+      "actor_type": "instrument",
+      "description_short": "医保基金支付药品费用结算的基准价",
+      "aliases": ["支付标准"],
+      "attributes": {"first_named": "2015-05-04 发改价格〔2015〕904号"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "国家医保药品目录",
+      "actor_type": "instrument",
+      "description_short": "国家基本医疗保险、生育保险和工伤保险药品目录",
+      "aliases": ["药品目录", "医保目录", "《药品目录》"],
+      "attributes": {"adjustment_cycle": "approximately annual"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "国家组织药品集中带量采购",
+      "actor_type": "instrument",
+      "description_short": "招采合一、量价挂钩的国家级集中采购机制",
+      "aliases": ["国家集采", "集中带量采购", "集采", "国采"],
+      "attributes": {"established": "2018-11-15", "principle": "招采合一、量价挂钩"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "省级集中带量采购",
+      "actor_type": "instrument",
+      "description_short": "省级或省际联盟开展的集中带量采购",
+      "aliases": ["省级集采", "省际联盟集采"],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "医保准入谈判",
+      "actor_type": "instrument",
+      "description_short": "国家医保局对独家品种 / 谈判药品的价格协商机制",
+      "aliases": ["医保谈判", "目录准入谈判", "国谈"],
+      "attributes": {"protocol_term_years": 2},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "仿制药质量和疗效一致性评价",
+      "actor_type": "instrument",
+      "description_short": "仿制药与原研药等效性评价制度，影响支付标准分组",
+      "aliases": ["一致性评价", "过评"],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "按病种付费",
+      "actor_type": "instrument",
+      "description_short": "复合型医保支付方式之一，按疾病分组打包付费",
+      "aliases": ["按疾病诊断相关分组付费", "DRG"],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "按人头付费",
+      "actor_type": "instrument",
+      "description_short": "复合型医保支付方式之一",
+      "aliases": [],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "甲类药品",
+      "actor_type": "instrument",
+      "description_short": "医保目录中按支付标准全额纳入分担的药品类别",
+      "aliases": [],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "乙类药品",
+      "actor_type": "instrument",
+      "description_short": "医保目录中需先自付一定比例后再分担的药品类别",
+      "aliases": [],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "麻醉药品和第一类精神药品",
+      "actor_type": "instrument",
+      "description_short": "执行政府定价的特殊药品类别，支付标准按政府定价确定",
+      "aliases": ["麻精药品", "麻醉药品", "第一类精神药品"],
+      "attributes": {"pricing_mode": "government_set"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "省级招标采购平台",
+      "actor_type": "platform",
+      "description_short": "招标、采购、交易、结算、监督一体化的省级集采基础设施",
+      "aliases": [],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "异地就医直接结算系统",
+      "actor_type": "platform",
+      "description_short": "符合转诊规定的异地就医住院费用直接结算的全国联网系统",
+      "aliases": ["全国医保信息联网", "医保信息联网"],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    }
+  ],
+  "relations": [
+    {
+      "src_label": "国务院办公厅",
+      "dst_label": "国家医疗保障局",
+      "label": "印发支付方式改革指导意见",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "国办向医保局下达支付方式改革任务",
+      "description_detailed": "国务院办公厅通过国办发〔2017〕55号、国办发〔2019〕2号、国办发〔2021〕2号 等文件向国家医保局下达支付方式改革、集采试点和集采常态化的执行任务。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "国家医疗保障局",
+      "dst_label": "医药企业",
+      "label": "开展医保准入谈判",
+      "interaction_type": "contractual",
+      "direction": "directed",
+      "description_short": "医保局与药企就独家品种谈判形成支付标准",
+      "description_detailed": "国家医保局组织谈判组与谈判药品企业现场谈判，谈判达成一致的药品纳入药品目录范围并确定全国统一的医保支付标准。协议有效期原则上 2 年。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "国家医疗保障局",
+      "dst_label": "国家医保药品目录",
+      "label": "动态调整目录",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "医保局每年/定期组织目录调整工作",
+      "description_detailed": "国家医保局发布年度药品目录调整工作方案，组织企业申报、专家评审、谈判和竞价，最终公布新版国家医保药品目录。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "国家组织药品集中带量采购",
+      "dst_label": "医保支付标准",
+      "label": "确定支付标准基准",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "集采中选价格作为同通用名药品的医保支付标准基准",
+      "description_detailed": "对集中采购的药品，以集中采购价格作为医保支付标准；同通用名下原研药、参比制剂、通过一致性评价的仿制药实行同一医保支付标准。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "医保支付标准",
+      "dst_label": "参保患者",
+      "label": "界定患者自付边界",
+      "interaction_type": "money_flow",
+      "direction": "directed",
+      "description_short": "高于支付标准的部分由患者自付",
+      "description_detailed": "患者使用价格高于支付标准的药品，超出支付标准的部分由患者自付；患者使用价格不高于支付标准的药品，按比例由医保和患者分担。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "医保经办机构",
+      "dst_label": "定点医疗机构",
+      "label": "签订协议管理",
+      "interaction_type": "contractual",
+      "direction": "directed",
+      "description_short": "医保经办与定点机构通过协议管理结算",
+      "description_detailed": "医保经办机构和定点医疗机构之间建立谈判协商机制与风险分担机制，承担基金支付、药品采购费用结算、定点机构协议管理等职能。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "医保经办机构",
+      "dst_label": "医药企业",
+      "label": "推进医保基金直接结算",
+      "interaction_type": "money_flow",
+      "direction": "directed",
+      "description_short": "医保基金跳过医院与药企直接结算货款",
+      "description_detailed": "中发〔2020〕5号、国办发〔2021〕36号 等文件推动医保基金与医药企业直接结算，缓解医院垫付压力，配合集采落地。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "公立医院",
+      "dst_label": "参保患者",
+      "label": "提供诊疗服务",
+      "interaction_type": "service_flow",
+      "direction": "directed",
+      "description_short": "医院提供医保覆盖的诊疗服务",
+      "description_detailed": "试点城市区域内所有公立医院在医保支付方式改革下提供诊疗服务并接受医保监管。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "公立医院",
+      "dst_label": "按病种付费",
+      "label": "执行支付方式",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "公立医院在医保支付方式改革下执行 DRG/DIP",
+      "description_detailed": "公立医院在医保支付方式改革下，按病种、按人头、按服务单元等复合型方式与医保经办机构结算。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "省级医保部门",
+      "dst_label": "医保支付标准",
+      "label": "调整地方支付标准",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "省级医保部门基于市场竞争和集采结果调整支付标准",
+      "description_detailed": "省级医保部门可根据市场竞争情况、同通用名药品价格或药品集中带量采购中选结果等，调整该药品的医保支付标准。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "省级医保部门",
+      "dst_label": "省级集中带量采购",
+      "label": "组织省级集采",
+      "interaction_type": "contractual",
+      "direction": "directed",
+      "description_short": "省级医保部门组织省级或省际联盟集采",
+      "description_detailed": "省级医保部门统筹协调开展省级或省际联盟集中带量采购，确定中选价格并作为支付标准基础。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "仿制药质量和疗效一致性评价",
+      "dst_label": "医保支付标准",
+      "label": "决定分组适用支付标准",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "通过/未通过一致性评价决定支付标准的分组规则",
+      "description_detailed": "已通过一致性评价（含视同过评和生物类似药）的品种按通用名确定统一支付标准；未过评的仿制药支付标准不得高于已过评的同通用名药品。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "国家医疗保障局",
+      "dst_label": "省级招标采购平台",
+      "label": "推动平台一体化建设",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "中发〔2020〕5号 推动省级一体化平台",
+      "description_detailed": "以医保支付为基础，建立招标、采购、交易、结算、监督一体化的省级招标采购平台。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "国家医疗保障局",
+      "dst_label": "异地就医直接结算系统",
+      "label": "推进全国联网",
+      "interaction_type": "information_flow",
+      "direction": "directed",
+      "description_short": "在全国推进医保信息联网实现异地直接结算",
+      "description_detailed": "国办发〔2017〕37号 部署在全国推进医保信息联网，实现符合转诊规定的异地就医住院费用直接结算。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "麻醉药品和第一类精神药品",
+      "dst_label": "医保支付标准",
+      "label": "按政府定价确定支付标准",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "麻精药品的支付标准按政府定价确定",
+      "description_detailed": "执行政府定价的麻醉药品和第一类精神药品，支付标准按照政府定价确定。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "甲类药品",
+      "dst_label": "参保患者",
+      "label": "按支付标准全额分担",
+      "interaction_type": "money_flow",
+      "direction": "directed",
+      "description_short": "甲类药按支付标准和分担办法支付",
+      "description_detailed": "参保人使用甲类药品按基本医疗保险规定的支付标准及分担办法支付。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "乙类药品",
+      "dst_label": "参保患者",
+      "label": "先自付再分担",
+      "interaction_type": "money_flow",
+      "direction": "directed",
+      "description_short": "乙类药需先自付一定比例后再分担",
+      "description_detailed": "参保人使用乙类药品按基本医疗保险规定的支付标准，先由参保人自付一定比例后，再按基本医疗保险规定的分担办法支付。先行自付比例由省级或统筹地区医保行政部门确定。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "国家医疗保障局",
+      "dst_label": "国家组织药品集中带量采购",
+      "label": "组织国家集采",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "医保局牵头组织国家集中带量采购",
+      "description_detailed": "国家医保局在国务院办公厅授权下牵头组织国家组织药品集中采购和使用试点，从 4+7 试点扩展至全国常态化。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "零售药店",
+      "dst_label": "参保患者",
+      "label": "凭处方供药",
+      "interaction_type": "service_flow",
+      "direction": "directed",
+      "description_short": "国发〔2016〕78号 探索处方外流到零售药店",
+      "description_detailed": "探索医院门诊患者多渠道购药模式，患者可凭处方到零售药店购药；定点零售药店参与集中带量采购、纳入'双通道'管理。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    }
+  ],
+  "groups": [
+    {
+      "label": "医保支付标准协同闭环",
+      "semantic_type": "process",
+      "member_labels": [
+        "国家组织药品集中带量采购",
+        "医保准入谈判",
+        "医保支付标准",
+        "国家医保药品目录",
+        "仿制药质量和疗效一致性评价"
+      ],
+      "description": "国家集采 / 谈判 / 一致性评价 / 目录调整 共同决定医保支付标准的形成和动态调整闭环。",
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "医保支付方式改革",
+      "semantic_type": "institutional",
+      "member_labels": ["按病种付费", "按人头付费", "按病种付费", "公立医院", "医保经办机构"],
+      "description": "覆盖县域和试点城市公立医院的复合型支付方式制度改革（DRG/DIP/按人头/按服务单元）。",
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "医保监管主体",
+      "semantic_type": "institutional",
+      "member_labels": [
+        "国务院办公厅",
+        "国家医疗保障局",
+        "人力资源社会保障部",
+        "国家发展和改革委员会",
+        "国家卫生健康委员会",
+        "省级医保部门"
+      ],
+      "description": "中央和省级两层医保政策制定与执行的监管主体网络。",
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "支付标准接受方",
+      "semantic_type": "process",
+      "member_labels": ["甲类药品", "乙类药品", "麻醉药品和第一类精神药品", "参保患者"],
+      "description": "受医保支付标准约束的药品类别和患者侧自付分担流。",
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    }
+  ],
+  "issues": [
+    {
+      "label": "支付标准动态调整滞后",
+      "severity": "medium",
+      "status": "in_progress",
+      "description": "原则上每两年调整一次，但跨省执行差异和调整周期与市场变化脱节，导致部分品种支付标准滞后于市场实际价格。",
+      "anchored_entity_labels": ["医保支付标准", "省级医保部门"],
+      "anchored_relation_labels": ["省级医保部门 -> 医保支付标准 | 调整地方支付标准"],
+      "resolution_notes": null
+    },
+    {
+      "label": "未过评仿制药支付标准悬空",
+      "severity": "medium",
+      "status": "in_progress",
+      "description": "未通过一致性评价的仿制药支付标准仅约束'不得高于已过评药品'，缺乏正向定价依据，存在'劣币驱逐良币'风险。",
+      "anchored_entity_labels": ["仿制药质量和疗效一致性评价", "医保支付标准"],
+      "anchored_relation_labels": [
+        "仿制药质量和疗效一致性评价 -> 医保支付标准 | 决定分组适用支付标准"
+      ],
+      "resolution_notes": null
+    },
+    {
+      "label": "省际联盟集采支付标准协同复杂",
+      "severity": "high",
+      "status": "open",
+      "description": "省级和省际联盟集中带量采购中选价格在跨省份之间执行口径不一，加之与国家集采、医保谈判结果叠加，省级医保部门需要平衡多套基准形成本省支付标准。",
+      "anchored_entity_labels": ["省级集中带量采购", "省级医保部门", "医保支付标准"],
+      "anchored_relation_labels": [
+        "省级医保部门 -> 省级集中带量采购 | 组织省级集采",
+        "省级医保部门 -> 医保支付标准 | 调整地方支付标准"
+      ],
+      "resolution_notes": null
+    },
+    {
+      "label": "谈判药品续约规则复杂度高",
+      "severity": "medium",
+      "status": "in_progress",
+      "description": "医保办发〔2022〕年规则区分'调整支付范围'和'不调整支付范围'两套支付标准降幅算法（比值 A、比值 B），实际操作中企业测算和医保审核难度大。",
+      "anchored_entity_labels": ["医保准入谈判", "医保支付标准", "国家医疗保障局", "医药企业"],
+      "anchored_relation_labels": [
+        "国家医疗保障局 -> 医药企业 | 开展医保准入谈判"
+      ],
+      "resolution_notes": null
+    }
+  ],
+  "chunk_meta": [],
+  "raw_llm_responses": []
+}

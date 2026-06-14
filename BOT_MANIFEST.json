@@ -1,0 +1,84 @@
+{
+  "bot_id": "BOT003",
+  "version": "2.1.0",
+  "name": "BOT003 — Pharma Data Pipeline + Visualization Service",
+  "description": "Unified visual project stack for BOT001 (scraper + ETL), BOT002 (entity resolution + DuckDB warehouse), BOT003 (read-only query layer + 19 MCP tools + Flask/React dashboard), BOT050 (policy graph), and BOT100 (research-agent chat/tools). BOT003 owns the data lake at data/ and the full-stack lifecycle at ops/.",
+  "language": "Python 3.9+",
+  "platform": "macOS / Linux",
+  "entry_points": {
+    "full_stack_start": "ops/start_all.sh",
+    "full_stack_stop": "ops/stop_all.sh",
+    "full_stack_restart": "ops/restart_all.sh",
+    "full_stack_health": "ops/health_check.sh --wait 60",
+    "full_stack_doctor": "ops/doctor.sh",
+    "mcp_server": "python -m bot003.mcp.server",
+    "dashboard_backend": "python -m bot003.dashboard.app",
+    "frontend": "cd web && npm run dev",
+    "policy_graph_api_bot050": "cd backend/bot050 && uvicorn bot050.api.main:create_app --factory --host 127.0.0.1 --port 8050",
+    "chat_server_bot100": "cd backend/bot100 && BOT100_HOME=$PWD PYTHONPATH=$PWD/src uvicorn server.chat_server:app --host 127.0.0.1 --port 8100",
+    "etl_mcp_bot002": "python -m bot002.mcp",
+    "scraper_dispatcher_bot001": "python backend/bot001/etl/dispatcher.py <module>"
+  },
+  "backend_modules": {
+    "bot001": {
+      "path": "backend/bot001",
+      "role": "Country-level scrapers + raw → washed CSV ETL (writes data/RAW_DATA, data/WASHED_DATA, data/update_report.json)",
+      "history": "Merged via git subtree from the standalone BOT001 repo on 2026-05-02; the original standalone repo was archived after the merge."
+    },
+    "bot002": {
+      "path": "backend/bot002",
+      "role": "9-tool MCP server: sync_bot001_snapshot, run_resolver, run_pricing_adapter, validate_contract, bootstrap_warehouse, merge_country, query_warehouse, inspect_freshness, parity_check (writes data/01_raw, data/02_dictionaries, data/03_staging, data/04_warehouse).",
+      "history": "Merged via git subtree from the standalone BOT002 repo on 2026-05-02; the original standalone repo was archived after the merge."
+    },
+    "bot050": {
+      "path": "backend/bot050",
+      "role": "Policy graph FastAPI service, DuckDB graph store, issue/solution exports, and graph post-processing used by the embedded web shell.",
+      "default_port": 8050
+    },
+    "bot100": {
+      "path": "backend/bot100",
+      "role": "Research-agent chat server, BaseTool registry, MCP-visible tools, and BOT050 read-only graph bridge used by the embedded web shell.",
+      "default_port": 8100
+    }
+  },
+  "interfaces": {
+    "mcp": {
+      "protocol": "MCP 2024-11-05",
+      "transport": "stdio",
+      "tool_count": 19,
+      "docs": "docs/mcp-tools.md"
+    },
+    "http": {
+      "framework": "Flask 3",
+      "default_port": 5001,
+      "docs": "docs/dashboard-api.md"
+    },
+    "full_stack": {
+      "manifest": "ops/service_manifest.json",
+      "browser_entrypoint": "http://localhost:5173",
+      "ports": [5001, 5173, 8050, 8100],
+      "docs": "docs/deployment.md"
+    }
+  },
+  "data_lake": {
+    "root": "data/",
+    "owner": "BOT003 (was split across BOT001/data + BOT002/data pre-merge)",
+    "layout": {
+      "WASHED_DATA/": "BOT001 cleaned per-country CSVs (002_<CC>.csv, 003_PR.csv, 003_PPP.csv, 002_US_NADAC.csv)",
+      "RAW_DATA/": "BOT001 raw scraper output, per-country dirs",
+      "01_raw/": "BOT002 sync_bot001_snapshot timestamped snapshots",
+      "02_dictionaries/": "BOT002 resolver dictionaries",
+      "03_staging/": "BOT002 resolved + priced parquet + parity baselines",
+      "04_warehouse/": "BOT002 master_database_v3.duckdb (canonical query target)"
+    },
+    "default_db_path": "data/04_warehouse/master_database_v3.duckdb",
+    "env_overrides": ["BOT002_DB_PATH", "BOT003_DATA_ROOT", "BOT001_ROOT", "BOT001_WASHED_ROOT"]
+  },
+  "constraints": {
+    "write_scope": "BOT003/output/ + BOT003/data/ + BOT003/logs/",
+    "python": ">=3.9",
+    "no_llm_in_dashboard": true,
+    "no_telegram": true,
+    "no_internal_agent": true
+  }
+}

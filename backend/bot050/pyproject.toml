@@ -1,0 +1,85 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bot050"
+version = "0.0.1"
+description = "BOT050 — Policy knowledge-graph editor (FastAPI backend)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "AGPL-3.0-or-later"}
+authors = [{name = "lamarwang"}]
+dependencies = [
+    "fastapi>=0.110,<1.0",
+    "uvicorn[standard]>=0.27,<1.0",
+    "pydantic>=2.6,<3.0",
+    "pydantic-settings>=2.2,<3.0",
+    "httpx>=0.27,<1.0",
+    "duckdb>=0.10,<2.0",
+    "python-ulid>=2.2,<3.0",
+    "python-multipart>=0.0.9,<1.0",
+    "rapidfuzz>=3.6,<4.0",
+    "python-docx>=1.2.0",
+    "pypdf>=6.10.2",
+    "pypandoc>=1.13",
+    "PyJWT>=2.8,<3.0",
+    "bcrypt>=4.1,<5.0",
+    "pymupdf>=1.24,<2.0",
+    "cryptography>=42,<47",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9.0",
+    "pytest-asyncio>=0.23,<1.0",
+    "ruff>=0.4,<1.0",
+    "mypy>=1.10,<2.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/src/bot050"]
+
+[tool.hatch.build.targets.sdist]
+include = ["backend/src/bot050", "README.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests/backend"]
+pythonpath = ["."]
+python_files = ["test_*.py"]
+addopts = "-ra --strict-markers --strict-config"
+markers = [
+    "live_llm: tests that hit a real LLM provider (excluded from CI; weekly manual)",
+    "llm_golden: tests that load a golden LLM response fixture",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["backend/src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "TCH"]
+# TC*/SIM105/SIM108/E402: relax until refactors; N818 internal test exception name.
+ignore = ["E501", "TC001", "TC002", "TC003", "SIM102", "SIM105", "SIM108", "E402", "N818"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "backend/src"
+packages = ["bot050"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["uvicorn.*", "pypandoc"]
+ignore_missing_imports = true
+
+[dependency-groups]
+dev = [
+    "respx>=0.23.1",
+]

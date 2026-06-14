@@ -1,0 +1,130 @@
+{
+  "expert": "INTEGRATED_POLICY_RESEARCH",
+  "version": "1.0",
+  "full_name": "Thesis D4 End-to-End Policy Research Expert",
+  "description": "论文 D4 综合案例工作流。组合 D1 方法 Skill、D2 药价数据库、D3 Policy Graph，并通过 Planner/Router/Executor/Evaluator 审计闭环生成综合报告。",
+  "methodology": "Four-role Agent orchestration over D1/D2/D3 thesis Skills",
+  "pre_create": {
+    "enabled": false
+  },
+  "circuit_breaker": {
+    "max_retries_default": 3,
+    "escalation_channel": "omni_channel",
+    "escalation_message_template": "ProSpec Circuit Breaker: INTEGRATED_POLICY_RESEARCH stage {stage_id} failed after {retry_count} retries: {last_eval_summary}"
+  },
+  "stages": [
+    {
+      "id": "S1_RESEARCH_QUESTION",
+      "name": "综合研究问题和边界确认",
+      "description": "确认研究问题、政策场景、药品/国家范围、材料包、可用证据和禁止替代项。",
+      "skills": ["doc_processing"],
+      "gate_type": "user_approval",
+      "depends_on": [],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "research_question_contract.md", "description": "目标、范围、输入材料、不可替代对象和验收标准"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S2_PLANNER_ROUTER",
+      "name": "Planner/Router 任务拓扑",
+      "description": "把问题拆成 D1/D2/D3 子任务，并为每个子任务选择 Skill、工具、参数和 fallback。",
+      "skills": ["doc_processing", "self_iteration"],
+      "gate_type": "user_approval",
+      "depends_on": ["S1_RESEARCH_QUESTION"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "task_topology.json", "description": "subtask_id、goal、required_skills、dependencies、success_criteria、fallback"},
+        {"file": "routing_plan.json", "description": "Skill/tool/parameter selection and capability gaps"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S3_EXECUTE_D1_D2_D3",
+      "name": "D1/D2/D3 证据线执行",
+      "description": "并行或串行执行方法、药价数据库和 Policy Graph 子任务，保留工具日志和中间产物。",
+      "skills": ["deep_research", "doc_processing", "read_file", "scrape", "policy_scraping"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S2_PLANNER_ROUTER"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "d1_method_outputs/", "description": "D1 方法 Skill 产物"},
+        {"file": "d2_price_outputs/", "description": "D2 药价数据产物"},
+        {"file": "d3_graph_outputs/", "description": "D3 Policy Graph 产物"},
+        {"file": "execution_log.jsonl", "description": "工具调用和中间结果日志"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S4_EVALUATOR_GATE",
+      "name": "跨 Skill 证据审计",
+      "description": "检查 schema、证据、NULL reason、source_refs、口径可比性和跨任务一致性。",
+      "skills": ["self_iteration"],
+      "gate_type": "user_approval",
+      "depends_on": ["S3_EXECUTE_D1_D2_D3"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "cross_skill_audit.md", "description": "通过、部分通过、需补抽取、需人工审核和拒收项"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S5_SYNTHESIS_REPORT",
+      "name": "综合政策分析报告",
+      "description": "整合 D1/D2/D3 审核通过的证据，生成结构化报告和边界声明。",
+      "skills": ["doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S4_EVALUATOR_GATE"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "integrated_policy_report.md", "description": "带证据链和边界声明的综合报告"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S6_REPLAY_PACKAGE",
+      "name": "可回放包和对照入口",
+      "description": "整理输入包、运行日志、报告、风险审计和对照实验入口。",
+      "skills": ["doc_processing", "self_iteration"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S5_SYNTHESIS_REPORT"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "replay_manifest.json", "description": "输入、工具日志、输出和审计文件索引"},
+        {"file": "agent_vs_llm_review_entry.md", "description": "可选对照实验评分入口"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    }
+  ]
+}

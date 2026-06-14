@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Env
+.env
+
+# Frontend
+node_modules/
+dist/
+
+# Runtime
+output/*
+!output/.gitkeep
+logs/*
+!logs/.gitkeep
+backend/bot002/output/
+backend/bot050/data/codex_jobs/
+.worktrees/
+.claude/worktrees/
+
+# OS
+.DS_Store
+
+# Local state (not in plan, but discovered post-C2)
+.nanospecter/
+.myenv/
+.learnings
+.playwright-cli/
+
+# Canonical data lake (post BOT001+BOT002 → BOT003 merge, 2026-05-02).
+# 37GB of CSVs / DuckDB / parquet are too large to track. Layout
+# documented in BOT_MANIFEST.json + README.md.
+data/
+.gitnexus
+
+# Local symlink to canonical data lake (per-dev, path varies)
+backend/bot001/data

@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bot002"
+version = "2.0.0"
+description = "Medical Data Architect — MCP-only backend for Global Pharma Atlas"
+requires-python = ">=3.9"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "lamarwang" }]
+dependencies = [
+    "pandas>=2.0",
+    "duckdb>=1.5",
+    "python-dotenv>=1.0",
+    "mcp>=1.0",
+    "pyarrow>=14.0",
+    "openai>=1.0",
+    "requests>=2.31",
+    "rapidfuzz>=3.6",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+# ── ruff (T3.1: aligned with bot050 / bot100 / root) ─────────────────────────
+# bot002 is the data-architect MCP backend. Targets py311; same lint set as
+# the rest of the monorepo. Strict mypy is off for the first pass.
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "TCH"]
+# 197 of 214 findings auto-fixed in the T3.1 enforcement commit; remaining 17
+# need semantic decisions (E701 type-stub style, B017 broad raise, etc.) and
+# are deferred to a follow-up cleanup PR — same approach as bot003 root.
+ignore = [
+    "E501",  # long lines
+    "TC001", "TC002", "TC003",  # noisy TYPE_CHECKING moves
+    "SIM102", "SIM103", "SIM105", "SIM108",  # nested-if / contextlib-suppress
+    "E402",  # module-level import not at top
+    "N818",  # exception class naming
+    "E701",  # multiple-statements-on-one-line (10 hits in type-stub style code)
+    "B007",  # unused-loop-control-variable (3 hits)
+    "B017",  # broad pytest.raises(Exception) (1 hit; intentional probe)
+    "B905",  # zip without strict= (1 hit)
+    "C416",  # redundant comprehension (1 hit)
+    "N814",  # camelcase imported as constant (1 hit)
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+mypy_path = "src"
+packages = ["bot002"]
+
+[[tool.mypy.overrides]]
+module = ["mcp.*", "pyarrow.*", "duckdb.*", "rapidfuzz.*"]
+ignore_missing_imports = true

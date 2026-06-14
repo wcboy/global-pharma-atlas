@@ -1,0 +1,340 @@
+{
+  "task_name": "BfArM_Festbetraege_AutoUpdate",
+  "description": "自动监控并下载德国 BfArM Festbeträge PDF 文件",
+  "source_url": "https://www.bfarm.de/DE/Arzneimittel/Arzneimittelinformationen/Festbetraege-und-Zuzahlungen/Festbetraege/Archiv/_node.html",
+  "download_directory": "C:\\Users\\28372\\OneDrive - TianMiao\\_Graduation Design\\数据集\\RAW_DATA\\DE",
+  "check_interval_hours": 24,
+  "last_check_time": "2026-05-18T01:58:19.881669",
+  "downloaded_files": [
+    {
+      "filename": "festbetraege-20240101.pdf",
+      "date": "2026-02-05T22:41:37.398499",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240115.pdf",
+      "date": "2026-02-05T22:41:39.909430",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240201.pdf",
+      "date": "2026-02-05T22:41:43.094922",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240215.pdf",
+      "date": "2026-02-05T22:41:46.751560",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240301.pdf",
+      "date": "2026-02-05T22:41:49.835591",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240315.pdf",
+      "date": "2026-02-05T22:41:52.819589",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240401.pdf",
+      "date": "2026-02-05T22:41:55.649415",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240415.pdf",
+      "date": "2026-02-05T22:41:58.389415",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240501.pdf",
+      "date": "2026-02-05T22:42:01.033761",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240515.pdf",
+      "date": "2026-02-05T22:42:03.723997",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240601.pdf",
+      "date": "2026-02-05T22:42:06.955649",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240615.pdf",
+      "date": "2026-02-05T22:42:11.665927",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240701.pdf",
+      "date": "2026-02-05T22:42:14.821837",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240715.pdf",
+      "date": "2026-02-05T22:42:17.935002",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240801.pdf",
+      "date": "2026-02-05T22:42:20.774553",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240815.pdf",
+      "date": "2026-02-05T22:42:24.912202",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240901.pdf",
+      "date": "2026-02-05T22:42:29.090489",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20240915.pdf",
+      "date": "2026-02-05T22:42:33.964117",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20241001.pdf",
+      "date": "2026-02-05T22:42:37.402030",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20241015.pdf",
+      "date": "2026-02-05T22:42:40.231107",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20241101.pdf",
+      "date": "2026-02-05T22:42:42.522392",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20241115.pdf",
+      "date": "2026-02-05T22:42:44.838266",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20241201.pdf",
+      "date": "2026-02-05T22:42:47.127323",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege_20241215.pdf",
+      "date": "2026-02-05T22:42:49.463980",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20250101.pdf",
+      "date": "2026-02-05T22:42:51.672229",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250115.pdf",
+      "date": "2026-02-05T22:42:54.192271",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250201.pdf",
+      "date": "2026-02-05T22:42:56.562300",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250215.pdf",
+      "date": "2026-02-05T22:42:58.854306",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250301.pdf",
+      "date": "2026-02-05T22:43:01.027959",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250315.pdf",
+      "date": "2026-02-05T22:43:03.361490",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250401.pdf",
+      "date": "2026-02-05T22:43:05.727080",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250415.pdf",
+      "date": "2026-02-05T22:43:08.029027",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250501.pdf",
+      "date": "2026-02-05T22:43:10.532556",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250515.pdf",
+      "date": "2026-02-05T22:43:12.814866",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250601.pdf",
+      "date": "2026-02-05T22:43:15.152108",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250615.pdf",
+      "date": "2026-02-05T22:43:17.581422",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250701.pdf",
+      "date": "2026-02-05T22:43:19.715458",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250715.pdf",
+      "date": "2026-02-05T22:43:22.432852",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250801.pdf",
+      "date": "2026-02-05T22:43:24.591527",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250815.pdf",
+      "date": "2026-02-05T22:43:26.857414",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250901.pdf",
+      "date": "2026-02-05T22:43:29.265548",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20250915.pdf",
+      "date": "2026-02-05T22:43:31.705623",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20251001.pdf",
+      "date": "2026-02-05T22:43:34.177649",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20251015.pdf",
+      "date": "2026-02-05T22:43:36.465793",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20251101.pdf",
+      "date": "2026-02-05T22:43:38.803547",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20251115.pdf",
+      "date": "2026-02-05T22:43:41.510204",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20251201.pdf",
+      "date": "2026-02-05T22:43:43.995119",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20251215.pdf",
+      "date": "2026-02-05T22:43:46.476414",
+      "year": "2025"
+    },
+    {
+      "filename": "festbetraege-20260101.pdf",
+      "date": "2026-02-05T22:43:48.906438",
+      "year": "2026"
+    },
+    {
+      "filename": "festbetraege-20260115.pdf",
+      "date": "2026-02-05T22:43:51.488034",
+      "year": "2026"
+    },
+    {
+      "filename": "festbetraege-20260201.pdf",
+      "date": "2026-02-05T22:43:54.199468",
+      "year": "2026"
+    },
+    {
+      "filename": "festbetraege-20260215.pdf",
+      "date": "2026-03-04T14:29:47.562003",
+      "year": "2026"
+    },
+    {
+      "filename": "berechnungsgrundlage-20260101.pdf.pdf",
+      "date": "2026-03-04T14:29:48.913582",
+      "year": "2026"
+    },
+    {
+      "filename": "berechnungsgrundlage-20251001.pdf.pdf",
+      "date": "2026-03-04T14:29:50.252638",
+      "year": "2025"
+    },
+    {
+      "filename": "berechnungsgrundlage-20250701.pdf.pdf",
+      "date": "2026-03-04T14:29:51.720900",
+      "year": "2025"
+    },
+    {
+      "filename": "berechnungsgrundlage-20250104.pdf.pdf",
+      "date": "2026-03-04T14:29:53.192882",
+      "year": "2025"
+    },
+    {
+      "filename": "berechnungsgrundlage-20250101.pdf.pdf",
+      "date": "2026-03-04T14:29:54.673818",
+      "year": "2025"
+    },
+    {
+      "filename": "berechnungsgrundlage-20241001.pdf",
+      "date": "2026-03-04T14:29:56.278277",
+      "year": "2024"
+    },
+    {
+      "filename": "berechnungsgrundlage-20240701.pdf",
+      "date": "2026-03-04T14:29:58.319552",
+      "year": "2024"
+    },
+    {
+      "filename": "berechnungsgrundlage-20240401.pdf",
+      "date": "2026-03-04T14:30:00.046126",
+      "year": "2024"
+    },
+    {
+      "filename": "berechnungsgrundlage-20240101.pdf",
+      "date": "2026-03-04T14:30:01.899256",
+      "year": "2024"
+    },
+    {
+      "filename": "festbetraege-20260301.pdf",
+      "date": "2026-03-29T11:46:11.210502",
+      "year": "2026"
+    },
+    {
+      "filename": "festbetraege-20260315.pdf",
+      "date": "2026-04-06T04:52:47.119534",
+      "year": "2026"
+    },
+    {
+      "filename": "berechnungsgrundlage-20260401_pdf.pdf",
+      "date": "2026-04-06T04:52:48.524660",
+      "year": "2026"
+    },
+    {
+      "filename": "festbetraege-20260501.pdf",
+      "date": "2026-05-18T01:58:13.641068",
+      "year": "2026"
+    },
+    {
+      "filename": "festbetraege-20260415.pdf",
+      "date": "2026-05-18T01:58:17.875455",
+      "year": "2026"
+    }
+  ]
+}

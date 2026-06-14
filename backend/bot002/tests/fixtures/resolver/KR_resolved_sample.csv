@@ -1,0 +1,31 @@
+Country,Currency,Source,Year,Month,original_drug_name,KR_Ingredient_Code,KR_Ingredient_Name,KR_Ingredient_Spec,KR_Weighted_Average_Price,Drug_ID,Match_Type,Confidence,Matched_Name,Conflict_Flag
+KR,KRW,www.hira.or.kr,2008,Actual,상황균사체엑스   1.1g,100101AGN,상황균사체엑스,1.1g,2235.0,TCM_UNMAPPED,KR_TCM_Filter,0.0,,False
+KR,KRW,www.hira.or.kr,2008,Actual,상황균사체엑스   550mg,100102ATB,상황균사체엑스,550mg,1017.0,TCM_UNMAPPED,KR_TCM_Filter,0.0,,False
+KR,KRW,www.hira.or.kr,2008,Actual,코노데옥시콜린산과 우르소데스콜린산의 3수 마그네슘2   250mg,100301ATB,코노데옥시콜린산과 우르소데스콜린산의 3수 마그네슘2,250mg,450.0,TCM_UNMAPPED,KR_TCM_Filter,0.0,,False
+KR,KRW,www.hira.or.kr,2008,Actual,abciximab   10mg,100401BIJ,abciximab,10mg,421684.0,Drug_0800,KR_INN_Direct,0.95,abciximab,False
+KR,KRW,www.hira.or.kr,2008,Actual,abciximab   5mg,100402BIJ,abciximab,5mg,315084.0,Drug_0800,KR_INN_Direct,0.95,abciximab,False
+KR,KRW,www.hira.or.kr,2008,Actual,acamprosate   333mg,100501ATB,acamprosate,333mg,275.0,Drug_4475,KR_INN_Direct,0.95,acamprosate,False
+KR,KRW,www.hira.or.kr,2008,Actual,acarbose   100mg,100601ATB,acarbose,100mg,167.0,Drug_0576,KR_INN_Direct,0.95,acarbose,False
+KR,KRW,www.hira.or.kr,2008,Actual,acarbose   50mg,100602ATB,acarbose,50mg,111.0,Drug_0576,KR_INN_Direct,0.95,acarbose,False
+KR,KRW,www.hira.or.kr,2008,Actual,acebrophylline   100mg,100701ATB,acebrophylline,100mg,360.0,,Unmatched,0.0,,False
+KR,KRW,www.hira.or.kr,2008,Actual,aceclofenac   100mg,100901ATB,aceclofenac,100mg,261.0,Drug_3728,KR_INN_Direct,0.95,aceclofenac,False
+KR,KRW,www.hira.or.kr,2008,Actual,acemetacin   60mg,101001ATB,acemetacin,60mg,97.0,Drug_3626,KR_INN_Direct,0.95,acemetacin,False
+KR,KRW,www.hira.or.kr,2008,Actual,acepifyline   250mg,101102ATB,acepifyline,250mg,30.0,,Unmatched,0.0,,False
+KR,KRW,www.hira.or.kr,2008,Actual,acetaminophen   125mg,101302CSP,acetaminophen,125mg,44.0,Drug_4010,KR_INN_Direct,0.93,paracetamol,False
+KR,KRW,www.hira.or.kr,2008,Actual,acetaminophen   300mg,101303ATB,acetaminophen,300mg,9.0,Drug_4010,KR_INN_Direct,0.93,paracetamol,False
+KR,KRW,www.hira.or.kr,2008,Actual,acetaminophen   32mg,101304ASY,acetaminophen,32mg,11.0,Drug_4010,KR_INN_Direct,0.93,paracetamol,False
+KR,KRW,www.hira.or.kr,2008,Actual,acetaminophen   500mg,101305ATB,acetaminophen,500mg,12.0,Drug_4010,KR_INN_Direct,0.93,paracetamol,False
+KR,KRW,www.hira.or.kr,2008,Actual,acetaminophen   1g,101308BIJ,acetaminophen,1g,1475.0,Drug_4010,KR_INN_Direct,0.93,paracetamol,False
+KR,KRW,www.hira.or.kr,2008,Actual,acetaminophen encapsulated(as acetaminophen)   160mg,101401ATB,acetaminophen encapsulated(as acetaminophen),160mg,30.0,Drug_4010,KR_INN_Direct,0.93,paracetamol,False
+KR,KRW,www.hira.or.kr,2008,Actual,acetaminophen encapsulated   325mg,101402ATR,acetaminophen encapsulated,325mg,50.0,Drug_4010,KR_INN_Direct,0.93,paracetamol,False
+KR,KRW,www.hira.or.kr,2008,Actual,acetaminophen encapsulated   32mg,101403ASY,acetaminophen encapsulated,32mg,17.0,Drug_4010,KR_INN_Direct,0.93,paracetamol,False
+KR,KRW,www.hira.or.kr,2008,Actual,acetyl L-carnitine HCl(as acetyl L-carnitine  500mg)   590mg,101601APD,acetyl L-carnitine HCl(as acetyl L-carnitine,500mg)   590mg,571.0,,Unmatched,0.0,,False
+KR,KRW,www.hira.or.kr,2008,Actual,acetyl L-carnitine HCl(as acetyl L-carnitine  500mg)   590mg,101601ATB,acetyl L-carnitine HCl(as acetyl L-carnitine,500mg)   590mg,654.0,,Unmatched,0.0,,False
+KR,KRW,www.hira.or.kr,2008,Actual,acetylkitasamycin   400mg,102001ATB,acetylkitasamycin,400mg,129.0,,Unmatched,0.0,,False
+KR,KRW,www.hira.or.kr,2008,Actual,acetylspiramycin   500mg,102102ATB,acetylspiramycin,500mg,217.0,,Unmatched,0.0,,False
+KR,KRW,www.hira.or.kr,2008,Actual,aclatonium napdisilate   25mg,102501ATB,aclatonium napdisilate,25mg,58.0,,Unmatched,0.0,,False
+KR,KRW,www.hira.or.kr,2008,Actual,aclatonium napdisilate   50mg,102502ATB,aclatonium napdisilate,50mg,93.0,,Unmatched,0.0,,False
+KR,KRW,www.hira.or.kr,2008,Actual,activated charcoal   200mg,102701ASY,activated charcoal,200mg,50.0,,Unmatched,0.0,,False
+KR,KRW,www.hira.or.kr,2008,Actual,adenosine triphosphate   20mg,103101ATB,adenosine triphosphate,20mg,38.0,,Unmatched,0.0,,False
+KR,KRW,www.hira.or.kr,2008,Actual,adenosyl(s) l-methionine sulfatepito   192mg,103301BIJ,adenosyl(s) l-methionine sulfatepito,192mg,2404.0,,Unmatched,0.0,,False
+KR,KRW,www.hira.or.kr,2008,Actual,alclometasone dipropionate   0.5mg,103401COM,alclometasone dipropionate,0.5mg,155.0,,Unmatched,0.0,,False

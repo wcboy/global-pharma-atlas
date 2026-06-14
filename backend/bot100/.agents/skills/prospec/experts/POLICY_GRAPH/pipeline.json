@@ -1,0 +1,128 @@
+{
+  "expert": "POLICY_GRAPH",
+  "version": "1.0",
+  "full_name": "Thesis D3 Policy Knowledge Graph Expert",
+  "description": "论文 D3 政策知识库路径。覆盖政策实体、关系、issue-resolution 四段链和 BOT050 可视化/导出/复核。",
+  "methodology": "Policy entity/relation extraction + issue-resolution chains + BOT050 visualization and review",
+  "pre_create": {
+    "enabled": false
+  },
+  "circuit_breaker": {
+    "max_retries_default": 3,
+    "escalation_channel": "omni_channel",
+    "escalation_message_template": "ProSpec Circuit Breaker: POLICY_GRAPH stage {stage_id} failed after {retry_count} retries: {last_eval_summary}"
+  },
+  "stages": [
+    {
+      "id": "S1_SCENE_SCOPE",
+      "name": "Policy Graph 场景与材料范围确认",
+      "description": "确认 BOT050 scene、文档范围、材料类型、抽取 schema、复核样本和写回边界。",
+      "skills": ["doc_processing", "read_file"],
+      "gate_type": "user_approval",
+      "depends_on": [],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "scene_scope.json", "description": "scene_id、文档清单、schema、缺口和人工审核点"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S2_ENTITY_EXTRACTION",
+      "name": "政策实体抽取与规范化",
+      "description": "运行 skill_policy_entity_extraction，抽取五类实体并规范 canonical_name、occurrences 和 evidence。",
+      "skills": ["doc_processing", "pdf_extraction"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S1_SCENE_SCOPE"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "entities.jsonl", "description": "附录 C.1 实体对象和来源偏移"},
+        {"file": "entity_merge_log.csv", "description": "同名、父子和归属关系处理记录"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S3_RELATION_EXTRACTION",
+      "name": "政策关系抽取",
+      "description": "运行 skill_policy_relation_extraction，抽取 issuance/regulation/causation/temporal/structural/reference/stakeholder 关系。",
+      "skills": ["doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S2_ENTITY_EXTRACTION"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "relations.jsonl", "description": "关系六元组、置信度和证据"},
+        {"file": "relation_conflict_log.csv", "description": "主客体缺失、方向冲突和证据不足记录"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S4_ISSUE_RESOLUTION",
+      "name": "issue-resolution 四段链抽取",
+      "description": "运行 skill_issue_resolution_extraction，抽取问题、成因、措施、预期结果并锚定政策工具。",
+      "skills": ["doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S3_RELATION_EXTRACTION"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "issue_resolution_chains.jsonl", "description": "完整链和 partial_chain 记录"},
+        {"file": "policy_tool_mapping.csv", "description": "measure 到政策工具类型的映射"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S5_BOT050_VISUALIZATION",
+      "name": "BOT050 可视化与导出",
+      "description": "运行 skill_policy_visualization，生成图谱、时间线或问题—方案链，并记录导出边界。",
+      "skills": ["doc_processing", "read_file"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S4_ISSUE_RESOLUTION"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "policy_graph_export_summary.md", "description": "BOT050 scene/export/snapshot/issue panel 输出摘要"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S6_REVIEW_AUDIT",
+      "name": "复核包与质量审计",
+      "description": "检查 schema、source_refs、citations、四段链完整率和专家复核入口。",
+      "skills": ["self_iteration"],
+      "gate_type": "user_approval",
+      "depends_on": ["S5_BOT050_VISUALIZATION"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "policy_graph_review_pack.md", "description": "人工复核样本、质量指标和剩余缺口"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    }
+  ]
+}

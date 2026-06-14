@@ -1,0 +1,173 @@
+{
+  "feedVersion": "2026-05-18",
+  "items": [
+    {
+      "id": 21,
+      "type": "system",
+      "title": "Data Explorer 3D 曲线平滑化",
+      "message": "Price Database 的 Data Explorer 3D 时间-价格图已从阶梯线改为平滑插值曲线；年度观测点仍以黑色标记保留，便于同时查看实际数据点和趋势变化。",
+      "time": "2026-05-18 22:28:10 (+08)",
+      "read": false
+    },
+    {
+      "id": 20,
+      "type": "system",
+      "title": "BOT100 接入药价数据库工具",
+      "message": "BOT100 新增 drug_price_* BaseTool，可调用 BOT003 前端同源药价 API、读取 FX/PPP 系数、查询和审计 BOT002/BOT003 warehouse、导出 Cross-Country Comparator 证据包，并在 notify/approve 权限保护下触发同步、解析、定价适配、合并和重建维护链路。",
+      "time": "2026-05-13 19:35:06 (+08)",
+      "read": false
+    },
+    {
+      "id": 19,
+      "type": "system",
+      "title": "BOT100 接入 BOT050 只读工具",
+      "message": "BOT100 新增 bot050_* 只读 BaseTool，可在 Agentic Experts 和 MCP tools/list 中读取 BOT050 场景、实体、关系、问题、方案和图谱快照；当前阶段不暴露写入、patch、delete、draft、ingest 或 upload 能力。",
+      "time": "2026-05-13 11:38:31 (+08)",
+      "read": false
+    },
+    {
+      "id": 18,
+      "type": "system",
+      "title": "Agentic Experts 接入论文 Skill 合同",
+      "message": "BOT100 Agentic Experts 已接入论文 Ch4 与附录 A-D 的 12 个 Agent Skill 合同，并新增 POLICY_METHODS、DRUG_PRICE_DB、POLICY_GRAPH、INTEGRATED_POLICY_RESEARCH 四个论文导向 Expert，用于路由 D1 方法、D2 药价数据库、D3 Policy Graph 与 D4 综合研究流程。",
+      "time": "2026-05-13 03:17:43 (+08)",
+      "read": false
+    },
+    {
+      "id": 17,
+      "type": "system",
+      "title": "子实体展开布局分流",
+      "message": "Policy Graph 一键整理的子实体展开方式按布局策略分流：类型布局中父节点固定、子实体向下展开；关系密度布局在展开或收起子实体后按当前可见关系重新重排；圆形布局继续保持圆形展开与扇形区域。",
+      "time": "2026-05-12 10:31:40 (+08)",
+      "read": false
+    },
+    {
+      "id": 16,
+      "type": "system",
+      "title": "圆形父子扇形区域",
+      "message": "Policy Graph 圆形图谱中父节点展开后不再显示父子关系线，改为从固定圆心绘制父节点主题色半透明扇形；扇形角度和半径会随父/子节点拖动动态自适应，父节点卡片改为不透明低饱和主题色。",
+      "time": "2026-05-12 02:22:30 (+08)",
+      "read": false
+    },
+    {
+      "id": 15,
+      "type": "system",
+      "title": "父节点主题淡色与顺时针展开",
+      "message": "Policy Graph 父节点卡片会使用对应类型主题色的淡底色，与白色子节点区分；父节点展开后，子实体默认围绕父节点按顺时针方向排布，圆形整理中子实体也会紧随父节点顺时针展开。",
+      "time": "2026-05-12 02:06:48 (+08)",
+      "read": false
+    },
+    {
+      "id": 14,
+      "type": "system",
+      "title": "圆形均匀整理布局",
+      "message": "Policy Graph 画布新增一键整理（圆形）：全部可见节点沿圆周均匀排布，半径会按节点卡片尺寸自动放大避免重叠；父节点展开或收起后会继续按圆形布局重排。",
+      "time": "2026-05-12 01:55:12 (+08)",
+      "read": false
+    },
+    {
+      "id": 13,
+      "type": "system",
+      "title": "问题预览窗口可拖拽调节",
+      "message": "Policy Graph 政策落地问题预览窗口支持拖动位置、右下角手动调整大小，并会记忆上次调整后的窗口大小，窗口内容随尺寸变化自适应滚动。",
+      "time": "2026-05-11 14:51:10 (+08)",
+      "read": false
+    },
+    {
+      "id": 12,
+      "type": "system",
+      "title": "口腔种植体问题归类修正",
+      "message": "Policy Graph 后处理已增强短语匹配与关系文本匹配，口腔种植体集采场景中“集采、报量、中选、配送、保修、零差率、服务费”等问题会归入对应政策工具，并允许一个问题同时归属多个政策工具。",
+      "time": "2026-05-11 13:58:48 (+08)",
+      "read": false
+    },
+    {
+      "id": 11,
+      "type": "system",
+      "title": "问题按政策工具归类",
+      "message": "Policy Graph 后处理新增问题归类步骤：落地问题会写入 policy_tools 元数据，问题面板优先按该分类归入政策工具一级标题，无法匹配时进入“无”。",
+      "time": "2026-05-11 13:41:32 (+08)",
+      "read": false
+    },
+    {
+      "id": 10,
+      "type": "system",
+      "title": "展开父节点关系继承修正",
+      "message": "Policy Graph 父节点展开后，子实体仍显示到其他未展开父节点的精细关系，同时展开父节点保留到这些未展开父节点的汇总继承边。",
+      "time": "2026-05-11 01:41:49 (+08)",
+      "read": false
+    },
+    {
+      "id": 9,
+      "type": "system",
+      "title": "类型整理布局修正",
+      "message": "Policy Graph 一键整理（类型）不再按子实体数量拉开父节点间距；父节点保持紧凑平行分列，展开子节点仍固定出现在父节点上方。",
+      "time": "2026-05-11 01:33:15 (+08)",
+      "read": false
+    },
+    {
+      "id": 8,
+      "type": "system",
+      "title": "Policy Graph 全量后处理",
+      "message": "BOT050 已对全部场景执行通用父子归类后处理；政府监管、支付方、行业公司、医疗服务机构、患者群体、中介服务机构、行业协会、慈善机构、媒体传播机构、其他主体与数字平台均纳入场景级子实体归类。",
+      "time": "2026-05-11 01:26:23 (+08)",
+      "read": false
+    },
+    {
+      "id": 7,
+      "type": "system",
+      "title": "父实体关系继承修正",
+      "message": "Policy Graph 画布修复多父子实体的关系投影：父实体折叠时始终继承子实体关系；展开后保留子实体与其他子实体、父实体节点的原生关系。",
+      "time": "2026-05-11 01:06:48 (+08)",
+      "read": false
+    },
+    {
+      "id": 6,
+      "type": "system",
+      "title": "父子实体展开修正",
+      "message": "Policy Graph 后处理新增场景级子实体列表；父节点卡片数量与当前场景可展开子实体保持一致，多父归属和无关系子实体不再被展开逻辑吞掉。",
+      "time": "2026-05-11 00:41:00 (+08)",
+      "read": false
+    },
+    {
+      "id": 5,
+      "type": "system",
+      "title": "Policy Graph 后处理",
+      "message": "Policy Graph 画布隐藏政策工具节点，政策落地问题面板按政策工具分组；场景实体新增政府监管、行业公司、医疗服务机构等后处理父节点。",
+      "time": "2026-05-10 23:52:22 (+08)",
+      "read": false
+    },
+    {
+      "id": 4,
+      "type": "system",
+      "title": "Cross-Country 证据导出",
+      "message": "Price Database 的 Cross-Country Comparator 新增 XLSX 导出：合并命中明细，并在审计 sheet 记录筛选状态、FX/PPP 原始系数切片和实际使用数值。",
+      "time": "2026-05-06 08:48:00 (CST)",
+      "read": false
+    },
+    {
+      "id": 3,
+      "type": "system",
+      "title": "Agentic Experts 输入与上下文环",
+      "message": "修复无会话时输入框吞字与中文输入法组合键冲突；上下文占用改为圆角小环，仅在悬停时显示百分比。",
+      "time": "2026-05-03 12:00:00 (CST)",
+      "read": false
+    },
+    {
+      "id": 1,
+      "type": "system",
+      "title": "Database Synchronized",
+      "message": "BOT002 V3 DuckDB Phase 4 rebuild complete — 9.9M rows across 10 countries.",
+      "time": "2026-04-06 02:50:00 (CST)",
+      "read": false
+    },
+    {
+      "id": 2,
+      "type": "user",
+      "title": "User Profile Policy Active",
+      "message": "Open registration features are now enabled. Profile sync active.",
+      "time": "2026-03-28 10:15:00 (CST)",
+      "read": true
+    }
+  ]
+}

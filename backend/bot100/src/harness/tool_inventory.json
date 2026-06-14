@@ -1,0 +1,152 @@
+{
+  "_meta": {
+    "description": "Maps current worker_daemon._action_* handlers to future BaseTool subclasses",
+    "generated": "2026-04-01",
+    "stage": "S1_DESIGN_EXTRACT"
+  },
+  "tools": [
+    {
+      "current_method": "_action_scrape_policy",
+      "tool_class": "ScrapePolicyTool",
+      "name": "scrape_policy",
+      "executor": "deterministic",
+      "permission": "notify",
+      "input_schema": {
+        "url": {"type": "string", "required": true},
+        "output_dir": {"type": "string", "required": false}
+      },
+      "notes": "3-tier: script → requests+bs4 → error. Side-effect: writes to data/raw_policies/"
+    },
+    {
+      "current_method": "_action_scrape_web",
+      "tool_class": "ScrapeWebTool",
+      "name": "scrape_web",
+      "executor": "deterministic",
+      "permission": "notify",
+      "input_schema": {
+        "url": {"type": "string", "required": true},
+        "method": {"type": "string", "required": false, "default": "fetcher"}
+      },
+      "notes": "3-tier: script → requests → error. Writes to data/scraped_pages/"
+    },
+    {
+      "current_method": "_action_parse_pdf",
+      "tool_class": "ParsePdfTool",
+      "name": "parse_pdf",
+      "executor": "deterministic",
+      "permission": "auto",
+      "input_schema": {
+        "file_path": {"type": "string", "required": true}
+      },
+      "notes": "Uses pdfplumber. Writes to data/parsed/"
+    },
+    {
+      "current_method": "_action_run_its",
+      "tool_class": "RunItsTool",
+      "name": "run_its_analysis",
+      "executor": "reasoning",
+      "permission": "notify",
+      "input_schema": {
+        "csv_path": {"type": "string", "required": true},
+        "intervention": {"type": "string", "required": false}
+      },
+      "notes": "ITS segmented regression. Script or inline statsmodels. LLM can validate data quality pre-run."
+    },
+    {
+      "current_method": "_action_broadcast",
+      "tool_class": "BroadcastTool",
+      "name": "broadcast_findings",
+      "executor": "deterministic",
+      "permission": "approve",
+      "input_schema": {
+        "text": {"type": "string", "required": true},
+        "channels": {"type": "array", "required": false, "default": ["telegram", "feishu"]},
+        "chat_id": {"type": "string", "required": false},
+        "title": {"type": "string", "required": false},
+        "images": {"type": "array", "required": false}
+      },
+      "notes": "External side-effect: sends messages to Telegram/Feishu/XHS. Requires approval gate."
+    },
+    {
+      "current_method": "_action_self_check",
+      "tool_class": "SelfCheckTool",
+      "name": "self_check",
+      "executor": "deterministic",
+      "permission": "auto",
+      "input_schema": {},
+      "notes": "Health check: critical imports + data dir writability + connector config."
+    },
+    {
+      "current_method": "_action_read_file",
+      "tool_class": "ReadFileTool",
+      "name": "read_file",
+      "executor": "deterministic",
+      "permission": "auto",
+      "input_schema": {
+        "filename": {"type": "string", "required": true}
+      },
+      "notes": "Reads from data/ via secure DataStorage."
+    },
+    {
+      "current_method": "_action_prospec_status",
+      "tool_class": "ProspecStatusTool",
+      "name": "prospec_status",
+      "executor": "deterministic",
+      "permission": "auto",
+      "input_schema": {
+        "project": {"type": "string", "required": false}
+      },
+      "notes": "Reads harness.json, returns stage summary. Pure read, no side-effects."
+    },
+    {
+      "current_method": "ProspecCreateTool.execute",
+      "tool_class": "ProspecCreateTool",
+      "name": "prospec_create",
+      "executor": "deterministic",
+      "permission": "notify",
+      "input_schema": {
+        "research_question": {"type": "string", "required": true},
+        "expert_id": {"type": "string", "required": false},
+        "project_slug": {"type": "string", "required": false},
+        "project_title": {"type": "string", "required": false},
+        "requirement_analysis": {"type": "string", "required": false},
+        "pre_create_confirmed": {"type": "boolean", "required": false, "default": false},
+        "force": {"type": "boolean", "required": false, "default": false}
+      },
+      "notes": "Creates a projects/{slug}/ ProSpec scaffold and enforces Expert pre-create gates."
+    },
+    {
+      "current_method": "ProspecResumeTool.execute",
+      "tool_class": "ProspecResumeTool",
+      "name": "prospec_resume",
+      "executor": "deterministic",
+      "permission": "auto",
+      "input_schema": {
+        "project": {"type": "string", "required": false},
+        "log_tail_lines": {"type": "integer", "required": false, "default": 30}
+      },
+      "notes": "Reads harness.json, handoff.md, and log.md; returns the next executable stage and startup checklist."
+    },
+    {
+      "current_method": "_action_escalate",
+      "tool_class": "EscalateTool",
+      "name": "circuit_breaker_escalate",
+      "executor": "deterministic",
+      "permission": "approve",
+      "input_schema": {
+        "message": {"type": "string", "required": true},
+        "severity": {"type": "string", "required": false, "default": "critical"}
+      },
+      "notes": "Emergency escalation through all channels. Must not wait for LLM reasoning."
+    },
+    {
+      "current_method": "_action_kairos_dream",
+      "tool_class": "KairosDreamTool",
+      "name": "trigger_kairos_dream",
+      "executor": "deterministic",
+      "permission": "auto",
+      "input_schema": {},
+      "notes": "Triggers memory consolidation via KairosDaemon."
+    }
+  ]
+}

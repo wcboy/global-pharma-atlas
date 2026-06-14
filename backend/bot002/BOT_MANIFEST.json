@@ -1,0 +1,27 @@
+{
+  "bot_id": "BOT002",
+  "version": "2.0.0",
+  "name": "MDA — Medical Data Architect (MCP-only)",
+  "description": "BOT002 作为 Claude Code 的后端 MCP server，提供 BOT001 → 入库 → DuckDB 全流程的 9 个工具。",
+  "language": "Python 3.9+",
+  "platform": "macOS",
+  "entry_points": {
+    "mcp": "python -m bot002.mcp"
+  },
+  "mcp_tools": [
+    "sync_bot001_snapshot",
+    "run_resolver",
+    "run_pricing_adapter",
+    "validate_contract",
+    "bootstrap_warehouse",
+    "merge_country",
+    "query_warehouse",
+    "inspect_freshness",
+    "parity_check"
+  ],
+  "data_root_env": "BOT002_DATA_ROOT",
+  "constraints": {
+    "write_scope": "data/ + logs",
+    "python": ">=3.9"
+  }
+}

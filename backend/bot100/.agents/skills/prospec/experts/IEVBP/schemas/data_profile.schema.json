@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "data_profile.schema.json",
+  "title": "IEVBP Data Profile (Dehydration Report)",
+  "description": "E3→E5 交付物: S4_DATABASE_CONSTRUCTION 产出的数据质量概要。用于 E5 post-review 验证数据库完整性。",
+  "type": "object",
+  "required": ["build_timestamp", "total_records", "columns", "column_count", "null_report"],
+  "properties": {
+    "build_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "数据库构建时间戳"
+    },
+    "db_path": {
+      "type": "string",
+      "description": "数据库文件路径"
+    },
+    "total_records": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "总记录数"
+    },
+    "columns": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "列名列表 (中文原始字段名)"
+    },
+    "column_count": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "列数"
+    },
+    "null_report": {
+      "type": "object",
+      "description": "空值分析报告 — 每个列名对应 {null_count, null_pct}",
+      "patternProperties": {
+        ".*": {
+          "type": "object",
+          "required": ["null_count", "null_pct"],
+          "properties": {
+            "null_count": { "type": "integer", "minimum": 0 },
+            "null_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+          }
+        }
+      }
+    },
+    "sample_values": {
+      "type": "object",
+      "description": "各列样本值 (可选, 用于人工校验)"
+    },
+    "date_range": {
+      "type": "object",
+      "properties": {
+        "min_date": { "type": "string" },
+        "max_date": { "type": "string" }
+      },
+      "description": "日期范围 (可选)"
+    }
+  },
+  "additionalProperties": true
+}

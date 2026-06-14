@@ -1,0 +1,137 @@
+{
+  "expert": "INDUSTRY_DATA",
+  "version": "1.1",
+  "full_name": "Expert on Pharmaceutical Industry Data Quantification",
+  "description": "医药行业数据量化分析路径。覆盖从年鉴/集采/行业数据库自动抓取到描述统计、可视化和趋势分析的全流程。",
+  "methodology": "Multi-Source Data Integration + Descriptive Statistics + Trend Analysis + Visualization",
+
+  "pre_create": {
+    "enabled": false
+  },
+
+  "circuit_breaker": {
+    "max_retries_default": 3,
+    "escalation_channel": "omni_channel",
+    "escalation_message_template": "🚨 ProSpec Circuit Breaker: Stage [{stage_id}] 在第 {retry_count} 次重试后持续 FAIL。\n原因: {last_eval_summary}\n状态已切换为 blocked_needs_human，请人工介入。"
+  },
+
+  "stages": [
+    {
+      "id": "S1_DESIGN",
+      "name": "研究设计与数据源确认",
+      "description": "确定分析目标、指标定义、数据源列表和时间范围",
+      "skills": ["deep_research"],
+      "gate_type": "user_approval",
+      "depends_on": [],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "research_design.md", "description": "研究设计(指标/维度/数据源/时间范围)"},
+        {"file": "data_source_matrix.json", "description": "数据源矩阵(来源×字段×更新频率)"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S2_DATA_CRAWL",
+      "name": "多源数据自动抓取",
+      "description": "从年鉴、集采平台、行业数据库(米内网/药智网)自动采集数据",
+      "skills": ["web_scraping", "policy_scraping", "chrome_cdp_bridge"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S1_DESIGN"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "raw_data/", "description": "原始数据目录(按来源分子目录)"},
+        {"file": "scrape_log.json", "description": "爬取过程日志"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S3_CLEANING",
+      "name": "数据清洗与标准化",
+      "description": "统一字段名、对齐时间维度、处理缺失值和异常值",
+      "skills": ["doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S2_DATA_CRAWL"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "clean_data.csv", "description": "清洗后的整合数据集"},
+        {"file": "cleaning_report.md", "description": "清洗规则记录"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S4_DESCRIPTIVE",
+      "name": "描述统计分析",
+      "description": "集中趋势/离散程度/分布形态/同比环比/CAGR",
+      "skills": ["its_analysis", "doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S3_CLEANING"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "descriptive_stats.csv", "description": "描述统计结果表"},
+        {"file": "distribution_analysis.md", "description": "分布分析报告"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S5_VISUALIZATION",
+      "name": "可视化与趋势图表",
+      "description": "趋势图/箱线图/热力图/桑基图,学术级别300DPI",
+      "skills": ["its_analysis"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S4_DESCRIPTIVE"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "trend_plot.png", "description": "主趋势图(300DPI)"},
+        {"file": "boxplot.png", "description": "分组箱线图"},
+        {"file": "heatmap.png", "description": "热力图"},
+        {"file": "chart_collection/", "description": "附加图表目录"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S6_REPORT",
+      "name": "行业数据量化报告",
+      "description": "汇总为可直接引用的行业分析报告,含数据字典",
+      "skills": ["deep_research"],
+      "gate_type": "user_approval",
+      "depends_on": ["S4_DESCRIPTIVE", "S5_VISUALIZATION"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "final_report.md", "description": "行业数据量化报告"},
+        {"file": "data_dictionary.md", "description": "数据字典"},
+        {"file": "appendix/", "description": "原始数据+完整统计表"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    }
+  ]
+}

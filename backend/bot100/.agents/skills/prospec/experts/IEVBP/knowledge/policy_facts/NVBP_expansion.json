@@ -1,0 +1,65 @@
+{
+  "policy_id": "NVBP_expansion_1",
+  "policy_name_zh": "国家组织药品集中采购和使用试点扩围",
+  "effective_date": "2019-09",
+  "announcement_date": "2019-09-24",
+  "source_references": [
+    "国家组织药品集中采购和使用试点扩围中选结果公告 (2019-09-24)",
+    "国医保发〔2019〕56 号《关于国家组织药品集中采购和使用试点扩围的实施意见》"
+  ],
+  "coverage_note": "扩围将 4+7 试点范围扩展至除 4+7 城市外的全国其他省市; 同时对原 25 个品种引入多家中标机制 (一品三家 / 一品两家)",
+  "schema_note": "winning_bids 仅收录用于 statin VBP 研究的 statin 类扩围中选条目。研究其他品种时应追加条目并注明一手来源。未列完所有扩围中选企业以避免 [UNVERIFIED] 条目污染事实库。",
+  "winning_bids": [
+    {
+      "generic_name": "阿托伐他汀钙片",
+      "firm": "北京嘉林药业股份有限公司",
+      "spec": "20mg",
+      "winning_price_cny": null,
+      "source_evidence": "扩围结果中嘉林继续中选并扩展至其他省市 (2019-09 公告)",
+      "verification_status": "verified_public_source"
+    },
+    {
+      "generic_name": "阿托伐他汀钙片",
+      "firm": "乐普 (北京) 药业股份有限公司",
+      "spec": "20mg",
+      "winning_price_cny": null,
+      "source_evidence": "扩围结果中乐普中选 (2019-09 公告)",
+      "verification_status": "verified_public_source"
+    },
+    {
+      "generic_name": "阿托伐他汀钙片",
+      "firm": "齐鲁制药有限公司",
+      "spec": "20mg",
+      "winning_price_cny": null,
+      "source_evidence": "扩围结果中齐鲁中选 (2019-09 公告)",
+      "verification_status": "verified_public_source"
+    },
+    {
+      "generic_name": "瑞舒伐他汀钙片",
+      "firm": "南京正大天晴制药有限公司",
+      "spec": null,
+      "winning_price_cny": null,
+      "source_evidence": "扩围结果中南京正大天晴首次中选瑞舒伐他汀钙片 (2019-09 公告)",
+      "verification_status": "verified_public_source",
+      "note": "🔴 关键: 该企业在 4+7 试点阶段未中选。v4.1 复刻将其在 2018-01..2019-08 窗口也标为 '中选仿制' 是错误的。"
+    },
+    {
+      "generic_name": "瑞舒伐他汀钙片",
+      "firm": "浙江京新药业股份有限公司",
+      "spec": null,
+      "winning_price_cny": null,
+      "source_evidence": "扩围结果中浙江京新中选瑞舒伐他汀钙片 (2019-09 公告)",
+      "verification_status": "verified_public_source"
+    }
+  ],
+  "policy_notes": [
+    "扩围阶段首次实现 '一品多家' 中标, 降低了独家中选带来的供应风险",
+    "扩围结果生效日期为 2019-09 结果公告后各省陆续落地, 但研究窗口中一般以公告月 (2019-09) 作为 t₀_expansion",
+    "瑞舒伐他汀钙片是扩围阶段新增纳入国家集采的品种 (4+7 试点期间未中选), 因此任何瑞舒伐他汀类 ITS 研究必须使用 intervention_points = [2019-04, 2019-09] 双干预点模型, 或仅以 2019-09 为单干预点并声明 single_intervention_justification"
+  ],
+  "upgrade_provenance": {
+    "added_in_version": "IEVBP v4.2",
+    "added_for_upgrade": "P7 — S3 强制最低限度独立校验",
+    "evidence_anchor": "projects/statin-vbp-its-replication/data/appendix/golden_master_comparison.md §7.2"
+  }
+}

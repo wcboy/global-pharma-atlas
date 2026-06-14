@@ -1,0 +1,67 @@
+# ---------------------------------------------------------------------------
+# BOT001 — Pharma Pricing MCP Server + ETL Toolkit
+# .gitignore
+# ---------------------------------------------------------------------------
+
+# ----- Security: Credentials (never commit) --------------------------------
+.env
+.env.local
+.env.*.local
+*_credentials.json
+*.pem
+*.key
+secrets/
+
+# ----- Data: regenerable, not source-of-truth -----------------------------
+# data/ holds RAW (~26G), WASHED (~4G), backups, NEW staging, TEST fixtures.
+# All of it is reproducible from scrapers in scripts/auto_update/ + ETL code.
+# Nothing in data/ is canonical source — exclude wholesale.
+data/
+
+# ETL state files (auto-generated, machine-local hashes & timestamps)
+**/etl_state.json
+**/etl_dispatch_log.json
+**/iteration_log.json
+**/update_log.json
+
+# ----- Python --------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtualenvs (anywhere in tree — TR scraper has a nested .venv too)
+.venv/
+**/.venv/
+venv/
+env/
+
+# ----- Tooling / vendored binaries -----------------------------------------
+chromedriver/
+*.log
+logs/
+**/logs/
+
+# ----- IDE / OS ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# ----- Claude / agent runtime artifacts ------------------------------------
+.claude/
+.learnings/
+.agents/
+
+# ----- Archive (kept tracked by default for code history) -----------------
+# Uncomment the next line to drop old archived code from the repo:
+# _archive/

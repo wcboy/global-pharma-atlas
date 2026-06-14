@@ -1,0 +1,84 @@
+{
+  "stage_id": "S7_REPORT",
+  "council_owner": "E4",
+  "description": "报告撰写 — 10 章节学术报告 + 数据-结论一致性",
+  "steps": [
+    {
+      "id": "S7.1",
+      "action": "撰写摘要（200-300 字）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S7.2",
+      "action": "撰写引言（政策背景 + 研究问题 + 意义）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S7.3",
+      "action": "撰写文献综述（ITS 方法论 + VBP 政策文献，≥3 篇 ITS 方法论文献）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S7.4",
+      "action": "撰写研究方法（ITS 模型 + 变量定义 + 数据来源）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S7.5",
+      "action": "撰写数据描述（描述性统计 + 时间序列概览）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S7.6",
+      "action": "撰写实证结果（回归结果 + 诊断检验）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S7.7",
+      "action": "撰写讨论（政策含义 + 与既有研究比较）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S7.8",
+      "action": "撰写局限性与未来研究",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S7.9",
+      "action": "撰写结论",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S7.10",
+      "action": "验证数据-结论一致性（β₂ 符号 ↔ 结论方向，p>0.05 不可写'显著'）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S7.11",
+      "action": "输出 final_report.md，全部 10 个章节存在",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    }
+  ]
+}

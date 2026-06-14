@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+.venv/
+venv/
+.env
+
+# Node
+node_modules/
+dist/
+build/
+.vite/
+
+# Frontend build artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/.turbo/
+
+# Project data (binary / large / generated)
+data/*.duckdb
+data/*.duckdb.wal
+data/samples/*
+!data/samples/.gitkeep
+!data/samples/*.md
+data/scenes/
+data/uploads/
+backend/src/bot050.egg-info/
+
+# Brainstorming companion (transient mockups + state)
+.superpowers/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.gitnexus

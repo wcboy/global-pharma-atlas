@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://bot100.local/ievbp/schemas/policy_events.schema.json",
+  "title": "VBP Policy Events — Temporal State Machine",
+  "description": "Timeline of VBP policy events. Enables (firm, year_month) → source_class classification, replacing v4.1's static firm-level labeling. Each event records when a specific firm becomes eligible under a policy; classifications before effective_date must NOT retroactively apply this event.",
+  "type": "object",
+  "required": ["generated_at", "events"],
+  "properties": {
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp when this timeline was produced. Used by PolicyTimeline.classify() for cache invalidation."
+    },
+    "source_policy_facts": {
+      "type": "array",
+      "description": "Paths to knowledge/policy_facts/*.json files referenced when building this timeline. Provenance for P7 crosscheck.",
+      "items": {"type": "string"}
+    },
+    "events": {
+      "type": "array",
+      "description": "Array of policy events in temporal order. Multiple events per (firm, generic_name) are allowed (e.g., 4+7 then expansion).",
+      "items": {
+        "type": "object",
+        "required": ["effective_date", "policy_id", "event_type", "eligible_firms"],
+        "properties": {
+          "effective_date": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+            "description": "Month when the firms in eligible_firms become classified under event_type. YYYY-MM. For 4+7 pilot: 2019-04. For expansion: 2019-09."
+          },
+          "policy_id": {
+            "type": "string",
+            "description": "Stable identifier, e.g., NVBP_4plus7, NVBP_expansion_1. Referenced in knowledge/policy_facts/*.json."
+          },
+          "event_type": {
+            "type": "string",
+            "enum": ["中选", "落标", "终止", "续约"],
+            "description": "What happens to the firms on effective_date. Only '中选' promotes to 中选仿制; '落标' does NOT classify as 未中选评价仿制 by itself — that is the residual class."
+          },
+          "eligible_firms": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Firms that this event applies to. A firm may appear in multiple events (e.g., won both pilot and expansion).",
+            "items": {
+              "type": "object",
+              "required": ["generic_name", "firm"],
+              "properties": {
+                "generic_name": {"type": "string", "description": "Drug generic name, e.g., 阿托伐他汀钙片"},
+                "firm": {"type": "string", "description": "Manufacturer short name, e.g., 北京嘉林药业"},
+                "spec": {"type": "string", "description": "Optional spec, e.g., 20mg"}
+              }
+            }
+          },
+          "source_reference": {
+            "type": "string",
+            "description": "Official document reference, e.g., 国办发〔2019〕2号"
+          }
+        }
+      }
+    }
+  }
+}

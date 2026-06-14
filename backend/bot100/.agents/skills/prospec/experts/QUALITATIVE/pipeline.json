@@ -1,0 +1,136 @@
+{
+  "expert": "QUALITATIVE",
+  "version": "1.1",
+  "full_name": "Expert on Qualitative Research Analysis",
+  "description": "质性研究分析路径。覆盖从录音转写、扎根理论编码、观点聚类到矛盾提炼的全流程。",
+  "methodology": "Grounded Theory / Thematic Analysis — Open-Axial-Selective Coding",
+
+  "pre_create": {
+    "enabled": false
+  },
+
+  "circuit_breaker": {
+    "max_retries_default": 3,
+    "escalation_channel": "omni_channel",
+    "escalation_message_template": "🚨 ProSpec Circuit Breaker: Stage [{stage_id}] 在第 {retry_count} 次重试后持续 FAIL。\n原因: {last_eval_summary}\n状态已切换为 blocked_needs_human，请人工介入。"
+  },
+
+  "stages": [
+    {
+      "id": "S1_DESIGN",
+      "name": "研究设计与编码框架",
+      "description": "确定研究问题、编码方法(归纳/演绎/混合)、预设主题框架",
+      "skills": ["deep_research"],
+      "gate_type": "user_approval",
+      "depends_on": [],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "research_design.md", "description": "研究设计(问题/方法/样本/伦理)"},
+        {"file": "coding_framework.json", "description": "编码框架(预设主题或空白归纳)"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S2_TRANSCRIPTION",
+      "name": "录音转写与语料整理",
+      "description": "录音/视频转逐字稿,标注说话人、停顿、情绪标记,敏感信息脱敏",
+      "skills": ["doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S1_DESIGN"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "transcripts/", "description": "逐字稿目录(按受访者编号)"},
+        {"file": "transcript_metadata.csv", "description": "元数据表(编号/日期/时长/角色)"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S3_CODING",
+      "name": "系统化编码",
+      "description": "三级编码(开放→轴心→选择性),生成代码本和编码段落表",
+      "skills": ["doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S2_TRANSCRIPTION"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "codebook.json", "description": "代码本(代码ID/定义/示例引文/频次)"},
+        {"file": "coded_segments.csv", "description": "编码段落表(受访者×段落×代码)"},
+        {"file": "coding_memo.md", "description": "编码备忘录(决策理由+边界案例)"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S4_CLUSTERING",
+      "name": "观点聚类与主题网络",
+      "description": "将编码聚合为主题网络,识别主题间关系,生成可视化图",
+      "skills": ["its_analysis", "doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S3_CODING"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "theme_network.json", "description": "主题网络(主题×子主题×关系)"},
+        {"file": "theme_map.png", "description": "主题网络可视化图"},
+        {"file": "cluster_report.md", "description": "聚类分析报告"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S5_CONTRADICTION",
+      "name": "矛盾提炼与执行偏差分析",
+      "description": "识别政策执行中的矛盾、偏差和利益冲突,构建证据矩阵",
+      "skills": ["deep_research", "doc_processing"],
+      "gate_type": "user_approval",
+      "depends_on": ["S4_CLUSTERING"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "contradictions.md", "description": "矛盾与执行偏差分析"},
+        {"file": "evidence_matrix.csv", "description": "证据矩阵(矛盾点×支撑引文×受访者)"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S6_REPORT",
+      "name": "质性研究报告",
+      "description": "汇总为学术级质性研究报告,含发现、讨论、代表性引文",
+      "skills": ["deep_research"],
+      "gate_type": "user_approval",
+      "depends_on": ["S4_CLUSTERING", "S5_CONTRADICTION"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "final_report.md", "description": "完整质性研究报告"},
+        {"file": "appendix/", "description": "代码本+主题网络+代表性引文集"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+version: 1
+title: "Policy Monitor Pipeline"
+description: >
+  Periodic policy monitoring workflow: scrape a policy page, parse any PDF
+  documents found, and send a summary notification. Designed for scheduled
+  automated monitoring.
+
+variables:
+  url:
+    required: true
+    description: "Government policy page URL to monitor"
+  output_dir:
+    required: false
+    default: "data/policy_monitor"
+    description: "Directory to store scraped policy documents"
+
+steps:
+  - name: "scrape"
+    action: scrape_policy
+    params:
+      url: "{{url}}"
+      output_dir: "{{output_dir}}"
+    on_fail: retry:2
+    timeout: 300
+
+  - name: "notify"
+    action: broadcast_findings
+    params:
+      channels:
+        - "telegram"
+      text: "Policy monitor completed for {{url}}"
+    depends_on: ["scrape"]
+    on_fail: continue
+    timeout: 60

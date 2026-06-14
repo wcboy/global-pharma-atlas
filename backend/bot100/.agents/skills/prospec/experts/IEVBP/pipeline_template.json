@@ -1,0 +1,327 @@
+{
+  "_comment": "IEVBP Pipeline Template — Framework-level (project-agnostic)",
+  "_version": "5.0",
+  "_instantiation": "Use scripts/instantiate_pipeline.py to merge with project_config.json",
+
+  "expert": "IEVBP",
+  "version": "TEMPLATE — stamped during instantiation",
+  "full_name": "Expert Council on the Implementation Effects of Volume-Based Procurement Policies",
+  "description": "v5.0 Code-Driven Expert Council: 5 sub-experts (E1-E5), deterministic decisions via scripts/, JSON Schema contracts, E5 scripted audits.",
+  "methodology": "Interrupted Time Series (ITS) — Segmented Linear Regression",
+  "model_formula": "Y_t = β₀ + β₁·T + β₂·X_t + β₃·(T·X_t) + ε_t",
+
+  "io_contracts": {
+    "_comment": "TF-02: JSON Schema I/O contracts. Every stage boundary enforced by scripts/validate_io.py.",
+    "schemas_dir": "schemas/",
+    "validator_script": "scripts/validate_io.py",
+    "enforcement": "blocking",
+    "registry": {
+      "region_list": "schemas/region_list.schema.json",
+      "policy_fields": "schemas/policy_fields.schema.json",
+      "data_profile": "schemas/data_profile.schema.json",
+      "extraction_schema": "schemas/extraction_schema.schema.json"
+    }
+  },
+
+  "council": {
+    "architecture": "hybrid",
+    "description": "E1/E3/E4 role-switch; E2/E5 true fission. All deterministic decisions in scripts/decision_functions.py.",
+    "members": {
+      "E1_strategist": {
+        "execution": "true_fission",
+        "stages": ["S0_REQUIREMENT_DIALOGUE"],
+        "definition": "council/E1_strategist.md",
+        "trigger": "immediate_on_ievbp_start",
+        "description": "v6.0: E1 在 ProSpec 任务创建之前运行，执行 5 轮次多轮对话协议，输出 requirement_analysis.md"
+      },
+      "E2_collector": {
+        "execution": "true_fission",
+        "stages": ["S1_SCRAPING", "S2_CLEANING", "S3_LLM_EXTRACTION"],
+        "definition": "council/E2_collector.md",
+        "fission_config": {
+          "type": "province_batch",
+          "batch_size": "$ref:project_config#/scraping_config/batch_size",
+          "max_concurrent_crawl": "$ref:project_config#/scraping_config/max_concurrent_crawl",
+          "inter_request_delay_sec": "$ref:project_config#/scraping_config/inter_request_delay_sec",
+          "llm_mode": "serial_within_batch",
+          "llm_provider": "$ref:project_config#/llm_config/primary_provider",
+          "llm_model": "$ref:project_config#/llm_config/primary_model",
+          "llm_max_tokens": "$ref:project_config#/llm_config/primary_max_tokens",
+          "llm_temperature": "$ref:project_config#/llm_config/primary_temperature",
+          "content_truncation_chars": "$ref:project_config#/scraping_config/content_truncation_chars",
+          "worker_script": "$ref:project_config#/scraping_config/worker_script"
+        },
+        "decision_functions": {
+          "url_ranking": "scripts/decision_functions.py::rank_urls",
+          "content_validation": "scripts/decision_functions.py::validate_md_content",
+          "title_filtering": "scripts/policy_title_filter.py::TitleClassifier.classify",
+          "gap_classification": "scripts/decision_functions.py::classify_gap_type",
+          "search_fallback": "scripts/decision_functions.py::should_trigger_search_fallback",
+          "truncation": "scripts/decision_functions.py::calculate_truncation_threshold",
+          "url_fallback": "scripts/decision_functions.py::decide_url_fallback",
+          "midcheck_trigger": "scripts/decision_functions.py::should_trigger_e5_midcheck"
+        }
+      },
+      "E3_data_architect": {
+        "execution": "role_switch",
+        "stages": ["S4_DATABASE_CONSTRUCTION"],
+        "definition": "council/E3_data_architect.md"
+      },
+      "E4_analyst": {
+        "execution": "role_switch",
+        "stages": ["S5_ITS_MODELING", "S6_VISUALIZATION", "S7_REPORT"],
+        "definition": "council/E4_analyst.md"
+      },
+      "E5_supervisor": {
+        "execution": "true_fission",
+        "stages": ["*"],
+        "definition": "council/E5_supervisor.md",
+        "knowledge_injection": [
+          "knowledge/LEARNINGS.md",
+          "knowledge/ERRORS.md",
+          "knowledge/failure_logs.json",
+          "knowledge/cleaning_playbook.md"
+        ],
+        "intervention_modes": {
+          "pre_brief": {"type": "advisory", "triggers_before": "stage_start"},
+          "mid_check": {"type": "advisory_to_blocking", "triggers_after": "batch_complete", "escalation_threshold": "batch_json_parse_failure_rate > 0.5"},
+          "post_review": {"type": "blocking", "triggers_after": "stage_complete"}
+        },
+        "check_scripts": {
+          "directory": "scripts/e5_checks/",
+          "runner": "scripts/e5_checks/run_all.py"
+        }
+      }
+    }
+  },
+
+  "circuit_breaker": {
+    "max_retries_default": 3,
+    "escalation_channel": "omni_channel",
+    "escalation_message_template": "🚨 ProSpec Circuit Breaker: Stage [{stage_id}] 在第 {retry_count} 次重试后持续 FAIL。\n原因: {last_eval_summary}\n状态已切换为 blocked_needs_human，请人工介入。"
+  },
+
+  "stages": [
+    {
+      "id": "S0_REQUIREMENT_DIALOGUE",
+      "name": "多轮需求对话",
+      "phase": 0,
+      "council_owner": "E1_strategist",
+      "description": "v6.0: E1 执行 5 轮次多轮对话协议，确认政策类型/时间范围/爬取方法/提取维度，输出 requirement_analysis.md。在 ProSpec 任务创建之前运行。",
+      "skills": ["mcp__MiniMax__web_search", "WebSearch", "deep_research"],
+      "gate_type": "user_approval",
+      "depends_on": [],
+      "max_retries": 1,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {"pre_brief": false, "mid_check": false, "post_review": false},
+      "deliverables": [
+        {"file": "requirement_analysis.md", "description": "结构化需求分析报告"},
+        {"file": "extraction_schema.json", "description": "提取维度定义（可选）"}
+      ]
+    },
+    {
+      "id": "S1_SCRAPING",
+      "name": "政策文件爬取",
+      "phase": 2,
+      "council_owner": "E2_collector",
+      "description": "逐省抓取政策原文(HTML/PDF)，通过 MinerU 解析为 Markdown。支持省份级批次并行。",
+      "skills": ["web_scraping", "policy_scraping", "mineru_parser", "chrome_cdp_bridge"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S0_REQUIREMENT_DIALOGUE"],
+      "max_retries": 3,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {"pre_brief": true, "mid_check": true, "mid_check_interval": 1, "post_review": true},
+      "scraping_priority": [
+        "1. 省级医保局官网 (HTML) → MinerU → .md",
+        "2. 国务院/国家医保局官网 → MinerU",
+        "3. 政府采购平台 (SPA) → Playwright + CDP",
+        "4. PDF 附件 → pdfplumber / MinerU PDF",
+        "5. 扫描版 PDF → MinerU OCR [F007]"
+      ],
+      "deliverables": [
+        {"file": "data/raw/{province}/{province}.md", "description": "每省政策原文 Markdown"},
+        {"file": "scrape_progress.json", "description": "爬取进度追踪器"},
+        {"file": "scrape_log.json", "description": "爬取日志"}
+      ]
+    },
+    {
+      "id": "S2_CLEANING",
+      "name": "HTML 清洗与文本标准化",
+      "phase": 2,
+      "council_owner": "E2_collector",
+      "description": "二次清洗: HTML 残留删除、table 转 pipe-table、去广告/导航、标准化段落。",
+      "skills": ["doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S1_SCRAPING"],
+      "max_retries": 2,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {"pre_brief": false, "mid_check": false, "post_review": true},
+      "cleaning_rules": [
+        "HTML <table> → Markdown pipe-table（禁止直接删除表格）",
+        "<div>, <span>, <script>, <style> → 删除",
+        "重复空行 → 单空行",
+        "网页导航/面包屑/Cookie横幅 → 删除",
+        "保留政策正文段落结构"
+      ],
+      "deliverables": [
+        {"file": "data/raw/{province}/{province}.md", "description": "清洗后 Markdown (覆写, git 追踪)"}
+      ]
+    },
+    {
+      "id": "S3_LLM_EXTRACTION",
+      "name": "LLM 驱动的结构化字段提取",
+      "phase": 2,
+      "council_owner": "E2_collector",
+      "description": "LLM 提取结构化 JSON。搜索补全 fallback 由 decision_functions.should_trigger_search_fallback() 触发。",
+      "skills": ["pdf_extraction", "doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S2_CLEANING"],
+      "max_retries": 3,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {"pre_brief": true, "mid_check": true, "mid_check_interval": 1, "post_review": true},
+      "extraction_architecture": {
+        "schema_generation": "Agent reads 3-5 samples → proposes dimensions → user confirms → extraction_schema.json",
+        "prompt_design": "Use __PLACEHOLDER__ (not {}), explicit empty-value instructions",
+        "dual_track": {
+          "path_a": "LLM API serial ($ref:project_config#/llm_config)",
+          "path_b": "Province Worker batch (asyncio crawl + serial LLM)"
+        },
+        "search_fallback": {
+          "trigger": "decision_functions.should_trigger_search_fallback()",
+          "action": "search_completer.py 4-stage pipeline",
+          "max_attempts": 2,
+          "on_final_fail": "mark needs_manual_review"
+        },
+        "search_completer": {
+          "script": "scripts/search_completer.py",
+          "stage_id": "S3.5",
+          "description": "搜索增强补全: Gap Detection → Search → Dual Validation → Merge",
+          "provider": "$ref:project_config#/llm_config/search_provider",
+          "model": "$ref:project_config#/llm_config/search_model",
+          "endpoint": "$ref:project_config#/llm_config/search_endpoint",
+          "api_key_env": "$ref:project_config#/llm_config/search_api_key_env",
+          "temperature": "$ref:project_config#/llm_config/search_temperature",
+          "max_tokens": "$ref:project_config#/llm_config/search_max_tokens",
+          "gap_classification": "decision_functions.classify_gap_type()",
+          "dual_validation": {
+            "golden_master": "policy_extract_v2.json",
+            "confidence_levels": {
+              "high": "Golden Master match → auto-merge",
+              "low": "Search-only, no anchor → merge + mark source_type:search_grounded",
+              "conflict": "Mismatch with GM → reject, isolate to completion_conflicts.json"
+            },
+            "authority_check": "province↔issuing_authority consistency (ERR-009)"
+          },
+          "outputs": {
+            "completed_dataset": "policy_fields_completed.json",
+            "conflict_isolation": "completion_conflicts.json",
+            "report": "completion_report.md"
+          }
+        }
+      },
+      "schema_gate": {
+        "type": "blocking",
+        "validations": [
+          {"deliverable": "extraction_schema.json", "schema": "$ref:io_contracts#/registry/extraction_schema"},
+          {"deliverable": "data/extracted/*_extracted.json", "schema": "$ref:io_contracts#/registry/policy_fields", "mode": "glob"}
+        ],
+        "on_fail": "reject_stage_output"
+      },
+      "deliverables": [
+        {"file": "policy_fields.json", "description": "结构化提取结果"},
+        {"file": "policy_fields.csv", "description": "CSV 副本 (UTF-8 BOM)"},
+        {"file": "extraction_schema.json", "description": "提取维度定义"},
+        {"file": "extraction_coverage.md", "description": "覆盖率矩阵"},
+        {"file": "policy_fields_completed.json", "description": "搜索补全后完整数据集"},
+        {"file": "completion_conflicts.json", "description": "补全冲突隔离"},
+        {"file": "completion_report.md", "description": "搜索补全报告"}
+      ]
+    },
+    {
+      "id": "S4_DATABASE_CONSTRUCTION",
+      "name": "数据库构建",
+      "phase": 3,
+      "council_owner": "E3_data_architect",
+      "description": "政策 JSON + 定量数据(价格/采购量时序) → 分析用数据库。",
+      "skills": ["doc_processing", "data-analyst"],
+      "gate_type": "user_approval",
+      "depends_on": ["S3_LLM_EXTRACTION"],
+      "max_retries": 2,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {"pre_brief": true, "mid_check": false, "post_review": true},
+      "schema_gate": {
+        "type": "blocking",
+        "validations": [
+          {"deliverable": "data/analysis/data_profile_S4.json", "schema": "$ref:io_contracts#/registry/data_profile"}
+        ],
+        "on_fail": "reject_stage_output"
+      },
+      "deliverables": [
+        {"file": "analysis_db.sqlite", "description": "分析用 SQLite 数据库"},
+        {"file": "panel_data.csv", "description": "ITS 面板数据"},
+        {"file": "schema_design.md", "description": "Schema 设计文档"},
+        {"file": "data_profile_s4.json", "description": "脱水检查报告"}
+      ]
+    },
+    {
+      "id": "S5_ITS_MODELING",
+      "name": "ITS 模型构建与估计",
+      "phase": 4,
+      "council_owner": "E4_analyst",
+      "description": "间断时间序列分段回归: β₂(政策即时效应) + β₃(趋势变化效应) + 诊断检验。",
+      "skills": ["its_analysis"],
+      "gate_type": "user_approval",
+      "depends_on": ["S4_DATABASE_CONSTRUCTION"],
+      "max_retries": 3,
+      "dehydration_required": false,
+      "golden_master_eligible": true,
+      "supervisor_hooks": {"pre_brief": true, "mid_check": false, "post_review": true},
+      "deliverables": [
+        {"file": "regression_results.csv", "description": "回归系数表(β/SE/P/CI)"},
+        {"file": "model_diagnostics.md", "description": "自相关/异方差/正态性检验"}
+      ]
+    },
+    {
+      "id": "S6_VISUALIZATION",
+      "name": "可视化与图表生成",
+      "phase": 4,
+      "council_owner": "E4_analyst",
+      "description": "ITS 趋势图(含反事实虚线)、政策效应分解图、敏感性分析图。",
+      "skills": ["its_analysis"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S5_ITS_MODELING"],
+      "max_retries": 2,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {"pre_brief": false, "mid_check": false, "post_review": true},
+      "deliverables": [
+        {"file": "its_plot.png", "description": "ITS 主趋势图 (300DPI)"},
+        {"file": "effect_decomposition.png", "description": "政策效应分解图"},
+        {"file": "sensitivity.png", "description": "敏感性分析图"}
+      ]
+    },
+    {
+      "id": "S7_REPORT",
+      "name": "研究报告撰写",
+      "phase": 4,
+      "council_owner": "E4_analyst",
+      "description": "汇总结构化实证研究报告: 方法论 + 实证结果 + 政策建议。",
+      "skills": ["deep_research"],
+      "gate_type": "user_approval",
+      "depends_on": ["S5_ITS_MODELING", "S6_VISUALIZATION"],
+      "max_retries": 2,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "supervisor_hooks": {"pre_brief": true, "mid_check": false, "post_review": true},
+      "deliverables": [
+        {"file": "final_report.md", "description": "完整实证研究报告"},
+        {"file": "appendix/", "description": "附录目录"}
+      ]
+    }
+  ]
+}

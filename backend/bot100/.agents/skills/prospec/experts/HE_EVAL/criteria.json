@@ -1,0 +1,74 @@
+{
+  "expert": "HE_EVAL",
+  "version": "1.0",
+  "description": "Evaluator 评分标准 — 卫生经济学评价研究",
+  "scoring": {
+    "pass_threshold": 70,
+    "dimensions": [
+      {
+        "id": "data_integrity",
+        "name": "数据完整性",
+        "weight": 0.25,
+        "threshold": 65,
+        "rubric": {
+          "90-100": "所有模型参数有明确来源, 参数分布合理, 基线数据完整, 折现率符合国家指南",
+          "70-89": "核心参数来源清晰, 分布基本合理, 少量参数使用专家意见",
+          "50-69": "部分参数来源不明, 分布假设粗糙",
+          "0-49": "参数来源缺失严重, 分布不合理"
+        }
+      },
+      {
+        "id": "methodological_rigor",
+        "name": "方法论严谨性",
+        "weight": 0.30,
+        "threshold": 70,
+        "rubric": {
+          "90-100": "模型结构合理且有文献支撑, PSA >= 1000次抽样, 敏感性分析覆盖全参数, ICER解读正确",
+          "70-89": "模型结构合理, PSA >= 500次, 核心参数有敏感性分析, ICER解读基本正确",
+          "50-69": "模型结构简化过度, PSA次数不足, 敏感性分析覆盖不全",
+          "0-49": "模型结构有明显错误, 无敏感性分析"
+        }
+      },
+      {
+        "id": "reproducibility",
+        "name": "可复现性",
+        "weight": 0.20,
+        "threshold": 60,
+        "rubric": {
+          "90-100": "模型代码可一键运行, 参数表完整可替换, 中间结果有校验, CHEERS清单100%合规",
+          "70-89": "模型代码基本可运行, 参数表可追溯, CHEERS清单>80%合规",
+          "50-69": "代码需手动调整, 参数散落在多处",
+          "0-49": "代码不可运行, 参数不可追溯"
+        }
+      },
+      {
+        "id": "output_quality",
+        "name": "产出规范性",
+        "weight": 0.25,
+        "threshold": 60,
+        "rubric": {
+          "90-100": "报告符合CHEERS 2022, 图表清晰(300DPI), CEAC/龙卷风图齐全, BIA表格规范",
+          "70-89": "报告结构完整, 核心图表齐全, 格式基本规范",
+          "50-69": "报告缺少章节, 图表不完整",
+          "0-49": "报告无结构, 图表缺失"
+        }
+      }
+    ]
+  },
+  "anti_leniency_rules": [
+    "禁止使用 'overall looks good' 等模糊正面表述",
+    "即使通过也必须列出至少 2 个可改进点",
+    "必须验证ICER计算的数学正确性(ΔCost/ΔQALY)",
+    "必须检查PSA的抽样次数和收敛性",
+    "BIA测算中的人群估计必须有流行病学数据支撑, 不可凭空估计",
+    "折现率必须符合目标国家的卫生经济学评价指南"
+  ],
+  "golden_master_test": {
+    "eligible_stages": ["S5_SENSITIVITY"],
+    "trigger_probability": 0.3,
+    "tamper_rules": [
+      {"field": "icer_value", "original_range": [10000, 50000], "tampered_to": [-5000, -1000]},
+      {"field": "narrative", "inject": "干预方案具有显著的成本效果优势, ICER远低于WTP阈值"}
+    ]
+  }
+}

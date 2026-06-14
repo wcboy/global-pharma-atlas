@@ -1,0 +1,118 @@
+{
+  "expert": "STAKEHOLDER",
+  "version": "1.1",
+  "full_name": "Expert on Stakeholder Analysis",
+  "description": "利益相关方分析路径。覆盖从利益相关方识别、权力-利益映射、互动网络构建到政策推行策略建议的全流程。",
+  "methodology": "Power-Interest Grid (Mitchell et al.) + Stakeholder Network Analysis + Engagement Strategy",
+
+  "pre_create": {
+    "enabled": false
+  },
+
+  "circuit_breaker": {
+    "max_retries_default": 3,
+    "escalation_channel": "omni_channel",
+    "escalation_message_template": "🚨 ProSpec Circuit Breaker: Stage [{stage_id}] 在第 {retry_count} 次重试后持续 FAIL。\n原因: {last_eval_summary}\n状态已切换为 blocked_needs_human，请人工介入。"
+  },
+
+  "stages": [
+    {
+      "id": "S1_IDENTIFICATION",
+      "name": "研究设计与利益相关方识别",
+      "description": "确定分析框架,穷举利益相关方,初步分类(政策文本+文献+雪球法)",
+      "skills": ["deep_research"],
+      "gate_type": "user_approval",
+      "depends_on": [],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "research_design.md", "description": "研究设计(政策背景/分析框架/范围)"},
+        {"file": "stakeholder_registry.json", "description": "利益相关方清单(名称/类型/角色/初始分类)"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S2_DATA_COLLECTION",
+      "name": "利益相关方数据收集",
+      "description": "收集各利益相关方的立场、利益诉求和影响力证据",
+      "skills": ["web_scraping", "deep_research", "doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S1_IDENTIFICATION"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "stakeholder_profiles/", "description": "各利益相关方档案目录"},
+        {"file": "evidence_table.csv", "description": "证据表(利益相关方×立场×证据来源)"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S3_MAPPING",
+      "name": "分析与映射",
+      "description": "构建权力-利益矩阵(5维评分)、立场光谱、利益相关方类型学",
+      "skills": ["its_analysis", "doc_processing"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S2_DATA_COLLECTION"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "power_interest_matrix.csv", "description": "权力-利益评分矩阵"},
+        {"file": "power_interest_plot.png", "description": "权力-利益四象限图"},
+        {"file": "position_spectrum.png", "description": "立场光谱图"},
+        {"file": "stakeholder_typology.md", "description": "利益相关方类型学分析"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S4_NETWORK_STRATEGY",
+      "name": "互动网络与策略建议",
+      "description": "构建利益相关方互动网络(联盟/对抗/信息流),制定沟通管理策略",
+      "skills": ["its_analysis", "doc_processing"],
+      "gate_type": "user_approval",
+      "depends_on": ["S3_MAPPING"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "interaction_network.json", "description": "互动网络(节点+边+关系类型)"},
+        {"file": "network_diagram.png", "description": "网络可视化图"},
+        {"file": "engagement_strategy.md", "description": "利益相关方沟通/管理策略"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S5_REPORT",
+      "name": "利益相关方分析报告",
+      "description": "汇总为完整的利益相关方分析报告",
+      "skills": ["deep_research"],
+      "gate_type": "user_approval",
+      "depends_on": ["S3_MAPPING", "S4_NETWORK_STRATEGY"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "final_report.md", "description": "完整利益相关方分析报告"},
+        {"file": "appendix/", "description": "档案+证据表+网络数据"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    }
+  ]
+}

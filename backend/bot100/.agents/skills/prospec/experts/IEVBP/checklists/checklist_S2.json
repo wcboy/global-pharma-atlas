@@ -1,0 +1,42 @@
+{
+  "stage_id": "S2_CLEANING",
+  "council_owner": "E2",
+  "description": "政策文件清洗 — HTML 残留移除 + 结构保留",
+  "steps": [
+    {
+      "id": "S2.1",
+      "action": "移除 HTML 标签（div/span/script/style），保留 table→pipe-table",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S2.2",
+      "action": "移除导航/面包屑/Cookie 横幅等非正文内容",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S2.3",
+      "action": "合并重复空行为单空行，保留段落结构",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S2.4",
+      "action": "再次调用 validate_md_content() 验证清洗后文件",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S2.5",
+      "action": "将清洗后文件写入 data/cleaned/{province}/",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    }
+  ]
+}

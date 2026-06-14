@@ -1,0 +1,46 @@
+{
+  "policy_id": "NVBP_4plus7",
+  "policy_name_zh": "国家组织药品集中采购与使用试点 (4+7 试点)",
+  "effective_date": "2019-04",
+  "announcement_date": "2018-12",
+  "source_references": [
+    "国办发〔2019〕2号《国家组织药品集中采购和使用试点方案》",
+    "国家组织药品集中采购试点中选结果公告 (2018-12-07)"
+  ],
+  "pilot_cities": [
+    "北京市", "天津市", "上海市", "重庆市",
+    "沈阳市", "大连市", "广州市", "深圳市", "厦门市", "成都市", "西安市"
+  ],
+  "total_winning_drugs": 25,
+  "schema_note": "winning_bids 仅收录需要被 policy_facts_crosscheck.py 用于 VBP 研究项目交叉验证的 statin 类条目。研究其他品种时应追加条目并注明一手来源。",
+  "winning_bids": [
+    {
+      "generic_name": "阿托伐他汀钙片",
+      "firm": "北京嘉林药业股份有限公司",
+      "spec": "20mg",
+      "winning_price_cny": 0.6693,
+      "source_evidence": "国家组织药品集中采购试点中选结果公告 (2018-12-07)",
+      "verification_status": "verified_public_source"
+    },
+    {
+      "generic_name": "瑞舒伐他汀钙片",
+      "firm": null,
+      "spec": null,
+      "winning_price_cny": null,
+      "bid_result": "流标",
+      "source_evidence": "4+7 试点公开结果中未列入瑞舒伐他汀钙片中选企业 — 瑞舒伐他汀类首次纳入国家集采是 2019-09 扩围阶段",
+      "verification_status": "verified_public_source",
+      "note": "🔴 关键: 瑞舒伐他汀在 4+7 试点阶段未中选, 任何将 '扩围中选' 企业在 2019-04..2019-08 窗口也标为 '中选仿制' 的打标, 都会造成 β₂ 符号翻转 (v4.1 复刻的元凶)。"
+    }
+  ],
+  "policy_notes": [
+    "4+7 试点覆盖 25 个通用名, 每个通用名仅允许 1 家企业中标 (独家中选)",
+    "执行周期自 2019-04 起计, 部分城市合同签约可能略有延迟 — 实际采购流水可能在 2019-04..2019-06 间爬升 (staggered rollout 尾巴)",
+    "试点城市共 11 个, 但 '基于真实世界数据的 11 个试点城市...' 论文 (史锦仕 et al. 2026) 实际纳入 6 个, 因其余 5 城采购记录不连续"
+  ],
+  "upgrade_provenance": {
+    "added_in_version": "IEVBP v4.2",
+    "added_for_upgrade": "P7 — S3 强制最低限度独立校验",
+    "evidence_anchor": "projects/statin-vbp-its-replication/data/appendix/golden_master_comparison.md §2.3"
+  }
+}

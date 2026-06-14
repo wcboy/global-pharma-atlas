@@ -1,0 +1,376 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap');
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────────
+   STITCH PALETTE — Tailwind 4 @theme block
+   Keeps Tailwind utilities like text-primary / bg-surface working.
+───────────────────────────────────────────────────────────────── */
+@theme {
+  /* --- Stitch Custom Colors --- */
+  --color-secondary-fixed-dim: #c8d5ec;
+  --color-on-tertiary-container: #575c61;
+  --color-primary-fixed-dim: #cdd4ea;
+  --color-on-primary-container: #4a5264;
+  --color-secondary-fixed: #d6e3fb;
+  --color-on-primary-fixed: #373f51;
+  --color-surface-container-highest: #e2e3d9;
+  --color-primary-fixed: #dbe2f9;
+  --color-tertiary-fixed-dim: #e2e6ec;
+  --color-secondary-dim: #475467;
+  --color-on-surface: #31332c;
+  --color-on-error: #fff7f6;
+  --color-primary-container: #dbe2f9;
+  --color-tertiary: #5b5f65;
+  --color-tertiary-dim: #4f5459;
+  --color-primary: #565e71;
+  --color-inverse-on-surface: #9e9d99;
+  --color-surface-dim: #d9dbcf;
+  --color-secondary: #536073;
+  --color-surface-bright: #fbf9f4;
+  --color-on-error-container: #752121;
+  --color-on-primary: #f7f7ff;
+  --color-surface-container-low: #f5f4ed;
+  --color-surface: #fbf9f4;
+  --color-surface-container: #efeee6;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-tertiary-fixed: #454a4f;
+  --color-secondary-container: #d6e3fb;
+  --color-error-container: #fe8983;
+  --color-error: #9f403d;
+  --color-outline: #797c73;
+  --color-tertiary-fixed: #f0f4fa;
+  --color-outline-variant: #b1b3a9;
+  --color-on-secondary-fixed-variant: #4f5c70;
+  --color-background: #FDFCF7;
+  --color-surface-tint: #565e71;
+  --color-primary-dim: #4b5265;
+  --color-on-background: #31332c;
+  --color-tertiary-container: #f0f4fa;
+  --color-surface-container-high: #e8e9e0;
+  --color-on-tertiary-fixed-variant: #62676c;
+  --color-inverse-surface: #0e0e0c;
+  --color-on-tertiary: #f6f9ff;
+  --color-surface-variant: #e2e3d9;
+  --color-on-primary-fixed-variant: #545b6e;
+  --color-on-secondary-container: #465365;
+  --color-inverse-primary: #e0e8ff;
+  --color-on-secondary: #f8f8ff;
+  --color-error-dim: #4e0309;
+  --color-on-surface-variant: #5e6058;
+  --color-on-secondary-fixed: #334052;
+
+  /* --- Stitch Fonts --- */
+  --font-headline: "Newsreader", serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: "SF Mono", "Fira Code", "Cascadia Code", ui-monospace, monospace;
+
+  /* --- Radii --- */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   ROOT TOKENS — Glass system + base radius + animation tokens
+───────────────────────────────────────────────────────────────── */
+:root {
+  --radius: 0.75rem;
+  color-scheme: light dark;
+
+  /* HEIC / fractal-noise warmth overlay */
+  --bg-image-heic: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+
+  /* Liquid Glass tokens */
+  --glass-bg:            rgba(255, 255, 255, 0.45);
+  --glass-border:        rgba(255, 255, 255, 0.50);
+  --glass-border-darker: rgba(255, 255, 255, 0.20);
+  --glass-shadow:        rgba(0, 0, 0, 0.04);
+  --glass-highlight:     rgba(255, 255, 255, 0.60);
+
+  /* Animation tokens */
+  --ease-spring: cubic-bezier(0.22, 0.68, 0.00, 1.00);
+  --ease-out:    cubic-bezier(0.00, 0.00, 0.20, 1.00);
+  --dur-fast:    150ms;
+  --dur-base:    200ms;
+  --dur-slow:    350ms;
+  --dur-xslow:   500ms;
+}
+
+/* Semantic aliases — referenced by .t-* utilities and component code */
+:root {
+  --fg1: var(--color-on-surface);          /* #31332c — primary text */
+  --fg2: var(--color-on-surface-variant);  /* #5e6058 — secondary text */
+  --fg3: var(--color-outline);             /* #797c73 — tertiary / placeholder */
+  --fg4: var(--color-outline-variant);     /* #b1b3a9 — very dim / dividers */
+
+  --bg1: var(--color-background);              /* #FDFCF7 — page bg */
+  --bg2: var(--color-surface-container-low);   /* #f5f4ed — subtle cards */
+  --bg3: var(--color-surface-container);       /* #efeee6 — lifted cards */
+  --bg4: var(--color-surface-container-high);  /* #e8e9e0 — selected state */
+
+  --accent:      var(--color-primary);            /* #565e71 */
+  --accent-dim:  var(--color-primary-dim);        /* #4b5265 */
+  --accent-text: var(--color-on-primary);         /* #f7f7ff */
+  --accent-fill: var(--color-primary-container);  /* #dbe2f9 */
+
+  --border:  rgba(177,179,169,0.20);
+  --divider: rgba(177,179,169,0.10);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-on-surface: #fbf9f4;
+    --color-surface-variant: #2d3449;
+    --glass-bg: rgba(11, 19, 38, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --glass-border-darker: rgba(255, 255, 255, 0.05);
+    --glass-shadow: rgba(0, 0, 0, 0.2);
+    --glass-highlight: rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   BASE
+───────────────────────────────────────────────────────────────── */
+body {
+  background-color: var(--color-background);
+  background-image: var(--bg-image-heic);
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   SEMANTIC TYPOGRAPHIC UTILITIES
+───────────────────────────────────────────────────────────────── */
+
+.t-hero {
+  font-family: var(--font-headline);
+  font-size: clamp(2.5rem, 5vw, 3.75rem); /* 40–60px */
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--fg1);
+}
+
+.t-title {
+  font-family: var(--font-headline);
+  font-size: 1.5rem; /* 24px */
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--fg1);
+}
+
+.t-heading {
+  font-family: var(--font-headline);
+  font-size: 1.25rem; /* 20px */
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--fg1);
+}
+
+.t-brand {
+  font-family: var(--font-headline);
+  font-size: 1.375rem; /* 22px */
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--fg1);
+}
+
+.t-body {
+  font-family: var(--font-body);
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--fg2);
+}
+
+.t-body-sm {
+  font-family: var(--font-body);
+  font-size: 0.8125rem; /* 13px */
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--fg2);
+}
+
+.t-label {
+  font-family: var(--font-label);
+  font-size: 0.625rem; /* 10px */
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg2);
+}
+
+.t-nav {
+  font-family: var(--font-body);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  color: var(--fg1);
+}
+
+.t-mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--fg1);
+}
+
+.t-mono-lg {
+  font-family: var(--font-mono);
+  font-size: 1.125rem; /* 18px */
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.t-breadcrumb {
+  font-family: var(--font-label);
+  font-size: 0.75rem; /* 12px */
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg2);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   SCROLLBAR
+───────────────────────────────────────────────────────────────── */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-surface-variant);
+  border-radius: 10px;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   GLASS SURFACES
+───────────────────────────────────────────────────────────────── */
+
+/* Glass card — primary card surface (24px radius, deep blur) */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  border-bottom-color: var(--glass-border-darker);
+  border-right-color: var(--glass-border-darker);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 8px 32px var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+}
+
+/* Glass panel — tighter than a card, used for filter / control areas */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 2px 12px var(--glass-shadow);
+}
+
+/* Subtle lift-on-hover used by KPI / country widget cards. Pairs with the
+   `bg-white/50 ... rounded-2xl p-3.5` glass-card Tailwind utility cluster. */
+.hover-lift {
+  transition:
+    transform 200ms var(--ease-spring, cubic-bezier(0.34, 1.56, 0.64, 1)),
+    box-shadow 200ms ease-out;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px var(--glass-shadow, rgba(0, 0, 0, 0.08));
+}
+
+/* Sidebar nav button — active state */
+.nav-item-active {
+  background: var(--glass-border);
+  border-radius: var(--radius-full);
+  opacity: 1;
+  font-weight: 600;
+  box-shadow: 0 1px 4px var(--glass-shadow);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   CHIPS / BADGES
+───────────────────────────────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-label);
+  font-size: 0.6875rem; /* 11px */
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.chip-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.chip-subtle {
+  background: var(--bg4);
+  color: var(--fg2);
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   ANIMATION KEYFRAMES & UTILITIES
+───────────────────────────────────────────────────────────────── */
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Existing utility — translateY entry. Heavy in-tree usage; keep as-is. */
+.animate-fade-in {
+  animation: fadeSlideUp var(--dur-slow) var(--ease-spring) both;
+}
+
+/* Design-system canonical aliases */
+.animate-entry      { animation: fadeSlideUp var(--dur-slow) var(--ease-spring) both; }
+.animate-scale-in   { animation: scaleIn     var(--dur-base) var(--ease-out)    both; }
+.animate-slide-down { animation: slideDown   var(--dur-base) var(--ease-out)    both; }
+
+/* Stagger helpers (used by both .animate-fade-in and .animate-entry) */
+.stagger-1 { animation-delay:  60ms; }
+.stagger-2 { animation-delay: 120ms; }
+.stagger-3 { animation-delay: 180ms; }
+.stagger-4 { animation-delay: 240ms; }
+.stagger-5 { animation-delay: 300ms; }

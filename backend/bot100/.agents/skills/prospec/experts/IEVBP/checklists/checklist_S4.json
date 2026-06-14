@@ -1,0 +1,63 @@
+{
+  "stage_id": "S4_DATABASE_CONSTRUCTION",
+  "council_owner": "E3",
+  "description": "数据库构建 — Schema 设计 + ETL + 质量验收",
+  "steps": [
+    {
+      "id": "S4.1",
+      "action": "等待用户提供定量数据文件（CSV/Excel/SQLite）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S4.2",
+      "action": "执行全量数据探查（shape, dtypes, null_counts, describe, unique_counts, time_range）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S4.3",
+      "action": "向用户提出 Schema 设计方案（表结构、主键、索引、时间对齐策略）并获确认",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S4.4",
+      "action": "执行数据清洗六步法（header跳过→列映射→空行去除→百分比转换→可空整数→文本清洗）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S4.5",
+      "action": "金额单位交叉验证（unit_price × qty ≈ amount，禁止盲信表头）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S4.6",
+      "action": "通过 sysexec 执行建库（procurement.db），使用 config-driven ETL",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S4.7",
+      "action": "验收质量指标（NULL率≤10%、重复=0、时间跨度≥6月、省份覆盖、金额非负）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S4.8",
+      "action": "输出 data_profile_S4.json，通过 data_profile.schema.json 的 schema_gate 验证",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    }
+  ]
+}

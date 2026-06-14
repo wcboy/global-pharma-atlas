@@ -1,0 +1,466 @@
+{
+  "version": "2026-05-13",
+  "description": "Machine-readable governance catalog for BOT100 BaseTool hierarchy, permissions, side effects and memory routing.",
+  "layers": {
+    "core.runtime": "Health checks, conversation maintenance and local runtime support.",
+    "io.document": "Local document/file reading and parsing.",
+    "domain.web_retrieval": "External web/search/scrape intake tools.",
+    "domain.analytics": "Statistical and research computation tools.",
+    "domain.prospec": "ProSpec planning/resume/status project workflow tools.",
+    "domain.policy_graph": "BOT050 Policy Graph read bridge.",
+    "domain.drug_price": "BOT003/BOT002 cross-country drug-price database bridge.",
+    "external.channels": "External notification/escalation side-effect tools."
+  },
+  "tools": {
+    "scrape": {
+      "layer": "domain.web_retrieval",
+      "domain": "scraping",
+      "permission": "notify",
+      "side_effect": "local_write",
+      "owner": "BOT100",
+      "read_write_boundary": "External HTTP read plus local artifact writes under data/scraped_pages or data/raw_policies.",
+      "memory_context": ["scraping_ctx", "tool_governance_ctx"],
+      "use_when": "Canonical URL intake for policy or general web pages; choose profile explicitly when known."
+    },
+    "scrape_policy": {
+      "layer": "domain.web_retrieval",
+      "domain": "scraping",
+      "permission": "notify",
+      "side_effect": "local_write",
+      "owner": "BOT100",
+      "read_write_boundary": "Compatibility wrapper for policy-profile scrape; writes local scrape artifacts.",
+      "memory_context": ["scraping_ctx", "tool_governance_ctx"],
+      "use_when": "Legacy action name for policy page scraping."
+    },
+    "scrape_web": {
+      "layer": "domain.web_retrieval",
+      "domain": "scraping",
+      "permission": "notify",
+      "side_effect": "local_write",
+      "owner": "BOT100",
+      "read_write_boundary": "Compatibility wrapper for web-profile scrape; writes local scrape artifacts.",
+      "memory_context": ["scraping_ctx", "tool_governance_ctx"],
+      "use_when": "Legacy action name for non-policy web page scraping."
+    },
+    "parse_pdf": {
+      "layer": "io.document",
+      "domain": "document_processing",
+      "permission": "auto",
+      "side_effect": "local_write",
+      "owner": "BOT100",
+      "read_write_boundary": "Reads local PDF/doc artifacts and writes parsed outputs under data/parsed.",
+      "memory_context": ["research_ctx", "tool_governance_ctx"],
+      "use_when": "Parse a local PDF or document artifact into text or structured extraction output."
+    },
+    "run_its_analysis": {
+      "layer": "domain.analytics",
+      "domain": "its",
+      "permission": "notify",
+      "side_effect": "local_write",
+      "owner": "BOT100",
+      "read_write_boundary": "Reads local CSV inputs and writes analysis tables/figures under data/reports.",
+      "memory_context": ["its_ctx", "tool_governance_ctx"],
+      "use_when": "Run interrupted time-series analysis after the intervention point is defined."
+    },
+    "broadcast_findings": {
+      "layer": "external.channels",
+      "domain": "broadcast",
+      "permission": "approve",
+      "side_effect": "external_write",
+      "owner": "BOT100",
+      "read_write_boundary": "Sends content to configured external channels; never automatic from chat.",
+      "memory_context": ["broadcast_ctx", "tool_governance_ctx"],
+      "use_when": "Publish or distribute final findings after user approval."
+    },
+    "circuit_breaker_escalate": {
+      "layer": "external.channels",
+      "domain": "escalation",
+      "permission": "approve",
+      "side_effect": "external_write",
+      "owner": "BOT100",
+      "read_write_boundary": "Sends escalation notifications through external channels; requires operator approval.",
+      "memory_context": ["broadcast_ctx", "tool_governance_ctx"],
+      "use_when": "Escalate critical workflow failures or approval gates."
+    },
+    "self_check": {
+      "layer": "core.runtime",
+      "domain": "runtime",
+      "permission": "auto",
+      "side_effect": "none",
+      "owner": "BOT100",
+      "read_write_boundary": "Read-only runtime health inspection.",
+      "memory_context": ["tool_governance_ctx"],
+      "use_when": "Check BOT100 runtime health and local dependency readiness."
+    },
+    "read_file": {
+      "layer": "io.document",
+      "domain": "document_processing",
+      "permission": "auto",
+      "side_effect": "none",
+      "owner": "BOT100",
+      "read_write_boundary": "Reads allowed local files through DataStorage boundaries.",
+      "memory_context": ["research_ctx", "tool_governance_ctx"],
+      "use_when": "Read local project/data files already inside the BOT100 workspace."
+    },
+    "prospec_status": {
+      "layer": "domain.prospec",
+      "domain": "prospec",
+      "permission": "auto",
+      "side_effect": "none",
+      "owner": "BOT100",
+      "read_write_boundary": "Reads ProSpec harness state without mutating projects.",
+      "memory_context": ["prospec_ctx", "tool_governance_ctx"],
+      "use_when": "Inspect active ProSpec project stage status."
+    },
+    "prospec_create": {
+      "layer": "domain.prospec",
+      "domain": "prospec",
+      "permission": "notify",
+      "side_effect": "local_write",
+      "owner": "BOT100",
+      "read_write_boundary": "Creates or updates local ProSpec project scaffolds.",
+      "memory_context": ["prospec_ctx", "tool_governance_ctx"],
+      "use_when": "Create a governed multi-stage research project after pre-create gates are satisfied."
+    },
+    "prospec_resume": {
+      "layer": "domain.prospec",
+      "domain": "prospec",
+      "permission": "auto",
+      "side_effect": "none",
+      "owner": "BOT100",
+      "read_write_boundary": "Reads ProSpec handoff and harness files.",
+      "memory_context": ["prospec_ctx", "tool_governance_ctx"],
+      "use_when": "Resume an existing ProSpec project and identify the next stage."
+    },
+    "trigger_kairos_dream": {
+      "layer": "core.runtime",
+      "domain": "memory",
+      "permission": "auto",
+      "side_effect": "memory_write",
+      "owner": "BOT100",
+      "read_write_boundary": "Triggers local memory consolidation only.",
+      "memory_context": ["memory_governance_ctx", "tool_governance_ctx"],
+      "use_when": "Consolidate accumulated BOT100 memory when explicitly requested or during maintenance."
+    },
+    "web_search": {
+      "layer": "domain.web_retrieval",
+      "domain": "search",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT100",
+      "read_write_boundary": "External web search read; no local write except execution logs.",
+      "memory_context": ["research_ctx", "tool_governance_ctx"],
+      "use_when": "Current factual or broad web evidence retrieval."
+    },
+    "Baidu_Search": {
+      "layer": "domain.web_retrieval",
+      "domain": "search",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT100",
+      "read_write_boundary": "Baidu Qianfan external search/read; no local write except execution logs.",
+      "memory_context": ["scraping_ctx", "tool_governance_ctx"],
+      "use_when": "Chinese policy, mainland regulator,医保 or provincial source discovery."
+    },
+    "compact_conversation": {
+      "layer": "core.runtime",
+      "domain": "conversation",
+      "permission": "auto",
+      "side_effect": "conversation_write",
+      "owner": "BOT100",
+      "read_write_boundary": "Writes reversible conversation summaries/checkpoints in local conversation storage.",
+      "memory_context": ["memory_governance_ctx", "tool_governance_ctx"],
+      "use_when": "Reduce active conversation context while preserving recent turns and checkpointability."
+    },
+    "bot050_list_scenes": {
+      "layer": "domain.policy_graph",
+      "domain": "policy_graph",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT050",
+      "read_write_boundary": "GET-only BOT050 scene inventory read.",
+      "memory_context": ["policy_graph_ctx", "tool_governance_ctx"],
+      "use_when": "List Policy Graph scenes before inspecting a specific graph."
+    },
+    "bot050_get_scene_graph": {
+      "layer": "domain.policy_graph",
+      "domain": "policy_graph",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT050",
+      "read_write_boundary": "GET-only BOT050 scene graph export read.",
+      "memory_context": ["policy_graph_ctx", "tool_governance_ctx"],
+      "use_when": "Read entities, relations and groups for a selected BOT050 scene."
+    },
+    "bot050_find_entities": {
+      "layer": "domain.policy_graph",
+      "domain": "policy_graph",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT050",
+      "read_write_boundary": "GET-only BOT050 graph export read plus local filtering.",
+      "memory_context": ["policy_graph_ctx", "tool_governance_ctx"],
+      "use_when": "Find entities by label, alias, actor type, tag or description."
+    },
+    "bot050_inspect_entity": {
+      "layer": "domain.policy_graph",
+      "domain": "policy_graph",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT050",
+      "read_write_boundary": "GET-only BOT050 entity and incident relation inspection.",
+      "memory_context": ["policy_graph_ctx", "tool_governance_ctx"],
+      "use_when": "Inspect one Policy Graph entity and its scene-local relation context."
+    },
+    "bot050_list_relations": {
+      "layer": "domain.policy_graph",
+      "domain": "policy_graph",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT050",
+      "read_write_boundary": "GET-only BOT050 relation inventory read.",
+      "memory_context": ["policy_graph_ctx", "tool_governance_ctx"],
+      "use_when": "List scene relations with resolved endpoint labels."
+    },
+    "bot050_inspect_relation": {
+      "layer": "domain.policy_graph",
+      "domain": "policy_graph",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT050",
+      "read_write_boundary": "GET-only BOT050 relation detail read.",
+      "memory_context": ["policy_graph_ctx", "tool_governance_ctx"],
+      "use_when": "Inspect one Policy Graph relation with source/target entity context."
+    },
+    "bot050_list_issues": {
+      "layer": "domain.policy_graph",
+      "domain": "policy_graph",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT050",
+      "read_write_boundary": "GET-only BOT050 issue and solution read.",
+      "memory_context": ["policy_graph_ctx", "tool_governance_ctx"],
+      "use_when": "List policy implementation issues, solutions and resolved anchors."
+    },
+    "bot050_get_graph_snapshot": {
+      "layer": "domain.policy_graph",
+      "domain": "policy_graph",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT050",
+      "read_write_boundary": "GET-only compact BOT050 graph snapshot read.",
+      "memory_context": ["policy_graph_ctx", "tool_governance_ctx"],
+      "use_when": "Summarize a BOT050 scene across graph inventory, issues and solutions."
+    },
+    "drug_price_search_drugs": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT003",
+      "read_write_boundary": "GET-only BOT003 dashboard drug search.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Find Drug_ID candidates before querying cross-country price data."
+    },
+    "drug_price_get_drug_meta": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT003",
+      "read_write_boundary": "GET-only BOT003 drug metadata read.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Inspect drug coverage and country counts."
+    },
+    "drug_price_get_filters": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT003",
+      "read_write_boundary": "GET-only comparator filter read.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Discover valid countries, brands, drug types and filter options."
+    },
+    "drug_price_get_pricing": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT003",
+      "read_write_boundary": "GET-only comparator pricing table read.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Read paginated cross-country price rows for a selected filter set."
+    },
+    "drug_price_get_chart": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT003",
+      "read_write_boundary": "GET-only comparator chart data read.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Read time-series price data for chart or trend reasoning."
+    },
+    "drug_price_get_country_summary": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT003",
+      "read_write_boundary": "GET-only country summary read.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Inspect country-specific summary metrics for a drug/year."
+    },
+    "drug_price_get_country_detail": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT003",
+      "read_write_boundary": "GET-only country detail row read.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Inspect raw country detail rows behind price facts."
+    },
+    "drug_price_get_fx_rates": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT003",
+      "read_write_boundary": "GET-only FX coefficient read.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Need exchange-rate assumptions for price comparison."
+    },
+    "drug_price_get_ppp_factors": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT003",
+      "read_write_boundary": "GET-only PPP factor read.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Need PPP/international-dollar assumptions for price comparison."
+    },
+    "drug_price_get_pivot": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT003",
+      "read_write_boundary": "GET-only pivot aggregation read.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Read aggregate slices by country, drug type, year or metric."
+    },
+    "drug_price_explorer_schema": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT003",
+      "read_write_boundary": "GET-only country explorer schema read.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Inspect available explorer columns before browsing country rows."
+    },
+    "drug_price_explorer_browse": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "auto",
+      "side_effect": "external_read",
+      "owner": "BOT003",
+      "read_write_boundary": "GET-only country explorer data read.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Browse country-level price records with sorting/search filters."
+    },
+    "drug_price_query_warehouse": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "auto",
+      "side_effect": "warehouse_read",
+      "owner": "BOT002",
+      "read_write_boundary": "Read-only SQL against warehouse; SELECT/WITH/SHOW/DESCRIBE/PRAGMA only.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Need precise warehouse evidence or counts that API endpoints do not expose."
+    },
+    "drug_price_inspect_freshness": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "auto",
+      "side_effect": "warehouse_read",
+      "owner": "BOT002",
+      "read_write_boundary": "Read-only warehouse and staging freshness inspection.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Check country sync/resolved/priced/merged freshness and table counts."
+    },
+    "drug_price_validate_contract": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "auto",
+      "side_effect": "warehouse_read",
+      "owner": "BOT002",
+      "read_write_boundary": "Read-oriented warehouse contract validation.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Audit schema, constraints, baselines and cross-country warehouse contracts."
+    },
+    "drug_price_export_cross_country": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "notify",
+      "side_effect": "local_write",
+      "owner": "BOT003",
+      "read_write_boundary": "POSTs export request to dashboard and writes evidence workbook artifact.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Generate Cross-Country Comparator evidence package after filters are clear."
+    },
+    "drug_price_sync_snapshot": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "notify",
+      "side_effect": "local_write",
+      "owner": "BOT002",
+      "read_write_boundary": "Copies BOT001 washed data into BOT002 raw snapshot staging.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Start country update maintenance without touching warehouse fact tables."
+    },
+    "drug_price_run_resolver": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "notify",
+      "side_effect": "local_write",
+      "owner": "BOT002",
+      "read_write_boundary": "Writes resolved country staging parquet; does not merge warehouse.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Run country entity/field resolver after raw snapshot sync."
+    },
+    "drug_price_run_pricing_adapter": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "notify",
+      "side_effect": "local_write",
+      "owner": "BOT002",
+      "read_write_boundary": "Writes priced country staging parquet; does not merge warehouse.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Normalize country prices after resolver output exists."
+    },
+    "drug_price_merge_country": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "approve",
+      "side_effect": "warehouse_write",
+      "owner": "BOT002",
+      "read_write_boundary": "Transactionally replaces one country's Fact_Pricing and Detail rows.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Merge a validated country pricing output into the primary warehouse with approval."
+    },
+    "drug_price_bootstrap_warehouse": {
+      "layer": "domain.drug_price",
+      "domain": "drug_price",
+      "permission": "approve",
+      "side_effect": "destructive_write",
+      "owner": "BOT002",
+      "read_write_boundary": "Rebuilds primary warehouse; destructive and requires confirm=REBUILD_ALL.",
+      "memory_context": ["drug_price_ctx", "tool_governance_ctx"],
+      "use_when": "Rebuild warehouse from baseline only during explicit maintenance windows."
+    }
+  }
+}

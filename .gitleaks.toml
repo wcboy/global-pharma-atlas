@@ -1,0 +1,41 @@
+# BOT003 gitleaks config — extends the upstream default ruleset.
+#
+# Why a custom config: the public OSS template gives us solid baseline rules
+# (AWS / GitHub / Slack / generic-api-key / private-key / etc.), but one
+# repo-specific path produces false positives we don't want fatal:
+#
+#   • tests/fixtures/ and *.test.* — assertion-only strings (e.g. a synthetic
+#     `sk-test...` stub) that look like real keys to entropy detectors.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "BOT003-wide allowlist (paths + commits) for legacy hits + test fixtures."
+
+paths = [
+  # Synthetic credentials in tests
+  '''(^|/)tests?/fixtures/''',
+  '''\.test\.(ts|tsx|js|jsx|py)$''',
+  # Dependency lockfiles — gitleaks default already ignores, but be explicit.
+  '''^web/package-lock\.json$''',
+  '''^web/yarn\.lock$''',
+  '''(^|/)\.venv/''',
+  '''(^|/)venv/''',
+  '''(^|/)node_modules/''',
+  # Public-asset bundles
+  '''^web/dist/''',
+  # GeoJSON / large data assets
+  '''(^|/)data/''',
+  # Generated playwright logs
+  '''^\.playwright-cli/''',
+]
+
+# Tightly-scoped regex allowlist — only catches placeholder-style stubs that
+# appear in code samples / .env.example, never live keys.
+regexes = [
+  # `.env.example` placeholders
+  '''(?i)<generate-with-openssl-rand-hex-32>''',
+  '''(?i)<your-?[a-z_-]+-?key>''',
+  '''(?i)sk-(your|xxx|placeholder|example|test)[a-z0-9_-]*''',
+]

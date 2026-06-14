@@ -1,0 +1,70 @@
+{
+  "stage_id": "S3_LLM_EXTRACTION",
+  "council_owner": "E2",
+  "description": "LLM 结构化提取 — 政策字段抽取 + 搜索补全",
+  "steps": [
+    {
+      "id": "S3.1",
+      "action": "加载 extraction_schema.json 确认提取维度",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S3.2",
+      "action": "对每省清洗后 .md 文件调用 calculate_truncation_threshold() 计算截断阈值",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S3.3",
+      "action": "使用 __PLACEHOLDER__ + .replace() 构造 LLM prompt（禁止 str.format）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S3.4",
+      "action": "调用 LLM 提取，输出 JSON（metadata + provisions）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S3.5",
+      "action": "对输出 JSON 执行 json.loads() 合规检查",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S3.6",
+      "action": "调用 should_trigger_search_fallback() 判断是否需要搜索补全",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S3.7",
+      "action": "搜索补全（若触发）：千帆→MiniMax→人工标记",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S3.8",
+      "action": "通过 policy_fields.schema.json 的 schema_gate 验证",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S3.9",
+      "action": "输出 policy_fields.json + policy_fields.csv + extraction_coverage.md",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    }
+  ]
+}

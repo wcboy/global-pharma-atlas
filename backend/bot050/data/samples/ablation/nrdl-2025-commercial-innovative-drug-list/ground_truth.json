@@ -1,0 +1,538 @@
+{
+  "_meta": {
+    "source_file": "source.md",
+    "source_origin": "samples/国家医保局 人力资源社会保障部关于印发《国家基本医疗保险、生育保险和工伤保险药品目录》以及《商业健康保险创新药品目录》（2025年）的通知.mhtml",
+    "doc_id": "医保发〔2025〕33号",
+    "doc_date": "2025-12-07",
+    "annotated_by": "claude (draft) -> maintainer (review)",
+    "annotated_at": "2026-05-10",
+    "annotation_strategy": "high-recall salient core only — actors/instruments/platforms with explicit policy directives. Per spec §6.5 ablation expects ground truth to be the stable core LLM 'should' recover, not exhaustive long tail.",
+    "controlled_vocab_version": "BOT050 persistence/types.py @ feature/bot050-hyperextract-borrow"
+  },
+  "entities": [
+    {
+      "label": "国家医疗保障局",
+      "actor_type": "government",
+      "description_short": "新版药品目录与商保创新药目录的牵头印发与监管部门",
+      "aliases": ["国家医保局", "医保局"],
+      "attributes": {"level": "国家级", "role": "payer_regulator"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "人力资源社会保障部",
+      "actor_type": "government",
+      "description_short": "联合印发新版药品目录与商保创新药目录的共同主管部门",
+      "aliases": ["人社部"],
+      "attributes": {"level": "国家级", "role": "co_issuer"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "国家卫生健康委员会",
+      "actor_type": "government",
+      "description_short": "联合医保局印发《支持创新药高质量发展的若干措施》（医保发〔2025〕16号）",
+      "aliases": ["卫健委", "国家卫健委"],
+      "attributes": {"level": "国家级"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "省级医保部门",
+      "actor_type": "government",
+      "description_short": "落地新版目录、调整省内支付标准、指导挂网与进院的省级主管",
+      "aliases": ["省级医保局", "省医保部门", "各省医保部门"],
+      "attributes": {"level": "省级", "role": "policy_implementer"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "医保经办机构",
+      "actor_type": "intermediary",
+      "description_short": "医保基金支付经办、定点协议管理、特例单议组织主体",
+      "aliases": ["经办机构"],
+      "attributes": {"level": "省/地市", "role": "fund_operator"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "定点医疗机构",
+      "actor_type": "provider",
+      "description_short": "执行新版目录、配备谈判药品、组织药事会与特例单议的医疗机构",
+      "aliases": ["医保定点医疗机构", "工伤保险协议医疗机构", "工伤康复协议机构"],
+      "attributes": {"role": "drug_dispenser_clinical"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "定点零售药店",
+      "actor_type": "provider",
+      "description_short": "配备谈判药品并通过电子处方中心流转双通道处方的药店",
+      "aliases": ["双通道药店", "双通道定点零售药店"],
+      "attributes": {"role": "drug_dispenser_retail"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "医药企业",
+      "actor_type": "supplier",
+      "description_short": "谈判药品 / 竞价药品 / 集采中选药品的生产经营方",
+      "aliases": ["相关药品企业", "药品生产经营者", "参与现场竞价的企业"],
+      "attributes": {"role": "drug_manufacturer"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "商保机构",
+      "actor_type": "payer",
+      "description_short": "依据商保创新药目录设计赔付产品的商业健康保险公司",
+      "aliases": ["商业健康保险机构", "保险公司"],
+      "attributes": {"role": "commercial_payer"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "参保患者",
+      "actor_type": "patient",
+      "description_short": "新版药品目录与商保创新药目录的最终受益与承担方",
+      "aliases": ["参保人员", "患者"],
+      "attributes": {"role": "beneficiary"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "新版药品目录",
+      "actor_type": "instrument",
+      "description_short": "《国家基本医疗保险、生育保险和工伤保险药品目录（2025年）》，2026-01-01起执行",
+      "aliases": ["国家基本医疗保险、生育保险和工伤保险药品目录", "新版医保目录", "2025版药品目录"],
+      "attributes": {"effective_date": "2026-01-01", "supersedes": "医保发〔2024〕33号"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "商保创新药目录",
+      "actor_type": "instrument",
+      "description_short": "《商业健康保险创新药品目录（2025年）》，医保基金不予支付，推荐商保参考使用",
+      "aliases": ["商业健康保险创新药品目录", "商保目录", "2025商保创新药目录"],
+      "attributes": {"medicare_payable": false, "scope": "commercial_insurance_reference"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "医保支付标准",
+      "actor_type": "instrument",
+      "description_short": "医保基金支付药品费用结算的基准价（谈判 / 竞价 / 集采共同框架）",
+      "aliases": ["支付标准"],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "协议期内谈判药品",
+      "actor_type": "instrument",
+      "description_short": "国家医保局通过准入谈判纳入目录、执行全国统一支付标准的药品",
+      "aliases": ["谈判药品", "国谈药品", "目录内谈判药品"],
+      "attributes": {"unified_pricing": "national"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "竞价药品",
+      "actor_type": "instrument",
+      "description_short": "对同一通用名药品按竞价方式确定支付基准的药品",
+      "aliases": ["现场竞价药品"],
+      "attributes": {"price_mechanism": "competitive_bidding"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "国家组织药品集中带量采购",
+      "actor_type": "instrument",
+      "description_short": "国家级集中带量采购，中选价格作为本省支付标准",
+      "aliases": ["国家集采", "集中带量采购"],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "双通道管理机制",
+      "actor_type": "instrument",
+      "description_short": "谈判药品定点医疗机构 + 定点零售药店双通道供应与单独支付机制（医保发〔2021〕28号）",
+      "aliases": ["双通道", "单独支付"],
+      "attributes": {"policy_basis": "医保发〔2021〕28号"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "按病种付费",
+      "actor_type": "instrument",
+      "description_short": "复合型医保支付方式之一；不适用病例可走特例单议",
+      "aliases": ["DRG", "DIP", "按病种标准支付"],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "特例单议",
+      "actor_type": "instrument",
+      "description_short": "对合理使用医保目录内创新药、不适合按病种支付的病例进行个案评议",
+      "aliases": [],
+      "attributes": {"frequency": "monthly_or_quarterly"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "普惠型商业健康保险",
+      "actor_type": "instrument",
+      "description_short": "多层次医疗保障体系内的普惠型商业健康保险产品",
+      "aliases": ["普惠险"],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "医疗互助",
+      "actor_type": "instrument",
+      "description_short": "多层次医疗保障体系参考使用商保创新药目录的互助机制",
+      "aliases": [],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "一站式结算",
+      "actor_type": "instrument",
+      "description_short": "医保 / 工伤 / 商保一站式结算机制（鼓励有条件地区探索）",
+      "aliases": ["医保工伤商保一站式结算"],
+      "attributes": {"adoption": "regional_pilot"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "省级药品集中采购平台",
+      "actor_type": "platform",
+      "description_short": "省级药品挂网、采购、交易、结算的数字化平台",
+      "aliases": ["省级集中采购平台", "省级集采平台"],
+      "attributes": {"level": "省级"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "电子处方中心",
+      "actor_type": "platform",
+      "description_short": "双通道药品处方流转的全流程监管平台",
+      "aliases": ["处方流转平台"],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "医保药品云平台",
+      "actor_type": "platform",
+      "description_short": "支持有条件地区接入商保创新药目录药品配备情况的云平台",
+      "aliases": [],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "智能监管子系统",
+      "actor_type": "platform",
+      "description_short": "与药品编码数据库对接、用于费用审核与基金监管的子系统",
+      "aliases": [],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    }
+  ],
+  "relations": [
+    {
+      "src_label": "国家医疗保障局",
+      "dst_label": "新版药品目录",
+      "label": "印发并主导落地",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "国家医保局牵头印发新版药品目录并指导各省落地执行",
+      "description_detailed": "新版药品目录自2026年1月1日起正式执行，由国家医保局会同人社部组织调整，要求各地不得自行调整目录内品种、备注、甲乙分类，并加强费用审核和基金监管。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "人力资源社会保障部",
+      "dst_label": "新版药品目录",
+      "label": "联合印发",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "人社部与国家医保局联合印发新版药品目录",
+      "description_detailed": "医保发〔2025〕33号由国家医保局与人力资源社会保障部联合发文。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "国家医疗保障局",
+      "dst_label": "商保创新药目录",
+      "label": "印发并推荐多层次保障使用",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "国家医保局印发商保创新药目录，推荐商保和医疗互助参考使用",
+      "description_detailed": "商保创新药目录医保基金不予支付，但推荐商业健康保险、医疗互助等多层次医疗保障体系参考使用。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "国家医疗保障局",
+      "dst_label": "协议期内谈判药品",
+      "label": "确定全国统一支付标准",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "谈判药品支付标准由国家医保局确定，全国统一执行",
+      "description_detailed": "协议期内谈判药品执行全国统一的医保支付标准，包括基金和参保人员共同支付的全部费用。新规格 / 新通用名同上市需企业向国家医保局申请。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "省级医保部门",
+      "dst_label": "协议期内谈判药品",
+      "label": "调整本省支付标准",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "同通用名上市 / 集采纳入时，省级医保部门可调整本省支付标准",
+      "description_detailed": "协议期内若同通用名药品上市或被纳入国家集采 / 政府定价，省级医保部门可按规定调整该药品在本省的支付标准。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "省级医保部门",
+      "dst_label": "医药企业",
+      "label": "指导挂网",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "省级医保部门指导药品企业在省级平台完成新增药品挂网",
+      "description_detailed": "各省医保部门指导相关药品企业于2025年12月底前完成医保目录新增药品在省级药品集中采购平台的挂网，谈判药品挂网价格不得高于支付标准。",
+      "attributes": {"deadline": "2025-12-31"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "医保经办机构",
+      "dst_label": "定点医疗机构",
+      "label": "签订协议管理",
+      "interaction_type": "contractual",
+      "direction": "directed",
+      "description_short": "医保经办机构与定点医疗机构通过协议管理目录内药品配备使用",
+      "description_detailed": "将合理配备、使用医保目录内药品的有关要求纳入协议；按季度或月组织专家评议特例单议病例。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "省级医保部门",
+      "dst_label": "定点医疗机构",
+      "label": "推动药事会与新增药品进院",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "省级医保部门要求定点医疗机构于2026-02底前召开药事会并配备目录内药品",
+      "description_detailed": "省级医保部门会同有关部门指导定点医疗机构合理配备、使用目录内药品，2026年2月底前召开药事会，必要时设立临时采购绿色通道。",
+      "attributes": {"deadline": "2026-02-28"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "定点医疗机构",
+      "dst_label": "参保患者",
+      "label": "提供诊疗与目录内药品",
+      "interaction_type": "service_flow",
+      "direction": "directed",
+      "description_short": "定点医疗机构向参保患者提供医保目录内药品的诊疗服务",
+      "description_detailed": "临床医师按患者病情合理用药，不受限定支付范围影响；通过特例单议保障合理使用医保目录内创新药。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "定点零售药店",
+      "dst_label": "参保患者",
+      "label": "凭电子处方供谈判药品",
+      "interaction_type": "service_flow",
+      "direction": "directed",
+      "description_short": "双通道药店凭电子处方向参保患者提供谈判药品",
+      "description_detailed": "配备双通道药品的定点零售药店均需通过电子处方中心流转双通道药品处方，保障患者用药。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "协议期内谈判药品",
+      "dst_label": "参保患者",
+      "label": "全国统一支付标准结算",
+      "interaction_type": "money_flow",
+      "direction": "directed",
+      "description_short": "谈判药品按全国统一支付标准与参保患者分担费用",
+      "description_detailed": "支付标准包括基金和参保人员共同支付的全部费用，分担比例由地方医保部门确定。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "竞价药品",
+      "dst_label": "参保患者",
+      "label": "按支付标准基准结算",
+      "interaction_type": "money_flow",
+      "direction": "directed",
+      "description_short": "竞价药品实际市场价超出支付标准的，超出部分由参保人员承担",
+      "description_detailed": "实际市场价格低于支付标准的，按实际价格和医保规定报销；超出的由参保人员承担。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "国家组织药品集中带量采购",
+      "dst_label": "医保支付标准",
+      "label": "中选价格作为支付标准",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "新增的国家集采药品以本省中选价格作为支付标准",
+      "description_detailed": "对于确定支付标准的竞价药品和国家集中带量采购中选药品，实际市场价格超出支付标准的部分由参保人员承担。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "双通道管理机制",
+      "dst_label": "定点零售药店",
+      "label": "纳入双通道范围配备谈判药品",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "省级医保部门将谈判药品纳入双通道范围，原则上不得调出",
+      "description_detailed": "原则上不得以谈判药品转为常规目录管理为由将其调出双通道和单独支付范围。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "电子处方中心",
+      "dst_label": "定点零售药店",
+      "label": "流转双通道处方",
+      "interaction_type": "information_flow",
+      "direction": "directed",
+      "description_short": "双通道处方必须通过电子处方中心流转",
+      "description_detailed": "配备双通道药品的定点零售药店均需通过电子处方中心流转双通道药品处方，加强全流程监管。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "商保机构",
+      "dst_label": "商保创新药目录",
+      "label": "参考设计赔付与新产品",
+      "interaction_type": "information_flow",
+      "direction": "directed",
+      "description_short": "商保机构参考商保创新药目录设计新产品 / 更新赔付范围",
+      "description_detailed": "支持商保机构根据商保创新药目录设计新产品、更新赔付范围、调整赔付方式。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "商保机构",
+      "dst_label": "参保患者",
+      "label": "商保创新药赔付",
+      "interaction_type": "money_flow",
+      "direction": "directed",
+      "description_short": "商保机构对商保创新药目录范围内创新药病例进行赔付",
+      "description_detailed": "相关商业健康保险保障范围内商保创新药目录中的创新药应用病例可不纳入医保按病种付费范围，经审核评议后由商保支付。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "商保创新药目录",
+      "dst_label": "医保经办机构",
+      "label": "不予医保基金支付",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "商保创新药目录内药品医保基金不予支付，且不计入自费率指标",
+      "description_detailed": "商保创新药目录内药品医保基金不予支付，不计入医保定点医疗机构基本医保自费率指标和集采中选可替代品种监测的范围。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "国家医疗保障局",
+      "dst_label": "一站式结算",
+      "label": "鼓励有条件地区探索",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "国家医保局鼓励有条件地区探索医保 / 工伤 / 商保一站式结算",
+      "description_detailed": "鼓励有条件的地区探索开展医保、工伤保险与商保一站式结算。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "省级医保部门",
+      "dst_label": "医保药品云平台",
+      "label": "接入商保创新药配备情况",
+      "interaction_type": "information_flow",
+      "direction": "directed",
+      "description_short": "支持有条件的地区将商保创新药目录配备情况接入医保药品云平台",
+      "description_detailed": "鼓励有条件的药品开展真实世界医保综合价值评价，支持有条件的地区将商保创新药目录药品配备情况接入医保药品云平台。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    }
+  ],
+  "groups": [
+    {
+      "label": "创新药目录落地体系",
+      "semantic_type": "process",
+      "member_labels": [
+        "新版药品目录",
+        "协议期内谈判药品",
+        "竞价药品",
+        "双通道管理机制",
+        "商保创新药目录"
+      ],
+      "description": "2025版目录从印发到结算的端到端落地流程，涵盖目录切换、支付标准、双通道、商保协同。",
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "商保与基本医保衔接",
+      "semantic_type": "institutional",
+      "member_labels": [
+        "国家医疗保障局",
+        "商保机构",
+        "商保创新药目录",
+        "普惠型商业健康保险",
+        "医疗互助",
+        "一站式结算"
+      ],
+      "description": "国家医保局推动多层次医疗保障体系建设，把商保创新药目录与商保 / 普惠险 / 医疗互助衔接。",
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "目录制定与执行主体",
+      "semantic_type": "institutional",
+      "member_labels": [
+        "国家医疗保障局",
+        "人力资源社会保障部",
+        "省级医保部门",
+        "医保经办机构",
+        "国家卫生健康委员会"
+      ],
+      "description": "新版目录与商保创新药目录的国家级共同主管 + 省级落地 + 经办协议管理 + 卫生健康协同链路。",
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "创新药供应保障链路",
+      "semantic_type": "process",
+      "member_labels": [
+        "省级药品集中采购平台",
+        "定点医疗机构",
+        "定点零售药店",
+        "电子处方中心",
+        "双通道管理机制",
+        "特例单议"
+      ],
+      "description": "从挂网 → 进院 → 双通道 → 处方流转 → 特例单议的创新药终端供应链路。",
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    }
+  ],
+  "issues": [
+    {
+      "label": "未续约谈判药品6个月过渡期衔接复杂",
+      "severity": "medium",
+      "status": "in_progress",
+      "description": "未成功续约被调出目录的协议期内谈判药品给予6个月过渡期（至2026年6月底前），各统筹地区需指导定点医疗机构及时替换，存在跨省衔接复杂、患者用药连续性风险。",
+      "anchored_entity_labels": ["协议期内谈判药品", "医保支付标准", "定点医疗机构"],
+      "anchored_relation_labels": [],
+      "resolution_notes": "政策已设6个月过渡期 + 各统筹地区指导替换，但跨省 / 跨机构衔接质量有待检验"
+    },
+    {
+      "label": "商保创新药目录与基本医保边界划定",
+      "severity": "high",
+      "status": "open",
+      "description": "商保创新药目录医保基金不予支付，相关病例可不纳入按病种付费范围；但实际操作中商保保障范围、病例审核流程、自费率监测的边界仍需细化。",
+      "anchored_entity_labels": ["商保创新药目录", "医保经办机构", "商保机构", "按病种付费"],
+      "anchored_relation_labels": [],
+      "resolution_notes": null
+    },
+    {
+      "label": "商保创新药目录推动商保产品对接力度不足",
+      "severity": "medium",
+      "status": "open",
+      "description": "目录推荐商保 / 医疗互助 / 普惠险参考使用，但商保机构基于目录设计新产品、更新赔付的速度与覆盖度仍取决于地方推进力度，缺乏全国统一硬约束。",
+      "anchored_entity_labels": ["商保机构", "商保创新药目录", "普惠型商业健康保险", "医疗互助"],
+      "anchored_relation_labels": [],
+      "resolution_notes": null
+    },
+    {
+      "label": "谈判药品挂网价高于支付标准的执行风险",
+      "severity": "high",
+      "status": "in_progress",
+      "description": "新增药品要求2025-12底前完成省级平台挂网，且挂网价格不得高于支付标准；实际执行中需省级医保部门核验报价、防范企业以高于支付标准报价规避竞争。",
+      "anchored_entity_labels": ["协议期内谈判药品", "省级药品集中采购平台", "医药企业"],
+      "anchored_relation_labels": [],
+      "resolution_notes": "省级医保部门指导挂网 + 价格监督，但省际差异需观察"
+    }
+  ]
+}

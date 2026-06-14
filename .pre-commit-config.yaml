@@ -1,0 +1,63 @@
+# BOT003_ROOT/.pre-commit-config.yaml
+exclude: ^(\.myenv/|\.nanospecter/)
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+        exclude: web/tsconfig.*\.json$
+      - id: check-added-large-files
+        args: ["--maxkb=15000"]   # tiny_warehouse.duckdb ~10MB
+      - id: detect-private-key
+      - id: check-merge-conflict
+
+  # Ruff: lint + autoformat the BOT003 root + BOT001 + BOT002 trees.
+  # bot050/ + bot100/ each ship their own pyproject.toml with its own ruff
+  # config (newer versions, slightly different ignore lists) and are linted
+  # by their respective in-tree toolchains — excluding here avoids
+  # double-lint-with-conflicting-config noise. See T3.1 in the
+  # standardisation roadmap for the long-term plan to unify.
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.11
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+        exclude: ^backend/(bot050|bot100)/
+      - id: ruff-format
+        exclude: ^backend/(bot050|bot100)/
+
+  # Secret scanning — gitleaks catches a much wider surface than the local
+  # `no-llm-keys` grep below (AWS, GitHub, Slack, GCP, generic high-entropy
+  # strings, etc.). Config in .gitleaks.toml allowlists backend/bot001/_archive/
+  # legacy hits + test fixtures.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      - id: no-llm-keys
+        name: Reject committed sk- API keys
+        entry: grep -r "sk-[A-Za-z0-9]\{30,\}"
+        language: system
+        types: [python, javascript, jsx, tsx, json, yaml]
+        exclude: ^(\.myenv/|\.nanospecter/|node_modules/)
+      - id: no-env
+        name: Block .env from commit
+        entry: bash -c 'if git diff --cached --name-only | grep -q "^\.env$"; then echo "Refusing to commit .env"; exit 1; fi'
+        language: system
+        pass_filenames: false
+      # T3.1: frontend eslint. Runs only when *.ts / *.tsx are touched and
+      # only against staged files (no full-tree lint per commit). The
+      # `web/node_modules/.bin/eslint` resolves once `npm install` has run
+      # in web/; otherwise the hook fails fast with a clear message.
+      - id: eslint-web
+        name: web/ ESLint (changed files only)
+        entry: bash -c 'cd web && if [ ! -x node_modules/.bin/eslint ]; then echo "eslint not installed; run npm install in web/"; exit 1; fi; rel=(); for f in "$@"; do rel+=("${f#web/}"); done; node_modules/.bin/eslint --max-warnings=0 "${rel[@]}"' --
+        language: system
+        files: ^web/.*\.(ts|tsx)$
+        pass_filenames: true

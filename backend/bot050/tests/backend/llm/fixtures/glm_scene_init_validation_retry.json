@@ -1,0 +1,76 @@
+[
+  {
+    "_status": 200,
+    "body": {
+      "id": "msg_retry_invalid",
+      "type": "message",
+      "role": "assistant",
+      "model": "GLM-5.1",
+      "stop_reason": "tool_use",
+      "usage": {"input_tokens": 100, "output_tokens": 50},
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "tu_invalid",
+          "name": "submit_extraction",
+          "input": {
+            "chunk_meta": [],
+            "entities": [
+              {
+                "label": "投保用户",
+                "actor_type": "patient",
+                "description_short": "购买商保的个人",
+                "aliases": [],
+                "attributes": {},
+                "alignment": {
+                  "suggested_match_id": null,
+                  "confidence": 99,
+                  "reasoning": "新场景初始化"
+                }
+              }
+            ],
+            "relations": [],
+            "groups": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "_status": 200,
+    "body": {
+      "id": "msg_retry_valid",
+      "type": "message",
+      "role": "assistant",
+      "model": "GLM-5.1",
+      "stop_reason": "tool_use",
+      "usage": {"input_tokens": 200, "output_tokens": 50},
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "tu_valid",
+          "name": "submit_extraction",
+          "input": {
+            "chunk_meta": [],
+            "entities": [
+              {
+                "label": "投保用户",
+                "actor_type": "patient",
+                "description_short": "购买商保的个人",
+                "aliases": [],
+                "attributes": {},
+                "alignment": {
+                  "suggested_match_id": null,
+                  "confidence": 0.9,
+                  "reasoning": "修正后的对齐置信度，限制在 [0,1] 区间"
+                }
+              }
+            ],
+            "relations": [],
+            "groups": []
+          }
+        }
+      ]
+    }
+  }
+]

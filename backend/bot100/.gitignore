@@ -1,0 +1,44 @@
+# Secrets
+config/.env
+.env
+.env.*
+# Templates with no real values are safe to commit; reinstate them after
+# the wildcard above.
+!.env.example
+.bot100.pid
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+
+# Data (large files)
+data/raw_policies/
+data/scraped_pages/
+data/parsed/
+data/reports/
+data/sessions/
+data/xhs_drafts/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Reference / archive (not part of runnable code)
+reference_code/
+_archive/
+_external/
+*.log
+
+# Runtime artifacts
+*.pid

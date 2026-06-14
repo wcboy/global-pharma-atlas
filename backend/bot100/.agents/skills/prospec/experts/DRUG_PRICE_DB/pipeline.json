@@ -1,0 +1,109 @@
+{
+  "expert": "DRUG_PRICE_DB",
+  "version": "1.0",
+  "full_name": "Thesis D2 Drug Price Database Expert",
+  "description": "论文 D2 跨国药价数据库维护路径。覆盖来源发现、价格字段抽取、口径对齐、异常审计和 BOT003 主库证据回放。",
+  "methodology": "Source discovery + price field extraction + anomaly detection + warehouse evidence review",
+  "pre_create": {
+    "enabled": false
+  },
+  "circuit_breaker": {
+    "max_retries_default": 3,
+    "escalation_channel": "omni_channel",
+    "escalation_message_template": "ProSpec Circuit Breaker: DRUG_PRICE_DB stage {stage_id} failed after {retry_count} retries: {last_eval_summary}"
+  },
+  "stages": [
+    {
+      "id": "S1_SCOPE",
+      "name": "药品、国家和价格口径范围确认",
+      "description": "确定 INN、国家/地区清单、price_type 目标、时间窗、主库查询、前端 API 过滤条件和外部来源补充边界。",
+      "skills": ["doc_processing", "drug_price_search_drugs", "drug_price_get_drug_meta", "drug_price_get_filters"],
+      "gate_type": "user_approval",
+      "depends_on": [],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "price_scope.json", "description": "药品、国家、price_type、时间窗和缺失处理规则"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S2_SOURCE_DISCOVERY",
+      "name": "官方价格来源发现",
+      "description": "运行 skill_price_source_discovery，枚举官方机构、监管数据库、公报或支付方数据库。",
+      "skills": ["web_scraping", "policy_scraping", "Baidu_Search", "drug_price_explorer_schema", "drug_price_explorer_browse"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S1_SCOPE"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "source_candidates.json", "description": "domain、entry_path、maintainer、source_type、reason"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S3_FIELD_EXTRACTION",
+      "name": "价格字段抽取与主库对照",
+      "description": "运行 skill_price_field_extraction，并对照 BOT003 warehouse/API 记录、国家明细和图表口径。",
+      "skills": ["scrape", "doc_processing", "read_file", "drug_price_get_pricing", "drug_price_get_chart", "drug_price_get_country_summary", "drug_price_get_country_detail", "drug_price_query_warehouse"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S2_SOURCE_DISCOVERY"],
+      "max_retries": 3,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "price_records.jsonl", "description": "附录 B 字段结构化记录"},
+        {"file": "warehouse_match_log.csv", "description": "BOT003 主库命中、缺失和冲突记录"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S4_ANOMALY_AUDIT",
+      "name": "价格口径与异常审计",
+      "description": "运行 skill_price_anomaly_detection，检查 price_type、币种、FX/PPP、量级、warehouse freshness 和来源冲突。",
+      "skills": ["doc_processing", "self_iteration", "drug_price_get_fx_rates", "drug_price_get_ppp_factors", "drug_price_inspect_freshness", "drug_price_validate_contract", "drug_price_query_warehouse"],
+      "gate_type": "user_approval",
+      "depends_on": ["S3_FIELD_EXTRACTION"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": false,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "price_anomaly_audit.md", "description": "异常规则、影响记录、审核建议和 NULL+reason 列表"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    },
+    {
+      "id": "S5_PRICE_REPORT",
+      "name": "可追溯药价数据报告",
+      "description": "生成跨国药价矩阵、来源索引、Cross-Country Comparator 导出包和可比性边界说明。",
+      "skills": ["doc_processing", "drug_price_get_pivot", "drug_price_export_cross_country", "drug_price_get_fx_rates", "drug_price_get_ppp_factors"],
+      "gate_type": "auto_advance",
+      "depends_on": ["S4_ANOMALY_AUDIT"],
+      "max_retries": 2,
+      "retry_count": 0,
+      "dehydration_required": true,
+      "golden_master_eligible": false,
+      "deliverables": [
+        {"file": "drug_price_matrix.csv", "description": "带 price_type、来源和缺失原因的价格矩阵"},
+        {"file": "drug_price_report.md", "description": "数据口径、证据和边界说明"}
+      ],
+      "passes": false,
+      "eval_score": null,
+      "status": "pending"
+    }
+  ]
+}

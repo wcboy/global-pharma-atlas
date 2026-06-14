@@ -1,0 +1,55 @@
+[
+  {
+    "_status": 200,
+    "body": {
+      "id": "msg_pbm_unknown",
+      "type": "message",
+      "role": "assistant",
+      "model": "GLM-5.1",
+      "stop_reason": "tool_use",
+      "usage": {"input_tokens": 100, "output_tokens": 50},
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "tu_pbm",
+          "name": "submit_extraction",
+          "input": {
+            "chunk_meta": [],
+            "entities": [
+              {
+                "label": "PBM 服务方",
+                "actor_type": "regulator",
+                "description_short": "药品福利管理机构 (post-process 应改写为 TPA 服务方，actor_type 应回落到 other)",
+                "aliases": ["PBM"],
+                "attributes": {},
+                "alignment": {
+                  "suggested_match_id": null,
+                  "confidence": 0.0,
+                  "reasoning": "新场景初始化，无已有实体可匹配"
+                }
+              }
+            ],
+            "relations": [
+              {
+                "src_label": "PBM 服务方",
+                "dst_label": "幽灵实体",
+                "label": "PBM 协议",
+                "interaction_type": "contractual",
+                "direction": "directed",
+                "description_short": "PBM 与未声明实体的合约",
+                "description_detailed": "本关系引用了 entities 中不存在的 dst_label，post-process 应自动补齐 orphan 占位实体",
+                "attributes": {},
+                "alignment": {
+                  "suggested_match_id": null,
+                  "confidence": 0.0,
+                  "reasoning": "新场景初始化，无已有关系可匹配"
+                }
+              }
+            ],
+            "groups": []
+          }
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "stage_id": "S1_SCRAPING",
+  "council_owner": "E2",
+  "description": "政策文件爬取 — URL 发现 + 内容抓取 + 格式转换",
+  "steps": [
+    {
+      "id": "S1.1",
+      "action": "加载 project_config.json，读取 regions / keywords / scraping_config",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S1.2",
+      "action": "调用 qianfan_search_urls.py 发现候选 URLs",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S1.3",
+      "action": "对每个 URL 调用 policy_title_filter.classify()，仅保留 ACCEPT/REVIEW",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S1.4",
+      "action": "REVIEW 类标题提交用户人工裁定",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S1.5",
+      "action": "按优先级链爬取内容（HTML→MinerU→PDF→OCR）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S1.6",
+      "action": "对每个 .md 文件调用 validate_md_content() 验证有效性",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S1.7",
+      "action": "失败省份触发 decide_url_fallback() 降级链",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S1.8",
+      "action": "更新 scrape_progress.json，所有省份状态为 completed 或 needs_manual_review",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    }
+  ]
+}

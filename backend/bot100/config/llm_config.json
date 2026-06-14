@@ -1,0 +1,169 @@
+{
+  "$schema": "BOT100 LLM Config v1",
+  "_comment": "Structured LLM provider configuration. API keys use $env: references resolved from .env at load time.",
+
+  "defaults": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_tokens": 4096,
+    "stream": false,
+    "timeout": 120,
+    "thinking": {
+      "enabled": false,
+      "budget_tokens": 8192
+    }
+  },
+
+  "providers": [
+    {
+      "tag": "SILICONFLOW",
+      "api_key": "$env:SILICONFLOW_API_KEY",
+      "base_url": "https://api.siliconflow.cn/v1",
+      "model": "Pro/zai-org/GLM-5",
+      "api_type": "openai",
+      "temperature": 0.5,
+      "max_tokens": 8192,
+      "stream": true,
+      "thinking": {
+        "enabled": false,
+        "budget_tokens": 0
+      }
+    },
+    {
+      "tag": "DEEPSEEK",
+      "api_key": "$env:DEEPSEEK_API_KEY",
+      "base_url": "https://api.deepseek.com/v1",
+      "model": "deepseek-chat",
+      "api_type": "openai",
+      "temperature": 0.5,
+      "stream": true,
+      "thinking": {
+        "enabled": false,
+        "budget_tokens": 0
+      }
+    },
+    {
+      "tag": "OPENAI",
+      "api_key": "$env:OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-4o",
+      "api_type": "openai",
+      "stream": true,
+      "thinking": {
+        "enabled": false,
+        "budget_tokens": 0
+      }
+    },
+    {
+      "tag": "ANTHROPIC",
+      "api_key": "$env:ANTHROPIC_API_KEY",
+      "base_url": "https://api.anthropic.com",
+      "model": "claude-sonnet-4-20250514",
+      "api_type": "anthropic",
+      "stream": true,
+      "thinking": {
+        "enabled": true,
+        "budget_tokens": 16384
+      }
+    },
+    {
+      "tag": "GEMINI",
+      "api_key": "$env:GEMINI_API_KEY",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "model": "gemini-2.5-flash",
+      "api_type": "openai",
+      "stream": true,
+      "thinking": {
+        "enabled": true,
+        "budget_tokens": 8192
+      }
+    },
+    {
+      "tag": "MINIMAX",
+      "api_key": "$env:MINIMAX_API_KEY",
+      "base_url": "https://api.minimaxi.com/anthropic",
+      "model": "MiniMax-M2.7",
+      "api_type": "anthropic",
+      "stream": true,
+      "max_tokens": 8192,
+      "thinking": {
+        "enabled": false,
+        "budget_tokens": 0
+      },
+      "_note": "Official Anthropic-compatible endpoint. Supports tool_use via messages API."
+    },
+    {
+      "tag": "MIMO",
+      "api_key": "$env:MIMO_API_KEY",
+      "base_url": "https://token-plan-sgp.xiaomimimo.com/anthropic",
+      "model": "mimo-v2.5-pro",
+      "api_type": "anthropic",
+      "stream": true,
+      "max_tokens": 4096,
+      "context_limit": 1048576,
+      "thinking": {
+        "enabled": false,
+        "budget_tokens": 0
+      },
+      "_note": "Xiaomi MiMo Token Plan (SGP cluster, /anthropic protocol). Token Plan ONLY — refuse api.xiaomimimo.com / sk- keys. max_tokens >= 1024 hard floor (smaller budgets get consumed by reasoning, leaving empty text). content[] order is [text, thinking] (reversed from Claude); always filter by type==text. Alt models: mimo-v2.5, mimo-v2-pro, mimo-v2-omni (multimodal). 1M context window."
+    },
+    {
+      "tag": "GLM",
+      "api_key": "$env:GLM_API_KEY",
+      "base_url": "https://api.svips.org",
+      "model": "GLM-5.1",
+      "api_type": "anthropic",
+      "stream": true,
+      "max_tokens": 4096,
+      "timeout": 300,
+      "context_limit": 1048576,
+      "thinking": {
+        "enabled": false,
+        "budget_tokens": 0
+      },
+      "_note": "GLM-5.1 via api.svips.org Anthropic-compatible gateway (same key path as BOT050). Three delta streams: thinking_delta (chain-of-thought, 60k+ chars if enabled) / text_delta / tool_use input_json_delta — handler accumulates each separately. enable_thinking is forwarded to gateway; default false here to keep latency bounded. timeout >= 300s required (single call commonly 60-300s). Refuse alternative gateways unless updated by ops. 1M context window."
+    },
+    {
+      "tag": "OPENROUTER",
+      "api_key": "$env:OPENROUTER_API_KEY",
+      "base_url": "https://openrouter.ai/api/v1",
+      "model": "qwen/qwen3.6-plus:free",
+      "api_type": "openai",
+      "stream": true,
+      "max_tokens": 8192,
+      "thinking": {
+        "enabled": false,
+        "budget_tokens": 0
+      },
+      "_note": "OpenRouter unified API. 300+ models via single key. Model slug: vendor/model-name. Free tier model."
+    },
+    {
+      "tag": "MODELARTS",
+      "api_key": "$env:MODELARTS_API_KEY",
+      "base_url": "https://api.modelarts-maas.com/v1",
+      "model": "glm-5",
+      "api_type": "openai",
+      "stream": true,
+      "thinking": {
+        "enabled": false,
+        "budget_tokens": 0
+      }
+    },
+    {
+      "tag": "ZHIPU",
+      "api_key": "$env:ZHIPU_API_KEY",
+      "base_url": "https://open.bigmodel.cn/api/paas/v4",
+      "model": "glm-4-plus",
+      "api_type": "openai",
+      "stream": true,
+      "thinking": {
+        "enabled": false,
+        "budget_tokens": 0
+      }
+    }
+  ],
+
+  "priority": ["MIMO", "GLM", "MODELARTS", "ZHIPU", "SILICONFLOW", "DEEPSEEK", "OPENAI", "ANTHROPIC", "GEMINI", "MINIMAX", "OPENROUTER"],
+
+  "max_turns": 5
+}

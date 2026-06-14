@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "policy_fields.schema.json",
+  "title": "IEVBP Policy Fields (Per-Province Extraction)",
+  "description": "E2→E3/E4 交付物: S3_LLM_EXTRACTION 产出的单省提取结果。L1=基础信息，L2=政策细节。",
+  "type": "object",
+  "required": ["province", "L1"],
+  "properties": {
+    "province": {
+      "type": "string",
+      "minLength": 2,
+      "description": "省份名称 (中文)"
+    },
+    "L1": {
+      "type": "object",
+      "description": "Level-1: 基础政策信息 (必填核心字段)",
+      "required": ["doc_number", "issuing_authority"],
+      "properties": {
+        "doc_number": {
+          "type": "string",
+          "description": "政策文号 (如 皖医保秘〔2023〕26号)"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "政策来源 URL"
+        },
+        "title": {
+          "type": "string",
+          "description": "政策标题"
+        },
+        "issue_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "发文日期 (YYYY-MM-DD)"
+        },
+        "effective_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "生效日期 (YYYY-MM-DD)"
+        },
+        "issuing_authority": {
+          "type": "string",
+          "description": "发文机构"
+        },
+        "policy_type": {
+          "type": "string",
+          "description": "政策类型 (通知/实施方案/意见等)"
+        }
+      },
+      "additionalProperties": true
+    },
+    "L2": {
+      "type": "object",
+      "description": "Level-2: 政策实施细节 (可选, 品种相关字段)",
+      "properties": {
+        "renewal_protocol": { "type": "string", "description": "续约协议条款" },
+        "tripartite_agreement": { "type": "string", "description": "三方协议签订" },
+        "non_selected_listing": { "type": "string", "description": "非中选产品挂网" },
+        "priority_use": { "type": "string", "description": "优先使用条款" },
+        "bundled_procurement": { "type": "string", "description": "系统捆绑采购规则" },
+        "prepayment": { "type": "string", "description": "医保预付政策" },
+        "settlement": { "type": "string", "description": "结算周期条款" },
+        "supervision": { "type": "string", "description": "质量监管条款" },
+        "procurement_cycle": { "type": "string", "description": "采购周期" },
+        "price_control": { "type": "string", "description": "价格管控条款" },
+        "surplus_retention": { "type": "string", "description": "结余留用政策" },
+        "reimbursement": { "type": "string", "description": "医保报销政策" }
+      },
+      "additionalProperties": true
+    },
+    "_metadata": {
+      "type": "object",
+      "description": "提取过程元数据",
+      "properties": {
+        "source_type": {
+          "type": "string",
+          "enum": ["original", "search_grounded", "manual"],
+          "description": "数据来源类型"
+        },
+        "extraction_model": { "type": "string" },
+        "extraction_timestamp": { "type": "string", "format": "date-time" },
+        "confidence": { "type": "string", "enum": ["high", "low", "conflict"] }
+      }
+    }
+  },
+  "additionalProperties": true
+}

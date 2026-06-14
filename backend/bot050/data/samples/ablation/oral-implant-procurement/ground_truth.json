@@ -1,0 +1,530 @@
+{
+  "_meta": {
+    "source_file": "source.md",
+    "source_origin": "samples/《口腔种植体系统省际联盟集中带量采购文件（LM-OI-2022-1）》.pdf",
+    "doc_id": "LM-OI-2022-1",
+    "doc_date": "2022-12",
+    "annotated_by": "claude (draft) -> maintainer (review)",
+    "annotated_at": "2026-05-10",
+    "annotation_strategy": "high-recall salient core only — focus on 集采主体 / 当事人 / 拟中选机制 / 协议执行 / 平台 / 失信约束 / 产品类别。Per spec §6.5 ablation expects ground truth to be the stable core LLM 'should' recover, not exhaustive long tail.",
+    "controlled_vocab_version": "BOT050 persistence/types.py @ feature/bot050-hyperextract-borrow",
+    "scoping_note": "源文 4220 行 PDF 含大量 价格表 / 申报材料样表 / 联盟各地区采购量明细 — 这些是结构化数据噪音，标注只覆盖政策语义骨架（不抽具体公司名 / 单价数字）。"
+  },
+  "entities": [
+    {
+      "label": "口腔种植体系统省际联盟",
+      "actor_type": "association",
+      "description_short": "由四川等多个省/区/市医保部门组成的口腔种植体省际集采联盟",
+      "aliases": ["省际联盟", "口腔种植体省际联盟"],
+      "attributes": {"scope": "interprovincial", "lead_province": "四川"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "省际联盟集中带量采购办公室",
+      "actor_type": "intermediary",
+      "description_short": "省际联盟下设的集采操作机构（联采办），承办申报组织、信息公开、协议监督",
+      "aliases": ["省际联盟联采办", "联采办"],
+      "attributes": {"role": "procurement_operator"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "四川省医疗保障局",
+      "actor_type": "government",
+      "description_short": "联采办主办省份医保部门，公示渠道与政务交易服务中心承办方",
+      "aliases": ["四川省医保局"],
+      "attributes": {"level": "省级", "role": "host_province"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "联盟地区医保部门",
+      "actor_type": "government",
+      "description_short": "联盟各省/区/市医保部门，落地中选结果、监督质量供应使用与回款",
+      "aliases": ["各省医保部门", "联盟成员省医保部门"],
+      "attributes": {"level": "省级"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "国家医保局",
+      "actor_type": "government",
+      "description_short": "通过医药价格和招采信用评价制度、全国失信名单影响集采主体资格",
+      "aliases": ["国家医疗保障局"],
+      "attributes": {"level": "国家级"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "医疗机构",
+      "actor_type": "provider",
+      "description_short": "报送采购需求量、签订采购协议、优先使用中选产品的临床终端",
+      "aliases": ["定点医疗机构", "参加本次集中带量采购的医疗机构"],
+      "attributes": {"role": "clinical_terminal"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "申报企业",
+      "actor_type": "supplier",
+      "description_short": "代表医疗器械注册人参与本次集采申报报价的企业",
+      "aliases": ["代理人", "代理申报企业"],
+      "attributes": {"role": "bidder"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "医疗器械注册人",
+      "actor_type": "supplier",
+      "description_short": "口腔种植体产品的法定注册责任主体（含境内外注册人）",
+      "aliases": ["注册人"],
+      "attributes": {"role": "manufacturer_legal_entity"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "配送企业",
+      "actor_type": "supplier",
+      "description_short": "中选后承担中选产品配送至医疗机构的供应链企业",
+      "aliases": [],
+      "attributes": {"role": "distributor"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "参保患者",
+      "actor_type": "patient",
+      "description_short": "口腔种植牙服务的最终接受方，因集采降价而受益",
+      "aliases": ["患者"],
+      "attributes": {"role": "beneficiary"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "口腔种植体系统集中带量采购",
+      "actor_type": "instrument",
+      "description_short": "本次省际联盟主导的口腔种植体集采项目（LM-OI-2022-1）",
+      "aliases": ["本次集采", "口腔种植体集采"],
+      "attributes": {"doc_id": "LM-OI-2022-1", "year": 2022},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "集中带量采购协议",
+      "actor_type": "instrument",
+      "description_short": "中选企业与医疗机构签订的量价挂钩采购协议",
+      "aliases": ["采购协议"],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "中选价格",
+      "actor_type": "instrument",
+      "description_short": "拟中选企业最终确定的产品系统采购单价",
+      "aliases": [],
+      "attributes": {"unit": "元/套"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "协议采购量",
+      "actor_type": "instrument",
+      "description_short": "采购周期内医疗机构每年向中选企业承诺的最低采购数量",
+      "aliases": [],
+      "attributes": {"floor_rule": "≥前一年实际使用 / ≥同企业上年协议量×90%"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "意向采购量",
+      "actor_type": "instrument",
+      "description_short": "首年集采按医疗机构报量的 90% 测算的意向需求量",
+      "aliases": ["首年意向采购量"],
+      "attributes": {"ratio_to_demand": 0.9},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "最高有效申报价",
+      "actor_type": "instrument",
+      "description_short": "本次集采产品系统的最高申报价上限（2380 元/套）",
+      "aliases": [],
+      "attributes": {"value_yuan": 2380, "unit": "元/套"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "采购周期",
+      "actor_type": "instrument",
+      "description_short": "本次集采约定的采购协议有效期（3年），起始时间以联盟各地区中选结果实际执行之日起计",
+      "aliases": [],
+      "attributes": {"years": 3},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "竞价单元",
+      "actor_type": "instrument",
+      "description_short": "依据采购需求量与供应能力划分的 A、B 两个竞价分组",
+      "aliases": ["A组竞价单元", "B组竞价单元"],
+      "attributes": {"groups": ["A", "B"], "A_rule": "累计采购需求前90% + 承诺全联盟全部地市供应"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "拟中选规则",
+      "actor_type": "instrument",
+      "description_short": "甲类拟中选（规则一）+ 乙类拟中选（规则二）的双轨拟中选机制",
+      "aliases": ["拟中选规则一", "拟中选规则二", "甲类拟中选", "乙类拟中选"],
+      "attributes": {"type1": "前60%最低价", "type2": "未中选但满足基准价×(100%-K×15%) 或 ×55% 等条件"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "招采信用评价制度",
+      "actor_type": "instrument",
+      "description_short": "国家医保局主导的医药价格和招采信用评价制度，影响排名与中选资格",
+      "aliases": ["医药价格和招采信用评价制度"],
+      "attributes": {"levels": ["一般", "中等", "严重", "特别严重"]},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "全国医药价格和招采失信企业风险警示名单",
+      "actor_type": "instrument",
+      "description_short": "全国失信企业名单，列名企业参与本次集采资格受限",
+      "aliases": ["失信名单"],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "四级纯钛种植体产品系统",
+      "actor_type": "instrument",
+      "description_short": "本次集采的两个产品系统类别之一（材质：四级纯钛）",
+      "aliases": [],
+      "attributes": {"material": "四级纯钛", "components": ["种植体", "修复基台", "配件包"]},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "钛合金种植体产品系统",
+      "actor_type": "instrument",
+      "description_short": "本次集采的两个产品系统类别之二（材质：钛合金）",
+      "aliases": [],
+      "attributes": {"material": "钛合金", "components": ["种植体", "修复基台", "配件包"]},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "四川省药械集中采购及医药价格监管平台",
+      "actor_type": "platform",
+      "description_short": "本次集采公告 / 拟中选结果 / 信息维护的省级数字平台（cyxzbcg.cn）",
+      "aliases": ["药械集中采购平台", "cyxzbcg.cn"],
+      "attributes": {"url": "cyxzbcg.cn"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "四川省医疗保障局网站",
+      "actor_type": "platform",
+      "description_short": "拟中选结果公示与复核申请受理的省级官网渠道",
+      "aliases": [],
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    }
+  ],
+  "relations": [
+    {
+      "src_label": "口腔种植体系统省际联盟",
+      "dst_label": "省际联盟集中带量采购办公室",
+      "label": "设立联采办",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "省际联盟通过联采办承担集采操作执行",
+      "description_detailed": "联采办作为省际联盟下设机构，负责本次口腔种植体集采的申报组织、信息公开、协议监督。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "四川省医疗保障局",
+      "dst_label": "省际联盟集中带量采购办公室",
+      "label": "承办联采办",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "联采办由四川省医保局主办承接，集采公告与公示通过四川渠道发布",
+      "description_detailed": "拟中选结果在四川省医疗保障局网站、四川省药械集中采购及医药价格监管平台公示，由联采办接受复核申请。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "联盟地区医保部门",
+      "dst_label": "省际联盟集中带量采购办公室",
+      "label": "联合委托",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "联盟各省医保部门联合委托联采办开展本次集采",
+      "description_detailed": "联盟各省/区/市医保部门通过省际联盟机制委托联采办作为集采操作主体。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "省际联盟集中带量采购办公室",
+      "dst_label": "申报企业",
+      "label": "组织申报与公开",
+      "interaction_type": "information_flow",
+      "direction": "directed",
+      "description_short": "联采办组织申报材料递交、公开申报信息",
+      "description_detailed": "2023-01-11 现场接收申报材料并公开申报信息；联采办通过自我审查开展公平竞争审查。",
+      "attributes": {"submission_date": "2023-01-11"},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "申报企业",
+      "dst_label": "省际联盟集中带量采购办公室",
+      "label": "递交申报材料并报价",
+      "interaction_type": "information_flow",
+      "direction": "directed",
+      "description_short": "申报企业按要求递交申报材料并就产品系统及各部件报价",
+      "description_detailed": "申报企业以人民币填报，含产品系统申报价格 + 各部件单价 + 配送 / 配套工具 / 伴随服务费用。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "医疗器械注册人",
+      "dst_label": "申报企业",
+      "label": "授权代理申报",
+      "interaction_type": "contractual",
+      "direction": "directed",
+      "description_short": "境内/外医疗器械注册人通过申报企业（代理人）参加本次集采",
+      "description_detailed": "境外医疗器械注册人以申报企业为准；存在关联关系的医疗器械注册人只占用一个拟中选名额。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "医疗机构",
+      "dst_label": "省际联盟集中带量采购办公室",
+      "label": "报送首年采购需求量",
+      "interaction_type": "information_flow",
+      "direction": "directed",
+      "description_short": "医疗机构向联采办报送首年采购需求量，是意向采购量与协议采购量的依据",
+      "description_detailed": "首年意向采购量 = 各医疗机构报送的首年采购需求量 × 90%；四级纯钛系统首年意向采购量 224 万套，钛合金 33.9 万套。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "医疗机构",
+      "dst_label": "集中带量采购协议",
+      "label": "签订并执行协议",
+      "interaction_type": "contractual",
+      "direction": "directed",
+      "description_short": "医疗机构与中选企业签订采购协议，承诺协议采购量",
+      "description_detailed": "医疗机构每年参考上年度临床实际使用情况、企业供应情况确定协议采购量，原则上不低于前一年整体使用量、不低于同企业上年协议量×90%。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "申报企业",
+      "dst_label": "集中带量采购协议",
+      "label": "中选后签订协议",
+      "interaction_type": "contractual",
+      "direction": "directed",
+      "description_short": "申报企业中选后须按联盟各地区要求签订采购协议",
+      "description_detailed": "中选企业作为供应保障第一责任人，及时、足量按要求组织生产并向配送企业发送中选产品。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "申报企业",
+      "dst_label": "配送企业",
+      "label": "发送中选产品",
+      "interaction_type": "service_flow",
+      "direction": "directed",
+      "description_short": "中选企业向配送企业发送中选产品以满足医疗机构临床使用需求",
+      "description_detailed": "中选企业作为供应保障第一责任人，需向配送企业发送中选产品。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "配送企业",
+      "dst_label": "医疗机构",
+      "label": "配送中选产品",
+      "interaction_type": "service_flow",
+      "direction": "directed",
+      "description_short": "配送企业把中选产品配送至医疗机构供临床使用",
+      "description_detailed": "配送费用已含在产品系统申报价格中。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "拟中选规则",
+      "dst_label": "申报企业",
+      "label": "确定甲乙类拟中选资格",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "拟中选规则一前 60% 直接甲类 + 拟中选规则二补充乙类",
+      "description_detailed": "甲类：竞价单元内入围注册人按申报价从低到高前 60% 直接获得；乙类：未中甲类但满足基准价×(100%-K×15%) 或 ×55% 等条件。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "竞价单元",
+      "dst_label": "申报企业",
+      "label": "分组竞价",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "申报企业按 A、B 两组竞价单元分别参与拟中选评价",
+      "description_detailed": "A 组：累计采购需求前 90% + 承诺全联盟全部地市供应；其他进 B 组。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "协议采购量",
+      "dst_label": "申报企业",
+      "label": "量价挂钩供应义务",
+      "interaction_type": "contractual",
+      "direction": "directed",
+      "description_short": "中选企业按协议采购量向医疗机构供应中选产品；超量部分仍按中选价供应",
+      "description_detailed": "采购周期内医疗机构完成当年协议采购量后，超出部分中选企业仍需按中选价格供应直至采购周期届满。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "中选价格",
+      "dst_label": "医疗机构",
+      "label": "采购结算价",
+      "interaction_type": "money_flow",
+      "direction": "directed",
+      "description_short": "医疗机构按中选价格向中选企业采购结算",
+      "description_detailed": "中选产品医疗器械注册证更新的，中选资格及中选价格维持不变；非专利产品由医疗机构承担费用。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "招采信用评价制度",
+      "dst_label": "医疗器械注册人",
+      "label": "失信等级影响排名",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "失信等级评定影响拟中选排名（严重 / 特别严重的与后位无失信等级者交换排名）",
+      "description_detailed": "失信等级采集时间窗为本采购文件发布日前 2 年内；评定为严重 / 特别严重的注册人排名与其后首个无失信等级者交换。",
+      "attributes": {"window_years": 2},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "全国医药价格和招采失信企业风险警示名单",
+      "dst_label": "申报企业",
+      "label": "列名影响参与资格",
+      "interaction_type": "policy_flow",
+      "direction": "directed",
+      "description_short": "列入全国失信名单的企业不得参与本次集采",
+      "description_detailed": "申报企业须确认未被列入全国医药价格和招采失信企业风险警示名单，未被省际联盟联采办依据信用评价作出限制。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "四川省药械集中采购及医药价格监管平台",
+      "dst_label": "申报企业",
+      "label": "拟中选结果公开与维护",
+      "interaction_type": "information_flow",
+      "direction": "directed",
+      "description_short": "拟中选结果在 cyxzbcg.cn 公示，并支持后续网上信息维护",
+      "description_detailed": "申报企业可通过 cyxzbcg.cn 下载文件、公开拟中选结果、维护后续网上信息。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "联盟地区医保部门",
+      "dst_label": "申报企业",
+      "label": "监督质量供应回款",
+      "interaction_type": "contractual",
+      "direction": "directed",
+      "description_short": "联盟各省医保部门会同相关部门做好中选产品质量、供应、使用与医疗机构及时回款",
+      "description_detailed": "联盟地区医保部门会同相关部门按要求做好中选产品质量、供应、使用以及医疗机构及时回款等相关工作。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "src_label": "医疗机构",
+      "dst_label": "参保患者",
+      "label": "提供口腔种植服务",
+      "interaction_type": "service_flow",
+      "direction": "directed",
+      "description_short": "医疗机构使用中选产品系统为参保患者提供种植牙服务",
+      "description_detailed": "医疗机构在使用本次集中带量采购中选产品系统时，可在同一中选产品系统内根据临床需要选择不同规格、型号的部件组套使用。",
+      "attributes": {},
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    }
+  ],
+  "groups": [
+    {
+      "label": "口腔种植体集采主导机构",
+      "semantic_type": "institutional",
+      "member_labels": [
+        "国家医保局",
+        "口腔种植体系统省际联盟",
+        "省际联盟集中带量采购办公室",
+        "四川省医疗保障局",
+        "联盟地区医保部门"
+      ],
+      "description": "国家级政策依据 + 省际联盟 + 联采办 + 主办省医保部门 + 联盟成员省医保部门构成的本次集采主导机构链路。",
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "集采当事人",
+      "semantic_type": "institutional",
+      "member_labels": [
+        "申报企业",
+        "医疗器械注册人",
+        "医疗机构",
+        "配送企业"
+      ],
+      "description": "本次集采的核心交易当事人：报价申报方 / 法定注册人 / 临床终端 / 配送方。",
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "拟中选竞价机制",
+      "semantic_type": "process",
+      "member_labels": [
+        "竞价单元",
+        "拟中选规则",
+        "招采信用评价制度",
+        "全国医药价格和招采失信企业风险警示名单",
+        "中选价格",
+        "最高有效申报价"
+      ],
+      "description": "竞价单元分组 → 入围 → 排名（受信用评价影响）→ 拟中选规则一/二 → 中选价格生成的核心评价机制。",
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    },
+    {
+      "label": "集采执行流程",
+      "semantic_type": "process",
+      "member_labels": [
+        "意向采购量",
+        "协议采购量",
+        "集中带量采购协议",
+        "采购周期",
+        "四级纯钛种植体产品系统",
+        "钛合金种植体产品系统"
+      ],
+      "description": "医疗机构报量 → 意向采购量 → 协议采购量 → 采购协议签订 → 3 年采购周期内执行；产品按四级纯钛 / 钛合金两类进行。",
+      "alignment": {"suggested_match_id": null, "confidence": 1.0, "reasoning": "ground truth"}
+    }
+  ],
+  "issues": [
+    {
+      "label": "失信等级评定的省际数据互通复杂",
+      "severity": "medium",
+      "status": "in_progress",
+      "description": "拟中选规则中\"任一省份\"评定的失信等级即影响排名，且时间窗为采购文件发布日前 2 年内；省际数据互通、评定时间锚点对齐、争议处理流程仍依赖各省手动协同。",
+      "anchored_entity_labels": ["招采信用评价制度", "医疗器械注册人", "全国医药价格和招采失信企业风险警示名单"],
+      "anchored_relation_labels": [],
+      "resolution_notes": "联采办承担争议复核 + 全国失信名单作为兜底依据，但跨省数据互通工程仍在推进"
+    },
+    {
+      "label": "配件包不计入协议采购量监管难",
+      "severity": "medium",
+      "status": "open",
+      "description": "种植体和修复基台按协议采购量执行，配件包按实际需要决定是否使用，不计入协议采购量；这造成实际配件包供应量与协议量脱钩，监管口径模糊。",
+      "anchored_entity_labels": ["协议采购量", "集中带量采购协议", "四级纯钛种植体产品系统", "钛合金种植体产品系统"],
+      "anchored_relation_labels": [],
+      "resolution_notes": null
+    },
+    {
+      "label": "关联关系医疗器械注册人占用名额规则模糊",
+      "severity": "high",
+      "status": "open",
+      "description": "拟中选规则一规定\"存在关联关系的医疗器械注册人只占用一个拟中选名额\"，但关联关系的认定标准、申报阶段披露义务、占用规则后递补顺序在文件中表述较抽象，实际执行需联采办个案判定。",
+      "anchored_entity_labels": ["拟中选规则", "医疗器械注册人", "申报企业"],
+      "anchored_relation_labels": [],
+      "resolution_notes": null
+    },
+    {
+      "label": "不可抗力条款下采购协议履行风险",
+      "severity": "medium",
+      "status": "in_progress",
+      "description": "采购协议履行如遇国家政策调整等不可抗力影响，由各签订方协商解决；但 3 年采购周期跨度大，疫情防控变更地点、政策调整等已在递交流程中实际触发，缺乏统一兜底机制。",
+      "anchored_entity_labels": ["集中带量采购协议", "采购周期", "申报企业"],
+      "anchored_relation_labels": [],
+      "resolution_notes": "联采办发文另行通知作为执行接口；具体协商规则未文书化"
+    }
+  ]
+}

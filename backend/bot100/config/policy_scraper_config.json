@@ -1,0 +1,96 @@
+{
+  "version": "1.0",
+  "description": "双API政策爬取配置：百度千帆为主，MiniMax MCP为fallback",
+  "updated": "2026-04-08",
+
+  "primary_provider": {
+    "name": "baidu_qianfan",
+    "description": "百度千帆AI搜索 - 主爬取方式，穿透政府网站",
+    "daily_free_quota": 100,
+    "api": {
+      "host": "https://qianfan.baidubce.com",
+      "auth_type": "bce_auth",
+      "endpoints": {
+        "web_search": "/v2/ai_search/web_search",
+        "web_summary": "/v2/ai_search/web_summary",
+        "chat_completions": "/v2/ai_search/chat/completions"
+      }
+    },
+    "auth": {
+      "type": "bce_v3",
+      "credential": {
+        "ak": "ALTAK-2jKqLHvuMdJ5YTmCeZ3HM",
+        "sk": "3301f84bd9f10edc9b388b96bbc330cb7b944f7b"
+      }
+    },
+    "search_config": {
+      "query_template": "{province} {city} 口腔种植体集中带量采购 执行 通知 site:gov.cn",
+      "query_template_fallback": "{province} 口腔种植体 种植牙 集中采购 医保 2023 site:gov.cn",
+      "max_results": 10,
+      "timeout_sec": 30,
+      "retry_count": 2,
+      "retry_delay_sec": 5
+    },
+    "model": {
+      "name": "ernie-4.5-turbo-128k",
+      "description": "2026-03-27验证可用，替代已退役的ernie-speed-8k/ernie-lite-8k"
+    }
+  },
+
+  "fallback_provider": {
+    "name": "minimax_mcp",
+    "description": "MiniMax MCP - 当百度千帆失败时使用MCP协议调用MiniMax网页搜索",
+    "mcp_config": {
+      "command": "python",
+      "args": ["${BOT100_HOME}/run_mcp.py"],
+      "env": {
+        "PYTHONPATH": "${BOT100_HOME}/src",
+        "BOT100_HOME": "${BOT100_HOME}"
+      }
+    },
+    "search_config": {
+      "query_template": "{province} 口腔种植体集中带量采购 执行通知 2023 医保局",
+      "max_results": 10,
+      "timeout_sec": 60
+    },
+    "direct_api_config": {
+      "enabled": true,
+      "base_url": "https://api.minimax.chat/v1",
+      "api_key_env": "MINIMAX_API_KEY",
+      "model": "MiniMax-Text-01",
+      "endpoint": "/text/chatcompletion_v2",
+      "web_search_tool": {
+        "enabled": true,
+        "tool_name": "web_search",
+        "query_template": "{province} 口腔种植体 集中带量采购 政策 执行 2023"
+      }
+    }
+  },
+
+  "fallback_chain": [
+    "primary_provider",
+    "fallback_provider"
+  ],
+
+  "scraping_priority": [
+    "1. 省级医保局官网 (HTML) → MinerU → .md",
+    "2. 国务院/国家医保局官网 (HTML) → MinerU",
+    "3. 政府采购平台 (SPA) → Playwright + CDP",
+    "4. PDF 附件 → pdfplumber / MinerU PDF 模式",
+    "5. 扫描版PDF → MinerU OCR 模式"
+  ],
+
+  "output": {
+    "raw_dir": "data/raw/{province}",
+    "markdown_file": "{province}.md",
+    "progress_file": "scrape_progress.json",
+    "log_file": "scrape_log.json"
+  },
+
+  "batch_config": {
+    "batch_size": 6,
+    "max_concurrent_crawl": 5,
+    "inter_request_delay_sec": 3,
+    "retry_on_empty_result": 2
+  }
+}

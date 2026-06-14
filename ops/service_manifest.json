@@ -1,0 +1,67 @@
+{
+  "version": "2026-05-13",
+  "name": "bot003-full-stack",
+  "description": "Long-running local deployment manifest for the BOT003 visual project stack.",
+  "services": [
+    {
+      "id": "bot003-flask",
+      "label": "BOT003 Flask API",
+      "screen_session": "bot003-flask",
+      "port": 5001,
+      "cwd": ".",
+      "venv": ".venv",
+      "command": "source .venv/bin/activate && python -m bot003.dashboard.app",
+      "health": {
+        "method": "GET",
+        "url": "http://127.0.0.1:5001/api/health",
+        "expect_status": 200,
+        "contains": "status"
+      }
+    },
+    {
+      "id": "bot003-vite",
+      "label": "BOT003 Vite Web Shell",
+      "screen_session": "bot003-vite",
+      "port": 5173,
+      "cwd": "web",
+      "venv": null,
+      "command": "npm run dev -- --host 127.0.0.1",
+      "health": {
+        "method": "GET",
+        "url": "http://127.0.0.1:5173/",
+        "expect_status": 200
+      }
+    },
+    {
+      "id": "bot050-api",
+      "label": "BOT050 Policy Graph API",
+      "screen_session": "bot050-api",
+      "screen_aliases": ["bot050-policygraph"],
+      "port": 8050,
+      "cwd": "backend/bot050",
+      "venv": ".venv",
+      "command": "source .venv/bin/activate && uvicorn bot050.api.main:create_app --factory --host 127.0.0.1 --port 8050",
+      "health": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8050/api/health",
+        "expect_status": 200,
+        "contains": "bot050"
+      }
+    },
+    {
+      "id": "bot100-chat",
+      "label": "BOT100 Chat Server",
+      "screen_session": "bot100-chat",
+      "port": 8100,
+      "cwd": "backend/bot100",
+      "venv": "venv",
+      "command": "source venv/bin/activate && BOT100_HOME=\"$PWD\" PYTHONPATH=\"$PWD/src\" uvicorn server.chat_server:app --host 127.0.0.1 --port 8100",
+      "health": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8100/api/bot100/health",
+        "expect_status": 200,
+        "contains": "active_provider"
+      }
+    }
+  ]
+}

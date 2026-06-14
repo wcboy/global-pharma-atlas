@@ -1,0 +1,35 @@
+{
+  "stage_id": "S6_VISUALIZATION",
+  "council_owner": "E4",
+  "description": "可视化 — ITS 图表 + 效应分解 + 敏感性检验图",
+  "steps": [
+    {
+      "id": "S6.1",
+      "action": "生成 its_plot.png（300 DPI, 12×6in，蓝实线/红虚线/垂直虚线/灰色CI）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S6.2",
+      "action": "生成 effect_decomposition.png（β₂ 和 β₃ 效应分解）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S6.3",
+      "action": "生成 sensitivity.png（不同窗口期的稳健性检验）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S6.4",
+      "action": "验证字体规范（英文 Times New Roman, 中文 SimSun）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    }
+  ]
+}

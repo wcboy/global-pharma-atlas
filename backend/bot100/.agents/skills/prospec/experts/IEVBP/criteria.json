@@ -1,0 +1,566 @@
+{
+  "expert": "IEVBP",
+  "version": "4.2",
+  "description": "v4.2 Expert Council 评估标准。新增时序政策状态机 (E5-K6 temporal_validity)、多干预点 ITS 默认、HAC 对称披露硬约束、三重 golden_master 锚点。",
+  "_v4_changelog": [
+    "added: E5_supervisor_dimensions — 跨 Stage 的 Supervisor 专有评估维度",
+    "added: knowledge_enhanced_checks — 基于历史经验的反模式检测标准",
+    "preserved: 所有 v3 Stage 级别评估标准保持不变"
+  ],
+  "_v4_1_changelog": [
+    "added: E5-K5 — 搜索补全可信度检查 (Search Completion Trustworthiness)",
+    "added: E5-M4 — Guaranteed Sampling (极端离群值强制纳入)",
+    "added: E5-M5 — 搜索补全结果审计 (Post-Completion Audit)",
+    "updated: version 4.0 → 4.1",
+    "reference: F016, F017, F018, LRN-010, LRN-013, LRN-014"
+  ],
+  "_v4_2_changelog_methodology": [
+    "🔴 P3: added E5-K6 — Temporal Validity (检测 staggered rollout/phased expansion 对单点 ITS 的语义破坏)",
+    "🔴 P2: S5-C2 升级为多干预点版本 (min(p_beta2_i) for all i)",
+    "🔴 P2: S5-C5 新增 — β₁ 干预前趋势差异探针 (口径失配最敏感指标)",
+    "🟡 P4: S7-C4 新增 — HAC 对称披露 (lost_significance 必须在报告中讨论)",
+    "🟡 P5: S0-C5 新增 — null & agnostic 假设 (每条 H-positive 必须配 H-null + ≥1 条 direction-agnostic)",
+    "🟡 P6: S5 golden_master 升级为三层锚点 (paper / arithmetic_identities / domain_facts)",
+    "🟡 P7: S3-C5 新增 — policy_facts 交叉错配率 <1%",
+    "evidence: projects/statin-vbp-its-replication/data/appendix/golden_master_comparison.md (2026-04-22)"
+  ],
+  "E5_supervisor_dimensions": {
+    "description": "E5 Supervisor 在 post-review 中除了执行 Stage 级评估标准外，还执行以下跨 Stage 的知识增强检查",
+    "checks": [
+      {
+        "id": "E5-K1",
+        "name": "已知反模式复现检测",
+        "description": "检查产出物中是否重现了 ERRORS.md 中记录的历史错误模式",
+        "action_on_match": "FAIL + 引用对应 ERR-XXX 编号 + 指出具体修复方向",
+        "reference": "knowledge/ERRORS.md",
+        "script": "scripts/e5_checks/check_k1_anti_pattern.py"
+      },
+      {
+        "id": "E5-K2",
+        "name": "Pre-brief 遵循度",
+        "description": "检查子专家是否遗漏了 advisory_{stage_id}.md 中提到的高优先级警告",
+        "action_on_miss": "扣分 + 在 eval 中标注 'advisory_ignored: [warning_id]'",
+        "reference": "advisory_{stage_id}.md",
+        "script": "scripts/e5_checks/check_k2_advisory_compliance.py"
+      },
+      {
+        "id": "E5-K3",
+        "name": "参数合规性",
+        "description": "验证关键参数是否符合 cleaning_playbook.md 中的推荐值",
+        "key_params": {
+          "content_truncation_chars": {
+            "min": 20000,
+            "reference": "F010/LRN-008"
+          },
+          "llm_max_tokens": {
+            "min": 4096,
+            "reference": "F010"
+          },
+          "llm_temperature": {
+            "max": 0.1,
+            "reference": "LRN-009"
+          },
+          "prompt_placeholder": {
+            "pattern": "__PLACEHOLDER__",
+            "anti_pattern": "{}",
+            "reference": "F006/LRN-007"
+          }
+        },
+        "script": "scripts/e5_checks/check_k3_param_compliance.py"
+      },
+      {
+        "id": "E5-K4",
+        "name": "幻觉模式检测",
+        "description": "检查 LLM 输出是否存在 cleaning_playbook.md §2.5 中描述的幻觉模式",
+        "hallucination_patterns": [
+          "在多省输出中出现雷同的非通用条款文本",
+          "出现不存在的文号格式 (如 '〔2099〕' 未来年份)",
+          "金额数值精确到小数但无来源佐证"
+        ],
+        "reference": "knowledge/cleaning_playbook.md §2.5",
+        "script": "scripts/e5_checks/check_k4_hallucination.py"
+      },
+      {
+        "id": "E5-K5",
+        "name": "搜索补全可信度 (Search Completion Trustworthiness)",
+        "description": "验证搜索增强补全结果是否通过双验证范式: (1) Golden Master 交叉验证 → confidence 标签必须为 high/low/conflict; (2) Authority 一致性检查。conflict 条目不得自动合入最终数据。",
+        "pass_criteria": {
+          "conflict_auto_merge": "FORBIDDEN — conflict 条目必须隔离至 completion_conflicts.json",
+          "confidence_label_present": "ALL completed fields must have confidence: high | low | conflict",
+          "source_type_present": "ALL completed fields must have source_type: search_grounded | llm_inferred | manual"
+        },
+        "action_on_violation": "FAIL + 标注 violation type + 引用 F017/LRN-013",
+        "reference": "F017, LRN-013, knowledge/ERRORS.md ERR-011",
+        "script": "scripts/e5_checks/check_k5_search_trustworthiness.py"
+      },
+      {
+        "id": "E5-K6",
+        "name": "Temporal Validity (v4.2 P3 — 时序语义审查)",
+        "severity": "CRITICAL",
+        "weight_in_e5": 0.18,
+        "description": "E5 不能只验证'规则在所有行 100% 入类'的集合完整性。必须进一步审查政策的时序语义: 若 policy_events.json 存在 staggered rollout / phased expansion / rolling enrollment / dual intervention 任一模式 (见 knowledge/policy_patterns.md), 而 harness 仍使用单一干预点且未声明 single_intervention_justification, 则 FAIL。",
+        "stages_applicable": ["S3.5_POLICY_TIMELINE", "S4_DATABASE_CONSTRUCTION", "S5_ITS_MODELING"],
+        "pass_criteria": {
+          "verdict_is_not_blocked": "check_k6_temporal_validity.py 必须返回 PASS 或 PASS_WITH_WARNINGS",
+          "coverage": "intervention_points[] 必须覆盖 policy_events.json 中所有 effective_date，或声明 single_intervention_justification"
+        },
+        "action_on_violation": "FAIL + 引用对应 PTRN-001/002/003/004 编号 + 要求 harness 补 intervention_points 或 justification",
+        "reference": "PTRN-001..004 (knowledge/policy_patterns.md), ERR-023, LRN-028",
+        "script": "scripts/e5_checks/check_k6_temporal_validity.py",
+        "knowledge_inject": ["knowledge/policy_patterns.md", "knowledge/policy_facts/"],
+        "evidence_anchor": "projects/statin-vbp-its-replication/data/appendix/golden_master_comparison.md §2.3 (瑞舒中选 DDDs β₂ 论文 +347.87 vs v4.1 -145.29, 符号翻转)"
+      },
+      {
+        "id": "E5-K7",
+        "name": "R-Ready Materials Compliance (READ-R 材料准备合规性)",
+        "severity": "WARN",
+        "weight_in_e5": 0.10,
+        "description": "审查 R-Ready 三步 (S0 范围+假设三类 / S1 来源分级 / S2 标准化前置定义) 是否符合 Dalglish READ-R 的方法学要求。验证 (a) scope_report.md 中入选与排除标准事前显式声明; (b) scrape_log.json 中每条 URL 含 source_type 四级分类标签; (c) S2 清洗 diff 与 cleaning_playbook.md 引用一致, 无即兴扩规则。",
+        "stages_applicable": ["S0_SCOPE_CONFIRMATION", "S1_SCRAPING", "S2_CLEANING"],
+        "pass_criteria": {
+          "exclusion_criteria_declared": "scope_report.md 中存在 '排除' / 'exclusion criteria' / '不纳入' 关键词命中 (语义判定 by E5)",
+          "source_type_tagged": "scrape_log.json 每条 entry 含 source_type ∈ {OFFICIAL_DIRECT, MUNICIPAL_FORWARDED, THIRD_PARTY_REPUBLISH, PROCUREMENT_PLATFORM}",
+          "cleaning_rules_provenance": "S2 清洗 diff 中应用的规则 100% 可在 cleaning_playbook.md 中索引到"
+        },
+        "action_on_violation": "WARN + 引用 LRN-001 (URL 可用性) / LRN-008 (截断阈值) + 引用 principles/read_alignment.md §3.1",
+        "reference": "Dalglish et al. 2020 §READ-R, principles/read_alignment.md §3.1, knowledge/cleaning_playbook.md",
+        "knowledge_inject": ["principles/read_alignment.md", "knowledge/cleaning_playbook.md"],
+        "script": null,
+        "script_rationale": "本维度为语义型方法学合规, 依赖 E5 prompt 主观判断, 不写自动化脚本 (避免过拟合到形式检查)"
+      },
+      {
+        "id": "E5-K8",
+        "name": "E-Extract Data Compliance (READ-E 数据抽取合规性)",
+        "severity": "CRITICAL",
+        "weight_in_e5": 0.15,
+        "description": "审查 E-Extract 两步 (S3 codebook 抽取 / S3.5 时序事件结构化) 是否符合 Dalglish READ-E 的方法学要求。验证 (a) extraction_schema.json 时间戳早于 policy_fields.json 首次写入 (codebook 事前 frozen); (b) policy_fields.json 每条 entry 可追溯到 raw md 某段; (c) policy_facts_crosscheck.json mismatch_rate < 0.01 (替代人工双码); (d) policy_events.json 通过 schemas/policy_events.schema.json 校验。",
+        "stages_applicable": ["S3_LLM_EXTRACTION", "S3.5_POLICY_TIMELINE"],
+        "pass_criteria": {
+          "codebook_frozen_before_extraction": "extraction_schema.json mtime < policy_fields.json mtime AND extraction_schema 在 S3 执行期间无 diff",
+          "facts_crosscheck_passed": "policy_facts_mismatch_rate < 0.01 (与 S3-C5 共用阈值)",
+          "policy_events_schema_valid": "policy_events.json 通过 schemas/policy_events.schema.json 校验 (与 S3.5 同步)"
+        },
+        "action_on_violation": "FAIL + 引用 LRN-007 (str.format 反模式) / LRN-013 (search trustworthiness) / ERR-029 (policy_facts crosscheck) + 引用 principles/read_alignment.md §3.2",
+        "reference": "Dalglish et al. 2020 §READ-E, principles/read_alignment.md §3.2, criteria.json S3-C5",
+        "knowledge_inject": ["principles/read_alignment.md", "knowledge/policy_facts/", "schemas/policy_events.schema.json"],
+        "script": null,
+        "script_rationale": "本维度为语义型方法学合规; 子项 facts_crosscheck_passed 与 policy_events_schema_valid 已由现有 scripts/policy_facts_crosscheck.py + jsonschema 校验; codebook_frozen_before_extraction 由 E5 主观判断 (基于文件 mtime 与 S3 进展日志)"
+      },
+      {
+        "id": "E5-K9",
+        "name": "A-Analyse Data Compliance (READ-A 数据分析合规性)",
+        "severity": "CRITICAL",
+        "weight_in_e5": 0.15,
+        "description": "审查 A-Analyse 三步 (S4 分析底座 / S5 ITS 建模 / S6 可视化) 是否符合 Dalglish READ-A 的方法学要求。验证 (a) intervention_points[] 与模型形式在 S5 执行前由 harness.json 声明 (框架事前 frozen); (b) hypothesis_table.csv 中 H-null 反假设在 S5 model_diagnostics.md 中被引用; (c) hac_flip_summary.json 存在且对称记录 newly_significant + lost_significance; (d) S6 ITS 图含反事实虚线 + 干预时间标记。",
+        "stages_applicable": ["S4_DATABASE_CONSTRUCTION", "S5_ITS_MODELING", "S6_VISUALIZATION"],
+        "pass_criteria": {
+          "framework_frozen_before_modeling": "harness.json.instantiated_variables.intervention_points[] 与 model_form 在 S5 启动前已 frozen; S5 期间无 diff",
+          "null_hypothesis_examined": "model_diagnostics.md 包含对 hypothesis_table.csv 中每条 H-null 的明确处置 (拒绝/未拒绝/不适用)",
+          "hac_double_run_present": "hac_flip_summary.json 存在 AND 含 newly_significant + lost_significance 双数组 (即使为空)",
+          "its_plot_diagnostic_complete": "its_plot_total.png 含反事实虚线 + 干预时间垂直标记 (与 S6-C2/C3 共用判定)"
+        },
+        "action_on_violation": "FAIL + 引用 ERR-027 (假设单边性) / LRN-028 (HAC 对称披露) + 引用 principles/read_alignment.md §3.3",
+        "reference": "Dalglish et al. 2020 §READ-A, principles/read_alignment.md §3.3, criteria.json S5-C5/C6, S6-C2/C3",
+        "knowledge_inject": ["principles/read_alignment.md"],
+        "script": null,
+        "script_rationale": "本维度为语义型方法学合规; 子项 hac_double_run_present 已由 scripts/robustness_symmetry_check.py 产出; framework_frozen 与 null_hypothesis_examined 由 E5 主观判断"
+      },
+      {
+        "id": "E5-K10",
+        "name": "D-Distil Findings Compliance (READ-D 要点萃取合规性)",
+        "severity": "CRITICAL",
+        "weight_in_e5": 0.10,
+        "description": "审查 D-Distil (S7 报告撰写) 是否符合 Dalglish READ-D 的方法学要求。验证 (a) final_report.md 关键断言含 §X.X 或 regression_results 行号回引证据链; (b) hac_flip_summary.lost_significance 数组项 100% 在 final_report 中被对称披露 (与 S7-C4 共享判定); (c) final_report §讨论 含 H-null 反思 (与 S0 hypothesis_table.csv 对照); (d) final_report 含独立 §局限性 小节; (e) final_report 引用 ≥3 篇 ITS 方法论文献 + 1 处 Dalglish READ 引用。",
+        "stages_applicable": ["S7_REPORT"],
+        "pass_criteria": {
+          "claims_traced_to_evidence": "final_report.md 关键断言 (β₂/β₃/政策效应) 含 §X.X 或表格行号回引",
+          "hac_symmetric_disclosure": "S7-C4 通过 (与 hac_disclosure_gate 共享)",
+          "null_hypothesis_reflection_present": "final_report §讨论 显式引用 hypothesis_table.csv 中至少一条 H-null 的最终处置",
+          "limitations_section_present": "final_report 含独立 §局限性 / §Limitations 小节, 覆盖数据/方法/可推广性三层",
+          "literature_dialogue_complete": "final_report 引用 ≥3 篇 ITS 方法论文献 AND 含 Dalglish READ approach 引用 (APA 7th)"
+        },
+        "action_on_violation": "FAIL + 引用 ERR-026 (selective disclosure) + 要求 E4 在 final_report 中补 §局限性 + §H-null 反思 + Dalglish 引用",
+        "reference": "Dalglish et al. 2020 §READ-D, principles/read_alignment.md §3.4, criteria.json S7-C4",
+        "knowledge_inject": ["principles/read_alignment.md"],
+        "script": null,
+        "script_rationale": "本维度为语义型方法学合规; 子项 hac_symmetric_disclosure 由 S7 hac_disclosure_gate (pipeline.json) 拦截; 其余由 E5 主观判断"
+      }
+    ],
+    "mid_check_criteria": [
+      {
+        "id": "E5-M1",
+        "name": "Province-Authority 一致性 (抽检)",
+        "description": "随机抽 2-3 个省，验证 issuing_authority 中的省份名是否与文件名匹配",
+        "reference": "ERR-009/S3-C3",
+        "script": "scripts/e5_checks/check_m1_authority_consistency.py"
+      },
+      {
+        "id": "E5-M2",
+        "name": "文件大小分布异常检测",
+        "description": "检测批内是否存在 <200B 的空文件或异常短文件",
+        "reference": "ERR-001/ERR-005",
+        "script": "scripts/e5_checks/check_m2_file_size_anomaly.py"
+      },
+      {
+        "id": "E5-M3",
+        "name": "JSON 解析合规 (批量)",
+        "description": "批内所有 JSON 输出必须通过 json.loads()",
+        "pass_threshold": "100%",
+        "escalation_threshold": "< 80% → 升级为 blocking",
+        "script": "scripts/e5_checks/check_m3_json_compliance.py"
+      },
+      {
+        "id": "E5-M4",
+        "name": "Guaranteed Sampling (极端离群值强制纳入)",
+        "description": "在 E5 随机抽样中，满足以下条件的省份必须被强制纳入审核池: (1) L2_hits == 0; (2) file_size < 2000B; (3) Search Completer 标记为 source_gap。纯随机抽样对极端值有逃逸概率，这些省份恰恰是最需要审查的。",
+        "guaranteed_inclusion_rules": [
+          "L2_hits == 0",
+          "file_size_bytes < 2000",
+          "gap_type == 'source_gap'"
+        ],
+        "reference": "F015, ERR-010, LRN-010",
+        "script": "scripts/e5_checks/check_m4_guaranteed_sampling.py"
+      },
+      {
+        "id": "E5-M5",
+        "name": "搜索补全后审计 (Post-Completion Audit)",
+        "description": "在 Search Completer 执行完毕后，抽查补全字段的准确性。对比搜索结果与 policy_extract_v2.json Golden Master 中已有值。重点审查: (1) 跨省数据混入; (2) source_gap 省份的 source_level 标记正确性; (3) completion_conflicts.json 中的冲突是否被正确隔离。",
+        "sample_size": "min(3, total_completed_provinces)",
+        "priority_provinces": "辽宁 (source_gap), 新疆兵团 (hallucination-prone)",
+        "reference": "F017, F018, LRN-013",
+        "script": "scripts/e5_checks/check_m5_post_completion_audit.py"
+      }
+    ]
+  },
+  "stages": {
+    "S0_SCOPE_CONFIRMATION": {
+      "evaluator_type": "user_gate",
+      "criteria": [
+        {
+          "id": "S0-C1",
+          "name": "集采类型识别正确性",
+          "weight": 0.2,
+          "description": "正确识别了 国家集采 / 省际联盟 / 省级集采",
+          "pass_threshold": "用户确认正确"
+        },
+        {
+          "id": "S0-C2",
+          "name": "覆盖范围完整性",
+          "weight": 0.2,
+          "description": "列出了所有参与省份，无遗漏无多余",
+          "pass_threshold": "用户确认完整"
+        },
+        {
+          "id": "S0-C3",
+          "name": "关键时间节点准确性",
+          "weight": 0.2,
+          "description": "发文日期、执行日期、采购周期终止日均有来源; 若为 staggered 政策, 必须列出每批次 effective_date",
+          "pass_threshold": "至少2/3有据可查; staggered 情况下全部批次生效月必须确认"
+        },
+        {
+          "id": "S0-C4",
+          "name": "搜索关键词有效性",
+          "weight": 0.15,
+          "description": "提出的关键词组合覆盖了主要政策文件类型（通知/意见/办法/函）",
+          "pass_threshold": "≥4 种关键词组合"
+        },
+        {
+          "id": "S0-C5",
+          "name": "假设库完备性 (v4.2 P5 新增)",
+          "weight": 0.25,
+          "description": "hypothesis_table.csv 必须包含三类假设: (1) H-positive 预设方向; (2) 每条 H-positive 对应的 H-null; (3) 至少 1 条 direction-agnostic 供'发现意外'。仅给 confirmatory 会滋生方法学盲目自信 — v4.1 复刻 H1-H6 六条全中即为典型案例 (final_report §4.4 判'可行'但实际有 8/32 符号翻转)。",
+          "pass_threshold": "H_positive_count == H_null_count AND H_agnostic_count >= 1",
+          "deliverable": "hypothesis_table.csv (cols: H_id, H_type, direction, β_target, null_counterpart, rationale)",
+          "reference": "templates/spec_template.md §3.5, ERR-027"
+        }
+      ]
+    },
+    "S1_SCRAPING": {
+      "evaluator_type": "auto",
+      "criteria": [
+        {
+          "id": "S1-C1",
+          "name": "爬取覆盖率",
+          "weight": 0.5,
+          "description": "成功抓取的省份/地区数量占目标列表的比例",
+          "pass_threshold": "≥ 90%",
+          "metric": "scraped_count / target_count"
+        },
+        {
+          "id": "S1-C2",
+          "name": "内容有效性",
+          "weight": 0.3,
+          "description": "每个 .md 文件的有效字节数 ≥ 200 bytes (upgraded from 100B per ERR-005)",
+          "pass_threshold": "0 个空文件",
+          "metric": "min(file_sizes) > 200"
+        },
+        {
+          "id": "S1-C3",
+          "name": "URL 来源质量",
+          "weight": 0.2,
+          "description": "政府官方来源占比",
+          "pass_threshold": "≥ 70% 来自 .gov.cn",
+          "metric": "gov_url_count / total_url_count"
+        }
+      ]
+    },
+    "S2_CLEANING": {
+      "evaluator_type": "auto",
+      "criteria": [
+        {
+          "id": "S2-C1",
+          "name": "HTML 残留率",
+          "weight": 0.4,
+          "description": "清洗后文件中不应包含 HTML 标签",
+          "pass_threshold": "0 个文件含 <div>/<span>/<script>/<style>",
+          "metric": "count_files_with_html_tags == 0"
+        },
+        {
+          "id": "S2-C2",
+          "name": "表格保留率",
+          "weight": 0.3,
+          "description": "原文含 <table> 的文件，清洗后应存在 Markdown pipe-table",
+          "pass_threshold": "100% 表格被转换",
+          "metric": "converted_tables / original_tables"
+        },
+        {
+          "id": "S2-C3",
+          "name": "内容完整性",
+          "weight": 0.3,
+          "description": "清洗后字节数应 ≥ 原文的 50% (防止过度清洗)",
+          "pass_threshold": "所有文件 cleaned_size / raw_size ≥ 0.5",
+          "metric": "min(cleaned_ratio) >= 0.5"
+        }
+      ]
+    },
+    "S3_LLM_EXTRACTION": {
+      "evaluator_type": "auto",
+      "criteria": [
+        {
+          "id": "S3-C1",
+          "name": "字段覆盖率",
+          "weight": 0.25,
+          "description": "所有省份的核心字段(metadata层)非空比例",
+          "pass_threshold": "≥ 70% 字段非空",
+          "metric": "non_empty_fields / total_fields"
+        },
+        {
+          "id": "S3-C2",
+          "name": "JSON 格式合规",
+          "weight": 0.25,
+          "description": "所有省份输出通过 json.loads() 解析",
+          "pass_threshold": "100% JSON valid",
+          "metric": "json_valid_count / total_count"
+        },
+        {
+          "id": "S3-C3",
+          "name": "Province-Authority 一致性",
+          "weight": 0.2,
+          "description": "issuing_authority 不应包含其他省份的名称",
+          "pass_threshold": "0 个不一致记录",
+          "metric": "cross_province_mismatch_count == 0"
+        },
+        {
+          "id": "S3-C4",
+          "name": "Search Fallback 触发与修复",
+          "weight": 0.15,
+          "description": "触发搜索补全的省份中，成功补全的比例",
+          "pass_threshold": "≥ 50%",
+          "metric": "search_fixed / search_triggered"
+        },
+        {
+          "id": "S3-C5",
+          "name": "Policy Facts 交叉校验 (v4.2 P7 新增)",
+          "weight": 0.15,
+          "description": "即使 S3 SKIP LLM (源 CSV 已结构化), 也必须跑 scripts/policy_facts_crosscheck.py 将 policy_fields.json 与 knowledge/policy_facts/*.json 做 row-level 对齐。错配率 >1% 触发 mid_check escalation。防止仅依赖源 CSV 自述字段、失去独立第二来源的交叉验证。",
+          "pass_threshold": "policy_facts_mismatch_rate < 0.01",
+          "metric": "mismatch_rows / total_checkable_rows",
+          "escalation": "mismatch_rate ∈ [0.01, 0.05] → WARN; > 0.05 → BLOCK",
+          "reference": "ERR-029, LRN-034"
+        }
+      ]
+    },
+    "S4_DATABASE_CONSTRUCTION": {
+      "evaluator_type": "user_gate",
+      "criteria": [
+        {
+          "id": "S4-C1",
+          "name": "Schema 与用户数据兼容",
+          "weight": 0.4,
+          "description": "数据库 Schema 正确映射了用户提供的数据文件中的所有字段",
+          "pass_threshold": "用户确认"
+        },
+        {
+          "id": "S4-C2",
+          "name": "时间维度对齐",
+          "weight": 0.3,
+          "description": "政策执行日期与数据时间戳正确对齐，干预前后分段正确",
+          "pass_threshold": "干预时间点切分正确且有 ≥ 6 个观测期"
+        },
+        {
+          "id": "S4-C3",
+          "name": "数据完整性",
+          "weight": 0.3,
+          "description": "建库后 NULL 值率 ≤ 10%，无重复主键",
+          "pass_threshold": "null_rate ≤ 10%, duplicate_pk == 0"
+        }
+      ]
+    },
+    "S5_ITS_MODELING": {
+      "evaluator_type": "user_gate",
+      "criteria": [
+        {
+          "id": "S5-C1",
+          "name": "模型收敛",
+          "weight": 0.15,
+          "description": "OLS/GLS 回归正常收敛，无警告",
+          "pass_threshold": "converged == True"
+        },
+        {
+          "id": "S5-C2",
+          "name": "核心效应显著性 (v4.2: 多干预点)",
+          "weight": 0.2,
+          "description": "多干预点版本: 至少一个 (β₂ᵢ 或 β₃ᵢ) p < 0.05。单干预点降级: min(p_beta2, p_beta3) < 0.05。",
+          "pass_threshold": "min(min(p_beta2_i), min(p_beta3_i)) < 0.05 for all declared intervention_points"
+        },
+        {
+          "id": "S5-C3",
+          "name": "诊断检验通过",
+          "weight": 0.15,
+          "description": "自相关(DW)、异方差、正态性至少 2/3 通过",
+          "pass_threshold": "passed_diagnostics >= 2/3"
+        },
+        {
+          "id": "S5-C4",
+          "name": "结果可解释性 (v4.2: 多干预版)",
+          "weight": 0.1,
+          "description": "每个 β₂ᵢ 的方向与对应干预点的政策预期一致 (降价政策→负值, 中选仿制放量→正值等)。若某个干预点的 β₂ᵢ 反常，E4 必须在 final_report §4 中给出可审计的机制性解释。",
+          "pass_threshold": "direction_consistent OR mechanism_documented"
+        },
+        {
+          "id": "S5-C5",
+          "name": "β₁ 干预前趋势一致性 (v4.2 P2 新增)",
+          "weight": 0.1,
+          "description": "v4.2 新增探针: β₁ (干预前趋势) 是口径失配的最敏感指标。若与 golden_master (论文表/算术恒等) 的 β₁ 符号翻转或相对差 >30%, 很可能上游 (S3.5 政策状态机 / S4 分类打标) 有口径偏差, 应首先修复而非继续建模。",
+          "pass_threshold": "sign_match AND abs(relative_diff) < 0.30",
+          "reference": "golden_master_comparison.md §7.1 (阿托未中选评价 β₁: 论文 +65 显著 vs 复刻 -16 不显著)"
+        },
+        {
+          "id": "S5-C6",
+          "name": "Golden Master 三重锚点 (v4.2 P6 新增)",
+          "weight": 0.3,
+          "description": "评估结果必须对三层锚点分别打分, 不可因 tier_1 被封印就降级为'方向一致'阈值。",
+          "pass_threshold": "weighted_score >= 0.7 across all tiers",
+          "golden_master": {
+            "tier_1_paper_values": {
+              "weight": 0.4,
+              "thresholds": {
+                "sign_match": "100% required",
+                "relative_diff_median": "< 30%",
+                "sign_flip_count": "<= 3 of N coefficients"
+              },
+              "activation": "论文可读时启用; 被封印则该 tier 权重转移到 tier_2 + tier_3"
+            },
+            "tier_2_arithmetic_identities": {
+              "weight": 0.3,
+              "identities": [
+                "OLS 线性性: sum(β₂ of sub-classes) ≈ β₂ of combined (阈值 <10% 偏差)",
+                "定价恒等: ddds × weighted_price ≈ amount (阈值 <5% 偏差)",
+                "多干预点叠加: β₂_combined ≈ Σ β₂ᵢ weighted by post-period share"
+              ],
+              "activation": "always on"
+            },
+            "tier_3_domain_facts": {
+              "weight": 0.3,
+              "references": ["knowledge/policy_facts/"],
+              "checks": [
+                "某通用名在 t < first_win_ym 时期 '中选仿制' 类应为空 (或明显稀薄); 反之则说明上游打标错误",
+                "原研在 t >= 政策后 若与同类仿制价差仍 >200%, 说明集采执行力度可疑",
+                "未中选评价仿制在政策后出现大幅上升 需审慎解读 (可能是原研流失承接 OR 打标错误)"
+              ],
+              "activation": "always on; 是 v4.1 最大盲区"
+            }
+          },
+          "reference": "golden_master_comparison.md §7.5 #5 (v4.1 基于错误口径推出的'二阶效应'新发现不成立)"
+        }
+      ]
+    },
+    "S6_VISUALIZATION": {
+      "evaluator_type": "auto",
+      "criteria": [
+        {
+          "id": "S6-C1",
+          "name": "图表可读性",
+          "weight": 0.3,
+          "description": "DPI ≥ 300, 字体可辨识, 图例完整",
+          "pass_threshold": "自动检查: DPI ≥ 300"
+        },
+        {
+          "id": "S6-C2",
+          "name": "反事实线展示",
+          "weight": 0.4,
+          "description": "ITS 图必须包含红色虚线的反事实趋势",
+          "pass_threshold": "counterfactual_line_present == True"
+        },
+        {
+          "id": "S6-C3",
+          "name": "干预时间标记",
+          "weight": 0.3,
+          "description": "垂直虚线标注干预时间点",
+          "pass_threshold": "intervention_marker_present == True"
+        }
+      ]
+    },
+    "S7_REPORT": {
+      "evaluator_type": "user_gate",
+      "criteria": [
+        {
+          "id": "S7-C1",
+          "name": "结构完整性",
+          "weight": 0.2,
+          "description": "包含 摘要/引言/方法/数据/结果/讨论/局限/结论 全部章节",
+          "pass_threshold": "all_sections_present == True"
+        },
+        {
+          "id": "S7-C2",
+          "name": "数据-结论一致性",
+          "weight": 0.3,
+          "description": "结论中的效应方向和显著性与 regression_results.csv 一致",
+          "pass_threshold": "conclusion_matches_data == True"
+        },
+        {
+          "id": "S7-C3",
+          "name": "参考文献规范",
+          "weight": 0.2,
+          "description": "至少引用 3 篇 ITS 方法论文献，APA 7th 格式",
+          "pass_threshold": "its_refs >= 3, apa_format_correct == True"
+        },
+        {
+          "id": "S7-C4",
+          "name": "HAC 稳健性对称披露 (v4.2 P4 新增 — CRITICAL)",
+          "weight": 0.3,
+          "severity": "CRITICAL",
+          "description": "scripts/robustness_symmetry_check.py 产出的 hac_flip_summary.json 中 lost_significance 数组每一项, 都必须在 final_report 中被命中关键词讨论; newly_significant 亦然但非硬约束。v4.1 的报告 §4.1 只讲了有利项 (瑞舒原研 DDDs OLS 0.111→HAC 0.027), 不讲不利项 (瑞舒合并 DDDs OLS 0.024→HAC 0.140), 属选择性披露。",
+          "pass_threshold": "for every item in lost_significance: report contains one of required_keywords_any within ±10 lines",
+          "required_keywords_any": ["HAC下失显", "HAC 下失显", "失去显著性", "稳健性削弱", "lost significance", "异方差稳健性让显著性消失"],
+          "on_fail": "FAIL + 指出未披露的系数 + 引用 ERR-026 要求补写",
+          "reference": "golden_master_comparison.md §7.3 #1 (选择性强调 HAC)"
+        }
+      ]
+    }
+  },
+  "_v4_2_changelog": [
+    "added: script fields for all E5-K1~K5/M1~M5 checks → scripts/e5_checks/",
+    "added: run_all.py orchestrator → 341/341 doctest coverage",
+    "updated: version 4.1 → 4.2"
+  ],
+  "_read_internalization_changelog": [
+    "added (2026-05-14): E5-K7 (R-Ready WARN), E5-K8 (E-Extract CRITICAL), E5-K9 (A-Analyse CRITICAL), E5-K10 (D-Distil CRITICAL) — 四个 READ 验收维度, 覆盖跨 stage 方法学流程合规性",
+    "design_decision: K7 为 WARN, K8-K10 为 CRITICAL — 材料准备瑕疵可补救, 抽取/分析/萃取违规直接污染断言可靠性",
+    "design_decision: 四维度顶层 script=null, 子项委派给已有脚本 (policy_facts_crosscheck.py / robustness_symmetry_check.py / jsonschema), 顶层判定由 E5 主观判断 (避免语义型合规过拟合到形式检查)",
+    "weight_in_e5_addition: K7=0.10 + K8=0.15 + K9=0.15 + K10=0.10 = 0.50 (与既有 K6=0.18 并列, 无归一约束)",
+    "relationship: K7-K10 是 cross-stage 方法学流程合规层 (横向); 既有 K1-K6 是知识增强反模式检查 (横向); S{n}-C{m} 是 stage-level 产物质量检查 (纵向). 三层在 E5 post_review 中同时执行, 不替代",
+    "attribution: READ 不是 IEVBP 原创原则; 来源 Dalglish S L, Khalid H, McMahon S A (2020), Health Policy and Planning, 35(10):1424-1431",
+    "thesis_sync: 05_Drafts/chapters_v4/chapter_5_case_implementation.md §5.1.4 同步回写"
+  ]
+}

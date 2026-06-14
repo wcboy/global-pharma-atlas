@@ -1,0 +1,49 @@
+{
+  "stage_id": "S5_ITS_MODELING",
+  "council_owner": "E4",
+  "description": "间断时间序列建模 — 回归分析 + 诊断检验",
+  "steps": [
+    {
+      "id": "S5.1",
+      "action": "从 PivotEngine.time_series() 获取月度/季度聚合数据",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S5.2",
+      "action": "构建 ITS 变量（T, X_t, T_post）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S5.3",
+      "action": "执行 OLS 回归，获取 β₀/β₁/β₂/β₃ + SE + P-value + 95% CI",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S5.4",
+      "action": "执行诊断检验清单（Durbin-Watson / Breusch-Pagan / Shapiro-Wilk / CUSUM）",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S5.5",
+      "action": "若自相关/异方差显著 → 应用 Newey-West HAC 稳健标准误",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    },
+    {
+      "id": "S5.6",
+      "action": "输出 regression_results.csv + model_diagnostics.md",
+      "verified_by": "E5",
+      "status": "pending",
+      "evidence": null
+    }
+  ]
+}

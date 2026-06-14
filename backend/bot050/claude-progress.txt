@@ -1,0 +1,23 @@
+# Append-only harness log (Canvas WebGL / Sigma)
+
+2026-04-30 — Two-click create relation (BOT050)
+- `PolicyGraphState`: `relationLinkSourceEntityId`, `beginRelationLinkFromSelection`, `clearRelationLinkSource`, `completeRelationLinkToEntity`.
+- CanvasToolbar Link2 button; Canvas.tsx status banner; Sigma `useSigmaGraphInteractions` + RF `PolicyGraphCanvas` node/pane/Esc wiring.
+
+2026-04-30 — Sigma issue anchor dots (BOT050)
+- `buildSigmaIssueAnchorPlacements` + `SigmaIssueAnchorsLayer`: severity dots at entity TL offset (match PolicyNode) and relation midpoint; `graphToViewport` + camera subscriptions; click selects first anchored issue.
+
+2026-04-30 — Sigma GroupOverlay (BOT050)
+- `SigmaGroupOverlayLayer` + `sigmaGroupOverlayViewport.ts`: group frames in DOM above WebGL, boxes recomputed on camera `updated`, `resize`, and `afterRender`.
+- `SigmaPolicyGraphView`: `buildGroupOverlayBounds` from same seed as RF; transient group dwell highlight matches `PolicyGraphCanvas` (`effectiveSelection`).
+
+2026-04-30 — Sigma lazy-load (BOT050)
+- `Canvas.tsx`: `React.lazy` + `Suspense` for `SigmaPolicyGraphView` so default xyflow path does not pull Sigma/WebGL in the initial chunk.
+- `canvas/index.ts`: removed static re-export of `SigmaPolicyGraphView` (use direct module path when embedding).
+
+2026-04-30 — Harness engineering pass (BOT050)
+- Added `.planning/canvas-webgl-harness/` with `features.json`, `sprint-contract.md`, `init.sh` (runs `npm run test -- src/canvas`).
+- Phase 2 viewport: `sigmaCameraFit.ts` (`graphExtent` + padded bbox → `setCustomBBox` + `refresh` + `animatedReset`). Wired in `SigmaPolicyGraphView` after `loadGraph`, deferred one `requestAnimationFrame`.
+- Fixed SigmaContainer settings to valid `Partial<Settings>`: `enableEdgeEvents: true` (replaced invalid `enableEdgeClickEvents` keys).
+- Tests: `sigmaCameraFit.test.ts` (2) + full canvas suite 77 green.
+- Phase 3+ items left `passes: false` in `features.json` with defer notes (scope too large for single session).

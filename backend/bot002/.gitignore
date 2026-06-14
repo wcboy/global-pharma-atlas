@@ -1,0 +1,41 @@
+# ── Python ────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+
+# ── Virtual Environment ──────────────
+.venv/
+
+# ── HuggingFace Cache ────────────────
+.hf_cache/
+
+# ── macOS ─────────────────────────────
+.DS_Store
+
+# ── IDE ───────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Secrets (future) ─────────────────
+.env
+*.env
+
+# ── Excluded from tracking ──
+.agents/
+.learnings
+.swarm/
+
+# ── BOT002 data lake ─────────────────
+data/01_raw/bot001_snapshots/
+data/03_staging/resolved/
+data/03_staging/priced/
+data/03_staging/validated/
+data/04_warehouse/*.duckdb
+data/04_warehouse/archive/
+
+# ── BOT002 build artifacts ───────────
+*.egg-info/
+build/
+dist/

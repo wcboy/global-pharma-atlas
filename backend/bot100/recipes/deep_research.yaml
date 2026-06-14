@@ -1,0 +1,52 @@
+version: 1
+title: "Deep Research Pipeline"
+description: >
+  Full-cycle deep research workflow: system health check → policy scraping →
+  PDF parsing → ITS analysis → results broadcasting. Designed for end-to-end
+  automated policy impact research.
+
+variables:
+  url:
+    required: true
+    description: "Target policy page URL to scrape"
+  csv_path:
+    required: false
+    default: "data/its_input.csv"
+    description: "Path to the ITS time-series CSV input"
+  broadcast_channels:
+    required: false
+    default: "telegram"
+    description: "Comma-separated broadcast channels"
+
+steps:
+  - name: "health_check"
+    action: self_check
+    params: {}
+    on_fail: abort
+    timeout: 30
+
+  - name: "scrape"
+    action: scrape_policy
+    params:
+      url: "{{url}}"
+    depends_on: ["health_check"]
+    on_fail: abort
+    timeout: 300
+
+  - name: "analyze"
+    action: run_its_analysis
+    params:
+      csv_path: "{{csv_path}}"
+    depends_on: ["scrape"]
+    on_fail: continue
+    timeout: 600
+
+  - name: "broadcast"
+    action: broadcast_findings
+    params:
+      channels:
+        - "{{broadcast_channels}}"
+      text: "Deep research pipeline completed"
+    depends_on: ["analyze"]
+    on_fail: continue
+    timeout: 60
