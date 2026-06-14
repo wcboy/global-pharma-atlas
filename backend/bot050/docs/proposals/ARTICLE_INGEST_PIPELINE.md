@@ -15,7 +15,7 @@ tasks.
 
 ## 1. Why this is harder than a single prompt
 
-Today the agent's system prompt (`backend/src/bot050/agents/system_prompt.py`)
+Today the agent's system prompt (`src/bot050/agents/system_prompt.py`)
 includes the "四件套" rule and `add_issue` tool. That gets us **single-pass
 extraction**. It cannot guarantee:
 
@@ -251,7 +251,7 @@ The user asked: should this be a "global skill" or "per-scene independent"?
 **My answer: skill code is global, invocation is scene-scoped.**
 
 - The skill itself is one implementation living in
-  `backend/src/bot050/agents/skills/article_ingest.py` (new file). It's
+  `src/bot050/agents/skills/article_ingest.py` (new file). It's
   importable, version-controlled, shared across scenes.
 - Every invocation takes `scene_id` and `doc_id` as required arguments. All
   drafts are written to `agent_messages` / `entities` / `issues` /

@@ -6,7 +6,7 @@
 | Status | DONE — Phase 0/1/2/3 implemented and tested. Ablation runs deferred until the maintainer adds 2 more reference policies (current: 4/6). |
 | Owner | maintainer |
 | Source repo | https://github.com/yifanfeng97/hyper-extract |
-| Target | `backend/bot050/backend/src/bot050/` |
+| Target | `backend/bot050/src/bot050/` |
 | Branch | `feature/bot050-hyperextract-borrow` |
 | In-progress stash | `wip/agents-refactor` (64 BOT050 files checkpointed pre-Phase-2) |
 | Phase 0 commit | `a935701` fix(bot050): preserve issues across chunks in `_merge_extractions` |
@@ -281,7 +281,7 @@ _SEVERITY_RANK = {Severity.LOW: 0, Severity.MEDIUM: 1, Severity.HIGH: 2, Severit
 
 Brief 草稿（实际派时再细化）：
 ```
-作用域: 只动 backend/bot050/backend/src/bot050/services/{extraction_reducer.py,
+作用域: 只动 backend/bot050/src/bot050/services/{extraction_reducer.py,
         ingestion_service.py} + tests/backend/services/test_extraction_reducer.py
 读已存: services/ingestion_service.py:455-462, llm/schemas.py:24-126,
         persistence/types.py:7-92
@@ -544,5 +544,5 @@ Day 5
 ### Lessons from Phase 3
 
 1. **`fill_orphan_src_dst_stubs` 的 single-pass 偏置**：Phase 3b TDD 抓到 `_extract_with_dual_track` 的 post-processor 在 stage-2 反向破坏 `entities=[]` 不变量 — single-pass 时它是补 stub 的安全网，two-stage 时它是 cross-ref violation 的隐藏器。修：加 `apply_orphan_stubs=True` 参数门控，two-stage 显式传 False。
-2. **派 Codex 时给绝对路径**：Codex sandbox 没本地 git context，spec §6.7 brief 给 `methods/typical/kg_gen.py` 时 Codex 用了 `Hyper-Extract` 大写 + `hyperextract` 包名拼对，但 BOT050 的 `persistence/types.py` 路径需要完整 `backend/bot050/backend/src/bot050/persistence/types.py`，否则 Codex 找不到文件。下次派 Codex 时 prompt 给绝对路径。
+2. **派 Codex 时给绝对路径**：Codex sandbox 没本地 git context，spec §6.7 brief 给 `methods/typical/kg_gen.py` 时 Codex 用了 `Hyper-Extract` 大写 + `hyperextract` 包名拼对，但 BOT050 的 `persistence/types.py` 路径需要完整 `backend/bot050/src/bot050/persistence/types.py`，否则 Codex 找不到文件。下次派 Codex 时 prompt 给绝对路径。
 3. **5 stub provider 的级联更新**：给 `LLMProvider` ABC 加抽象方法时，5 个 test stub provider (StubProvider / _StubProvider / _DocProvider / _HallucinatingProvider / _ConflictProvider) 全部需要补占位实现，否则 ABC instantiation 失败。机械工作但必须做。下次扩 ABC 时 grep `class.*LLMProvider` 优先扫一遍。

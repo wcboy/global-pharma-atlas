@@ -39,10 +39,10 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["backend/src/bot050"]
+packages = ["src/bot050"]
 
 [tool.hatch.build.targets.sdist]
-include = ["backend/src/bot050", "README.md", "pyproject.toml"]
+include = ["src/bot050", "README.md", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
@@ -58,7 +58,7 @@ markers = [
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-src = ["backend/src", "tests"]
+src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "TCH"]
@@ -72,7 +72,7 @@ indent-style = "space"
 [tool.mypy]
 python_version = "3.11"
 strict = true
-mypy_path = "backend/src"
+mypy_path = "src"
 packages = ["bot050"]
 plugins = ["pydantic.mypy"]
 

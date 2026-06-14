@@ -28,7 +28,7 @@ data/samples/*
 !data/samples/*.md
 data/scenes/
 data/uploads/
-backend/src/bot050.egg-info/
+src/bot050.egg-info/
 
 # Brainstorming companion (transient mockups + state)
 .superpowers/

@@ -45,8 +45,8 @@ npm run dev          # → http://localhost:5174
 ```bash
 # Backend
 uv run pytest
-uv run mypy backend/src
-uv run ruff check backend/src
+uv run mypy src
+uv run ruff check src
 
 # Frontend
 cd frontend
@@ -59,7 +59,7 @@ npm run build:lib
 ## Project Layout
 
 ```
-backend/src/bot050/      Python source
+src/bot050/      Python source
   config.py              Settings (env-var driven)
   api/main.py            FastAPI app entry
 frontend/                @bot050/ui — React component package

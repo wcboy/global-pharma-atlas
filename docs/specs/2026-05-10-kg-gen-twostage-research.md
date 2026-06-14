@@ -13,7 +13,7 @@
 - 无法通过 `git clone https://github.com/yifanfeng97/hyper-extract /tmp/hyper-extract-2026` 读取源码：本机 `HTTP_PROXY/HTTPS_PROXY=http://127.0.0.1:7897`，代理端口拒绝连接；直连模式无法解析 `github.com`。
 - 无法通过 `curl -L https://raw.githubusercontent.com/yifanfeng97/hyper-extract/main/methods/typical/kg_gen.py` 读取源码：同一代理失败。
 - 用户给定的 raw 路径少了一层包目录；实际可读源码位于 `https://raw.githubusercontent.com/yifanfeng97/Hyper-Extract/main/hyperextract/methods/typical/kg_gen.py`。以下 KG-Gen 代码判断均基于该 raw 文件。
-- 无法读取用户给定的 `backend/bot050/persistence/types.py`：该路径不存在。实际枚举文件为 `backend/bot050/backend/src/bot050/persistence/types.py`，以下枚举判断基于该文件。
+- 无法读取用户给定的 `backend/bot050/persistence/types.py`：该路径不存在。实际枚举文件为 `backend/bot050/src/bot050/persistence/types.py`，以下枚举判断基于该文件。
 
 ## 1. KG-Gen 两阶段实现细节
 
