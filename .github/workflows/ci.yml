@@ -68,7 +68,7 @@ jobs:
           cache-dependency-path: backend/bot050/uv.lock
       - name: Install (editable + dev extras)
         run: pip install -e ".[dev]"
-      - run: ruff check backend/src tests
+      - run: ruff check src tests
       - name: Run BOT050 tests
         run: pytest tests/ -v --tb=short
 

@@ -63,7 +63,7 @@ Strict ordering — each step must compile/test green before the next starts.
 
 ### Step 1: Backend types layer
 
-- `backend/src/bot050/persistence/types.py` — add `NodeKind` enum
+- `src/bot050/persistence/types.py` — add `NodeKind` enum
 - Re-export from `bot050/persistence/__init__.py` for repo-level imports
 
 ### Step 2: DB migration

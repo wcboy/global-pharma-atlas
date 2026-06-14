@@ -44,19 +44,19 @@ VITE_BOT050_API_TOKEN=long-random-secret
 
 | 清单条目 | 文件 | 判定 |
 |---|---|---|
-| 监听地址默认 `127.0.0.1` | `backend/src/bot050/config.py` | ✅ 已经是默认值 |
+| 监听地址默认 `127.0.0.1` | `src/bot050/config.py` | ✅ 已经是默认值 |
 | 前端预留鉴权头钩子 | `frontend/src/api/client.ts` | ✅ `defaultHeaders` 字段已就绪；本轮接通到 `VITE_BOT050_API_TOKEN` |
-| Agent 客户端与 Key | `backend/src/bot050/api/routes/agent.py`、`agents/glm_client.py` | ✅ Key 走 env (`BOT050_LLM_API_KEY`)，不写日志，不入数据库 |
-| LLM 错误 → HTTP 体 | `backend/src/bot050/api/errors.py`、`llm/errors.py` | ✅ 已有 502/503/504 映射，traceback 不外泄 |
-| 附件下载路径拼接 | `backend/src/bot050/api/routes/attachments.py` | ✅ 仅按 `attachment_id` 走 repo，再用 `attachments_root + storage_path`，无 user-supplied path 组装 |
-| `groups` 动态 `UPDATE` 列名 | `backend/src/bot050/persistence/repositories/groups.py` | ✅ 列名为代码内固定字面量，参数仍走 `?` 占位符 |
-| 其它 repo `execute` | `backend/src/bot050/persistence/repositories/*.py` | ✅ 全部参数化，未发现拼接 SQL |
-| 每请求 cursor | `backend/src/bot050/api/dependencies.py` | ✅ 已是 `conn.cursor()` per request |
-| 应用生命周期建连 | `backend/src/bot050/api/main.py` (`lifespan`) | ✅ 单连接 + 启动时迁移，符合 DuckDB 单文件模式 |
-| 统一错误体与 500 兜底 | `backend/src/bot050/api/main.py`、`api/errors.py` | ✅ 三类 handler 齐全 (`BOT050Error` / `RequestValidationError` / `Exception`) |
-| Request ID 中间件 | `backend/src/bot050/api/middleware.py` | ✅ 纯 ASGI 实现，500-class 也能盖戳 |
+| Agent 客户端与 Key | `src/bot050/api/routes/agent.py`、`agents/glm_client.py` | ✅ Key 走 env (`BOT050_LLM_API_KEY`)，不写日志，不入数据库 |
+| LLM 错误 → HTTP 体 | `src/bot050/api/errors.py`、`llm/errors.py` | ✅ 已有 502/503/504 映射，traceback 不外泄 |
+| 附件下载路径拼接 | `src/bot050/api/routes/attachments.py` | ✅ 仅按 `attachment_id` 走 repo，再用 `attachments_root + storage_path`，无 user-supplied path 组装 |
+| `groups` 动态 `UPDATE` 列名 | `src/bot050/persistence/repositories/groups.py` | ✅ 列名为代码内固定字面量，参数仍走 `?` 占位符 |
+| 其它 repo `execute` | `src/bot050/persistence/repositories/*.py` | ✅ 全部参数化，未发现拼接 SQL |
+| 每请求 cursor | `src/bot050/api/dependencies.py` | ✅ 已是 `conn.cursor()` per request |
+| 应用生命周期建连 | `src/bot050/api/main.py` (`lifespan`) | ✅ 单连接 + 启动时迁移，符合 DuckDB 单文件模式 |
+| 统一错误体与 500 兜底 | `src/bot050/api/main.py`、`api/errors.py` | ✅ 三类 handler 齐全 (`BOT050Error` / `RequestValidationError` / `Exception`) |
+| Request ID 中间件 | `src/bot050/api/middleware.py` | ✅ 纯 ASGI 实现，500-class 也能盖戳 |
 | Markdown 无 raw HTML | `frontend/src/chat/MarkdownRenderer.tsx` | ✅ 未启用 `rehype-raw`、未使用 `dangerouslySetInnerHTML`，依赖 `react-markdown` 默认转义 |
-| `GET /api/config` 暴露面 | `backend/src/bot050/api/routes/config.py` | ✅ 仅返回枚举 + `llm_provider` 字符串名（无 URL/Key） |
+| `GET /api/config` 暴露面 | `src/bot050/api/routes/config.py` | ✅ 仅返回枚举 + `llm_provider` 字符串名（无 URL/Key） |
 
 ---
 

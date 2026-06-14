@@ -347,7 +347,7 @@ CREATE TABLE ingestion_jobs (
 ### 2.3 Shared Base Models
 
 ```python
-# backend/src/bot050/persistence/models.py
+# src/bot050/persistence/models.py
 class ExtensibleBase(BaseModel):
     id: str
     schema_version: int = 1
@@ -417,7 +417,7 @@ WHERE deleted_at IS NULL
 ### 3.1 LLM Output Schemas
 
 ```python
-# backend/src/bot050/llm/schemas.py
+# src/bot050/llm/schemas.py
 class ExtractedEntity(BaseModel):
     label: str
     actor_type: ActorType                 # must be in controlled vocabulary
@@ -592,7 +592,7 @@ async def generate_initial_scene(scene_id, prompt):
 
 ### 3.9 Prompt Centralization
 
-`backend/src/bot050/llm/prompts.py` is the single source. Each prompt has:
+`src/bot050/llm/prompts.py` is the single source. Each prompt has:
 - `system` (role + controlled vocabularies + locale rules: TPA not PBM)
 - `user_template` (Jinja2-style placeholders)
 - `examples` (few-shot demonstrations)
