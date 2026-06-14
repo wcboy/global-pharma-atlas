@@ -1,0 +1,65 @@
+# BOT001 — per-country drug-price scrapers + raw->washed ETL.
+#
+# BOT001 runs as in-place scripts: etl/dispatcher.py is spawned as a
+# subprocess by the bot003 Flask backend, and mcp_server.py runs directly.
+# It is NOT imported as an installed package, so this project declares no
+# packages/modules (packages = [] below). The pyproject exists to pin
+# BOT001's runtime dependencies into its own venv (backend/bot001/.venv,
+# which the bot003 config prefers for the dispatcher subprocess).
+#
+# Cross-module coupling: etl/price_policy_fact_cn_nrdl_purchase.py imports
+# BOT002 via a sys.path insert to ../bot002/src, so BOT001's venv must also
+# satisfy BOT002's runtime deps — see backend/bot002/pyproject.toml.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bot001"
+version = "0.1.0"
+description = "BOT001 — per-country drug-price scrapers and raw->washed CSV ETL"
+requires-python = ">=3.11"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "lamarwang" }]
+
+# Core = the etl/ transform pipeline only (reads already-downloaded raw
+# files, washes with pandas/numpy, writes DuckDB). Audited from source, not
+# migrated verbatim from the stale requirements.txt. duckdb is needed
+# because the CN NRDL ETL runs BOT002 code that opens the DuckDB warehouse.
+dependencies = [
+    "chardet>=5.0",
+    "duckdb>=1.5",
+    "lxml>=5.0",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "PyMuPDF>=1.24",
+]
+
+[project.optional-dependencies]
+# The data-acquisition layer lives entirely under scripts/ (per-country
+# scrapers that fetch raw data over the network / a headless browser); the
+# core etl/ transform pipeline imports none of these. Run the scrapers with
+# `pip install -e ".[scrapers]"`.
+scrapers = [
+    "beautifulsoup4>=4.12",
+    "httpx>=0.27",
+    "pdfplumber>=0.11",
+    "playwright>=1.40",
+    "rebrowser-playwright",
+    "requests>=2.31",
+    "scrapling>=0.4",
+    "selenium>=4.0",
+    "urllib3>=2.0",
+]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools]
+# BOT001 ships as runnable scripts, not an importable package: install deps
+# only, leave the flat etl/ + scripts/ layout to resolve via sys.path as it
+# does today. Explicit empties disable setuptools flat-layout auto-discovery.
+packages = []
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
