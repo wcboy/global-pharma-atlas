@@ -30,6 +30,11 @@ that ties them together in the browser.
 | **bot100** | `backend/bot100/` | Policy-research agent. A chat/tool server with a tool registry, multi-provider LLM routing, and a read-only bridge to the bot050 graph. |
 | **web** | `web/` | React 19 + TypeScript + Vite single-page app. The browser shell that consumes the bot003 API plus the embedded bot050 and bot100 APIs. |
 
+> **Why `bot003` sits at the repo root** (`src/bot003/`) while the others live under `backend/`:
+> bot003 is the umbrella module — it owns the data lake (`data/`) and the full-stack lifecycle
+> (`ops/`), and it is the service the dashboard actually queries. See
+> [Repository layout](docs/architecture.md#repository-layout) for the full directory map.
+
 ### The pipeline at a glance
 
 ```
