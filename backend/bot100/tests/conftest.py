@@ -31,7 +31,7 @@ if BOT100_ROOT not in sys.path:
 @pytest.fixture(autouse=True)
 def _block_real_prospec_escalations(monkeypatch):
     try:
-        from src.harness.resilience.prospec_circuit_breaker import ProSpecCircuitBreaker
+        from bot100.harness.resilience.prospec_circuit_breaker import ProSpecCircuitBreaker
     except ImportError:
         return
     monkeypatch.setattr(

@@ -32,7 +32,7 @@ sys.path.insert(0, str(BOT100_ROOT / "src"))
 # read it at module-import time to anchor the conversation store.
 os.environ.setdefault("BOT100_HOME", str(BOT100_ROOT))
 
-from harness.conversation_store import ConversationStore  # noqa: E402
+from bot100.harness.conversation_store import ConversationStore  # noqa: E402
 
 # ── ConversationStore.truncate_messages ─────────────────────────────────
 
@@ -123,7 +123,7 @@ def test_truncate_then_append_round_trip(store: ConversationStore) -> None:
 @pytest.fixture(scope="module")
 def fastapi_client():
     from fastapi.testclient import TestClient
-    from server import chat_server  # noqa: WPS433
+    from bot100.server import chat_server  # noqa: WPS433
 
     return TestClient(chat_server.app)
 
@@ -158,7 +158,7 @@ def test_rewind_endpoint_no_regen_truncates_and_appends(fastapi_client) -> None:
     create = fastapi_client.post("/api/bot100/conv", json={"title": "rw-trunc"})
     cid = create.json()["conv_id"]
     # Seed by direct store access — avoids requiring a live LLM provider.
-    from server import chat_server  # noqa: WPS433
+    from bot100.server import chat_server  # noqa: WPS433
 
     store = chat_server._get_conv_store()
     store.append_message(cid, {"role": "user", "content": "first"})
@@ -192,7 +192,7 @@ def test_mcp_rewind_tool_listed_and_dispatched(tmp_path: Path) -> None:
     # Build an MCPServer instance pointing at a throwaway BOT100_HOME so we
     # don't touch the real data dir.
     sys.path.insert(0, str(BOT100_ROOT / "src"))
-    from mcp_server import _AGENT_TOOLS, MCPServer  # noqa: WPS433
+    from bot100.mcp_server import _AGENT_TOOLS, MCPServer  # noqa: WPS433
 
     names = [t["name"] for t in _AGENT_TOOLS]
     assert "bot100_rewind_conversation" in names
@@ -224,7 +224,7 @@ def test_mcp_rewind_tool_listed_and_dispatched(tmp_path: Path) -> None:
 
 def test_mcp_rewind_rejects_bad_inputs() -> None:
     sys.path.insert(0, str(BOT100_ROOT / "src"))
-    from mcp_server import MCPServer  # noqa: WPS433
+    from bot100.mcp_server import MCPServer  # noqa: WPS433
 
     with tempfile.TemporaryDirectory() as td:
         Path(td, "data").mkdir()

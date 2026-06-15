@@ -16,8 +16,8 @@ _BOT100_SRC = Path(__file__).resolve().parents[1] / "src"
 if str(_BOT100_SRC) not in sys.path:
     sys.path.insert(0, str(_BOT100_SRC))
 
-from harness.tools.config import ToolConfig  # noqa: E402
-from harness.tools.prospec_lifecycle import ProspecCreateTool, ProspecResumeTool  # noqa: E402
+from bot100.harness.tools.config import ToolConfig  # noqa: E402
+from bot100.harness.tools.prospec_lifecycle import ProspecCreateTool, ProspecResumeTool  # noqa: E402
 
 
 @pytest.fixture
@@ -148,4 +148,3 @@ def test_prospec_resume_returns_next_executable_stage(
         {"file": "analysis.md", "exists": False}
     ]
     assert result.output["log_tail"] == ["line2", "line3"]
-

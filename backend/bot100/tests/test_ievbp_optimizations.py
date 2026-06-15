@@ -74,7 +74,7 @@ class TestDeterministicMidcheckSampling:
 
     def test_midcheck_triggered_on_failure(self, sample_batch_result):
         """Midcheck should always trigger when there are failures."""
-        from src.harness.e2_batch_orchestrator import E2BatchOrchestrator
+        from bot100.harness.e2_batch_orchestrator import E2BatchOrchestrator
 
         orchestrator = E2BatchOrchestrator(bot_root=str(BOT100_ROOT))
 
@@ -84,7 +84,7 @@ class TestDeterministicMidcheckSampling:
 
     def test_midcheck_triggered_on_low_coverage(self, healthy_batch_result):
         """Midcheck should trigger when coverage is below threshold."""
-        from src.harness.e2_batch_orchestrator import E2BatchOrchestrator
+        from bot100.harness.e2_batch_orchestrator import E2BatchOrchestrator
 
         orchestrator = E2BatchOrchestrator(bot_root=str(BOT100_ROOT))
 
@@ -96,7 +96,7 @@ class TestDeterministicMidcheckSampling:
 
     def test_deterministic_sampling_is_reproducible(self, healthy_batch_result):
         """Same batch_id should always produce same sampling decision."""
-        from src.harness.e2_batch_orchestrator import E2BatchOrchestrator
+        from bot100.harness.e2_batch_orchestrator import E2BatchOrchestrator
 
         orchestrator = E2BatchOrchestrator(bot_root=str(BOT100_ROOT))
 
@@ -111,7 +111,7 @@ class TestDeterministicMidcheckSampling:
 
     def test_deterministic_vs_random_difference(self, healthy_batch_result):
         """Deterministic mode should differ from random mode in behavior."""
-        from src.harness.e2_batch_orchestrator import E2BatchOrchestrator
+        from bot100.harness.e2_batch_orchestrator import E2BatchOrchestrator
 
         orchestrator = E2BatchOrchestrator(bot_root=str(BOT100_ROOT))
 
@@ -133,7 +133,7 @@ class TestDeterministicMidcheckSampling:
 
     def test_different_batch_ids_different_sampling(self):
         """Different batch IDs should have independent sampling decisions."""
-        from src.harness.e2_batch_orchestrator import E2BatchOrchestrator
+        from bot100.harness.e2_batch_orchestrator import E2BatchOrchestrator
 
         orchestrator = E2BatchOrchestrator(bot_root=str(BOT100_ROOT))
 
@@ -163,7 +163,7 @@ class TestDeterministicMidcheckSampling:
 
     def test_trigger_midcheck_with_deterministic_param(self, sample_batch_result):
         """trigger_midcheck should support deterministic parameter."""
-        from src.harness.e2_batch_orchestrator import E2BatchOrchestrator
+        from bot100.harness.e2_batch_orchestrator import E2BatchOrchestrator
 
         orchestrator = E2BatchOrchestrator(bot_root=str(BOT100_ROOT))
 
@@ -276,7 +276,7 @@ class OmniNotifier:
 
     def test_circuit_breaker_initialization(self, temp_project_dir):
         """Circuit breaker should initialize correctly."""
-        from src.harness.resilience.prospec_circuit_breaker import ProSpecCircuitBreaker
+        from bot100.harness.resilience.prospec_circuit_breaker import ProSpecCircuitBreaker
 
         breaker = ProSpecCircuitBreaker(
             expert_id="IEVBP",
@@ -288,7 +288,7 @@ class OmniNotifier:
 
     def test_can_proceed_when_healthy(self, temp_project_dir):
         """Can proceed should return True when stage is healthy."""
-        from src.harness.resilience.prospec_circuit_breaker import (
+        from bot100.harness.resilience.prospec_circuit_breaker import (
             ProSpecCircuitBreaker,
         )
 
@@ -301,7 +301,7 @@ class OmniNotifier:
 
     def test_record_failure_transitions_state(self, temp_project_dir):
         """Recording failure should transition state correctly."""
-        from src.harness.resilience.prospec_circuit_breaker import (
+        from bot100.harness.resilience.prospec_circuit_breaker import (
             ProSpecCircuitBreaker,
             ProSpecCircuitState,
         )
@@ -325,7 +325,7 @@ class OmniNotifier:
 
     def test_record_success_resets_state(self, temp_project_dir):
         """Recording success should reset state to healthy."""
-        from src.harness.resilience.prospec_circuit_breaker import (
+        from bot100.harness.resilience.prospec_circuit_breaker import (
             ProSpecCircuitBreaker,
             ProSpecCircuitState,
         )
@@ -347,7 +347,7 @@ class OmniNotifier:
 
     def test_force_block(self, temp_project_dir):
         """Force block should immediately block a stage."""
-        from src.harness.resilience.prospec_circuit_breaker import (
+        from bot100.harness.resilience.prospec_circuit_breaker import (
             ProSpecCircuitBreaker,
             ProSpecCircuitState,
         )
@@ -365,7 +365,7 @@ class OmniNotifier:
 
     def test_reset_blocked_stage(self, temp_project_dir):
         """Reset should unblock a blocked stage."""
-        from src.harness.resilience.prospec_circuit_breaker import (
+        from bot100.harness.resilience.prospec_circuit_breaker import (
             ProSpecCircuitBreaker,
             ProSpecCircuitState,
         )
@@ -386,7 +386,7 @@ class OmniNotifier:
 
     def test_event_logging(self, temp_project_dir):
         """Events should be logged correctly."""
-        from src.harness.resilience.prospec_circuit_breaker import ProSpecCircuitBreaker
+        from bot100.harness.resilience.prospec_circuit_breaker import ProSpecCircuitBreaker
 
         breaker = ProSpecCircuitBreaker(
             expert_id="IEVBP",
@@ -404,7 +404,7 @@ class OmniNotifier:
 
     def test_status_report_generation(self, temp_project_dir):
         """Status report should be generated correctly."""
-        from src.harness.resilience.prospec_circuit_breaker import ProSpecCircuitBreaker
+        from bot100.harness.resilience.prospec_circuit_breaker import ProSpecCircuitBreaker
 
         breaker = ProSpecCircuitBreaker(
             expert_id="IEVBP",
@@ -427,7 +427,7 @@ class TestIntegration:
 
     def test_full_batch_execution_flow(self, sample_batch_result):
         """Test complete batch execution with midcheck."""
-        from src.harness.e2_batch_orchestrator import E2BatchOrchestrator
+        from bot100.harness.e2_batch_orchestrator import E2BatchOrchestrator
 
         orchestrator = E2BatchOrchestrator(bot_root=str(BOT100_ROOT))
 
@@ -502,7 +502,7 @@ class TestBugFixes:
         ProSpec standard uses list format: [{"id": "S1", "status": "pending"}]
         CircuitBreaker should handle both.
         """
-        from src.harness.resilience.prospec_circuit_breaker import (
+        from bot100.harness.resilience.prospec_circuit_breaker import (
             ProSpecCircuitBreaker,
         )
 
@@ -550,7 +550,7 @@ class TestBugFixes:
 
         CircuitBreaker's own output uses dict format.
         """
-        from src.harness.resilience.prospec_circuit_breaker import (
+        from bot100.harness.resilience.prospec_circuit_breaker import (
             ProSpecCircuitBreaker,
             ProSpecCircuitState,
         )
@@ -617,7 +617,7 @@ class TestBugFixes:
         Standard ProSpec values: pending, in_progress, review, done, failed
         CircuitState values: healthy, degraded, blocked_needs_human, recovering
         """
-        from src.harness.resilience.prospec_circuit_breaker import (
+        from bot100.harness.resilience.prospec_circuit_breaker import (
             ProSpecCircuitBreaker,
             ProSpecCircuitState,
         )
@@ -666,7 +666,7 @@ class TestBugFixes:
 
         This ensures consistent behavior between should_trigger_midcheck and trigger_reason.
         """
-        from src.harness.e2_batch_orchestrator import E2BatchOrchestrator
+        from bot100.harness.e2_batch_orchestrator import E2BatchOrchestrator
 
         orchestrator = E2BatchOrchestrator(bot_root=str(BOT100_ROOT))
 

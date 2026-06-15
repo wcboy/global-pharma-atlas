@@ -18,10 +18,10 @@ _BOT100_SRC = Path(__file__).resolve().parents[1] / "src"
 if str(_BOT100_SRC) not in sys.path:
     sys.path.insert(0, str(_BOT100_SRC))
 
-from harness.integration import _register_bot050_read_tools  # noqa: E402
-from harness.models import ToolPermission  # noqa: E402
-from harness.runtime import HarnessRuntime  # noqa: E402
-from harness.tools.bot050_read import (  # noqa: E402
+from bot100.harness.integration import _register_bot050_read_tools  # noqa: E402
+from bot100.harness.models import ToolPermission  # noqa: E402
+from bot100.harness.runtime import HarnessRuntime  # noqa: E402
+from bot100.harness.tools.bot050_read import (  # noqa: E402
     BOT050_READ_TOOL_CLASSES,
     Bot050FindEntitiesTool,
     Bot050GetGraphSnapshotTool,
@@ -32,8 +32,8 @@ from harness.tools.bot050_read import (  # noqa: E402
     Bot050ListRelationsTool,
     Bot050ListScenesTool,
 )
-from harness.tools.config import ToolConfig  # noqa: E402
-from mcp_server import MCPServer  # noqa: E402
+from bot100.harness.tools.config import ToolConfig  # noqa: E402
+from bot100.mcp_server import MCPServer  # noqa: E402
 
 EXPECTED_TOOL_NAMES = {
     "bot050_list_scenes",

@@ -35,7 +35,7 @@ _BOT100_SRC = Path(__file__).resolve().parents[1] / "src"
 if str(_BOT100_SRC) not in sys.path:
     sys.path.insert(0, str(_BOT100_SRC))
 
-from harness.tools.baidu_search import BaiduSearchTool  # noqa: E402
+from bot100.harness.tools.baidu_search import BaiduSearchTool  # noqa: E402
 
 
 def _capture_transport(

@@ -14,9 +14,9 @@ _BOT100_SRC = _BOT100_ROOT / "src"
 if str(_BOT100_SRC) not in sys.path:
     sys.path.insert(0, str(_BOT100_SRC))
 
-from context_router import ContextRouter  # noqa: E402
-from harness.integration import build_runtime  # noqa: E402
-from harness.tool_catalog import load_tool_catalog  # noqa: E402
+from bot100.context_router import ContextRouter  # noqa: E402
+from bot100.harness.integration import build_runtime  # noqa: E402
+from bot100.harness.tool_catalog import load_tool_catalog  # noqa: E402
 
 REQUIRED_CATALOG_FIELDS = {
     "layer",

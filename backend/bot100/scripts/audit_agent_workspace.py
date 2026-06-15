@@ -14,8 +14,8 @@ SRC = BOT100_ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from harness.integration import build_runtime  # noqa: E402
-from harness.tool_catalog import load_tool_catalog  # noqa: E402
+from bot100.harness.integration import build_runtime  # noqa: E402
+from bot100.harness.tool_catalog import load_tool_catalog  # noqa: E402
 
 
 HIGH_RISK_SIDE_EFFECTS = {

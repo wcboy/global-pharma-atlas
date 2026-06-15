@@ -50,7 +50,7 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-where = ["src", "server"]
+where = ["src"]
 
 # ── ruff ────────────────────────────────────────────────────────────────────
 # Same lint set as bot050. We exclude the projects/ subtree on first pass:
@@ -67,7 +67,7 @@ where = ["src", "server"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-src = ["src", "server", "tests"]
+src = ["src", "tests"]
 extend-exclude = [
     "venv",
     "projects",
@@ -103,7 +103,7 @@ indent-style = "space"
 python_version = "3.11"
 strict = false
 mypy_path = "src"
-packages = ["harness", "server", "channels"]
+packages = ["bot100"]
 plugins = []
 exclude = ["projects/", "tasks/", "memory/", "venv/"]
 
@@ -127,7 +127,7 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
-pythonpath = ["src", "."]
+pythonpath = ["src"]
 python_files = ["test_*.py"]
 addopts = "-ra --strict-markers --strict-config"
 markers = [

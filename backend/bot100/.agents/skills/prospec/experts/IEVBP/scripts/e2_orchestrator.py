@@ -614,7 +614,7 @@ class E2Orchestrator:
         Returns:
             True if mid-check passed, False otherwise
         """
-        from src.nanospecter import NanoSpecter
+        from bot100.nanospecter import NanoSpecter
 
         try:
             specter = NanoSpecter(

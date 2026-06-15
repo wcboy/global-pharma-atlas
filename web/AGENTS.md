@@ -18,7 +18,7 @@ The top-right **bell** opens the **Information Release Center** (`topnav.notific
 
 ## Agentic Experts (BOT100 chat)
 
-The web **Agentic Experts** panel talks to `backend/bot100/server/chat_server.py`. The server **injects a fresh runtime clock block** into the **system prompt on every agentic turn** (UTC + server local ISO timestamps) so the model always knows “now” for dated policy and recency questions — do not strip this in the backend unless you replace it with an equivalent contract.
+The web **Agentic Experts** panel talks to `backend/bot100/src/bot100/server/chat_server.py`. The server **injects a fresh runtime clock block** into the **system prompt on every agentic turn** (UTC + server local ISO timestamps) so the model always knows “now” for dated policy and recency questions — do not strip this in the backend unless you replace it with an equivalent contract.
 
 OpenAI-compatible providers require **Chat Completions–shaped** tool follow-ups. The harness maps Anthropic-style `tool_use` / `tool_result` blocks in `harness/llm_provider.py` (`normalize_messages_for_openai_chat_api`); if you add a new chat path, reuse that mapping or tool rounds will fail after the first `web_search`.
 
