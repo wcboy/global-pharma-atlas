@@ -19,7 +19,7 @@ def main() -> None:
     os.environ["BOT100_HOME"] = bot_root
     sys.path.insert(0, os.path.join(bot_root, "src"))
     os.chdir(bot_root)
-    from mcp_server import main as mcp_main
+    from bot100.mcp_server import main as mcp_main
 
     mcp_main(bot_root=bot_root)
 

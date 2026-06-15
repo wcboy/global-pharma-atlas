@@ -17,16 +17,16 @@ _BOT100_SRC = Path(__file__).resolve().parents[1] / "src"
 if str(_BOT100_SRC) not in sys.path:
     sys.path.insert(0, str(_BOT100_SRC))
 
-from harness.tools.config import ToolConfig  # noqa: E402
-from harness.tools.incremental_scraper import (  # noqa: E402
+from bot100.harness.tools.config import ToolConfig  # noqa: E402
+from bot100.harness.tools.incremental_scraper import (  # noqa: E402
     FetchResult,
     apply_response_encoding,
     fetch_html_tiered_with_meta,
     resolve_country_profile,
 )
-from harness.tools.scrape import ScrapeTool  # noqa: E402
-from harness.tools.scrape_policy import ScrapePolicyTool  # noqa: E402
-from harness.tools.scrape_web import ScrapeWebTool  # noqa: E402
+from bot100.harness.tools.scrape import ScrapeTool  # noqa: E402
+from bot100.harness.tools.scrape_policy import ScrapePolicyTool  # noqa: E402
+from bot100.harness.tools.scrape_web import ScrapeWebTool  # noqa: E402
 
 
 @pytest.fixture
@@ -56,11 +56,11 @@ def test_scrape_web_writes_markdown_checkpoint_and_hits_cache(
 ) -> None:
     html = "<html><head><title>测试网页</title></head><body>content</body></html>"
     monkeypatch.setattr(
-        "harness.tools.scrape.fetch_html_tiered_with_meta",
+        "bot100.harness.tools.scrape.fetch_html_tiered_with_meta",
         lambda url: _fetch(html, method="requests"),
     )
     monkeypatch.setattr(
-        "harness.tools.scrape.html_to_markdown",
+        "bot100.harness.tools.scrape.html_to_markdown",
         lambda html, url="", title="": f"# {title}\n" + ("网页正文" * 80),
     )
 
@@ -100,11 +100,11 @@ def test_scrape_policy_saves_unvalidated_html_when_keywords_do_not_match(
 ) -> None:
     html = "<html><head><title>普通新闻</title></head><body>content</body></html>"
     monkeypatch.setattr(
-        "harness.tools.scrape.fetch_html_tiered_with_meta",
+        "bot100.harness.tools.scrape.fetch_html_tiered_with_meta",
         lambda url: _fetch(html, method="curl_cffi"),
     )
     monkeypatch.setattr(
-        "harness.tools.scrape.html_to_markdown",
+        "bot100.harness.tools.scrape.html_to_markdown",
         lambda html, url="", title="": "普通网页正文" * 80,
     )
 
@@ -136,11 +136,11 @@ def test_scrape_policy_writes_markdown_when_policy_keywords_match(
 ) -> None:
     html = "<html><head><title>医保采购通知</title></head><body>content</body></html>"
     monkeypatch.setattr(
-        "harness.tools.scrape.fetch_html_tiered_with_meta",
+        "bot100.harness.tools.scrape.fetch_html_tiered_with_meta",
         lambda url: _fetch(html, method="playwright"),
     )
     monkeypatch.setattr(
-        "harness.tools.scrape.html_to_markdown",
+        "bot100.harness.tools.scrape.html_to_markdown",
         lambda html, url="", title="": "关于医保药品采购政策的通知" * 30,
     )
 
@@ -209,8 +209,8 @@ def test_retry_after_header_triggers_bounded_sleep(monkeypatch: pytest.MonkeyPat
 
     sleep_calls: list[float] = []
     monkeypatch.setitem(sys.modules, "curl_cffi", FakeCurlCffi)
-    monkeypatch.setattr("harness.tools.incremental_scraper.time.sleep", sleep_calls.append)
-    monkeypatch.setattr("harness.tools.incremental_scraper.random.uniform", lambda a, b: 0.0)
+    monkeypatch.setattr("bot100.harness.tools.incremental_scraper.time.sleep", sleep_calls.append)
+    monkeypatch.setattr("bot100.harness.tools.incremental_scraper.random.uniform", lambda a, b: 0.0)
 
     result = fetch_html_tiered_with_meta("https://example.gov.cn/doc", delay_range=(0.0, 0.0))
 
@@ -229,9 +229,9 @@ def test_scrape_auto_resolves_pdf_url_to_policy_without_sniff(
     def fail_fetch(url: str):
         raise AssertionError("auto pdf should not fetch HTML for sniffing")
 
-    monkeypatch.setattr("harness.tools.scrape.fetch_html_tiered_with_meta", fail_fetch)
+    monkeypatch.setattr("bot100.harness.tools.scrape.fetch_html_tiered_with_meta", fail_fetch)
     monkeypatch.setattr(
-        "harness.tools.scrape.download_binary_with_meta",
+        "bot100.harness.tools.scrape.download_binary_with_meta",
         lambda url, output_dir, stem, *, document_type, min_bytes=2048: {
             "ok": True,
             "document_type": document_type,
@@ -267,7 +267,7 @@ def test_scrape_auto_rejects_global_blacklist_before_fetch(
     def fail_fetch(url: str):
         raise AssertionError("blacklisted host should be rejected before fetch")
 
-    monkeypatch.setattr("harness.tools.scrape.fetch_html_tiered_with_meta", fail_fetch)
+    monkeypatch.setattr("bot100.harness.tools.scrape.fetch_html_tiered_with_meta", fail_fetch)
 
     result = ScrapeTool(tool_config).execute({"url": "https://mp.weixin.qq.com/s/example"})
 
@@ -283,11 +283,11 @@ def test_scrape_auto_resolves_gov_host_to_policy(
 ) -> None:
     html = "<html><head><title>医保采购通知</title></head><body>content</body></html>"
     monkeypatch.setattr(
-        "harness.tools.scrape.fetch_html_tiered_with_meta",
+        "bot100.harness.tools.scrape.fetch_html_tiered_with_meta",
         lambda url: _fetch(html, method="requests"),
     )
     monkeypatch.setattr(
-        "harness.tools.scrape.html_to_markdown",
+        "bot100.harness.tools.scrape.html_to_markdown",
         lambda html, url="", title="": "医保药品集中采购政策通知" * 30,
     )
 
@@ -309,11 +309,11 @@ def test_scrape_auto_sniffs_policy_keywords_after_fetch(
 ) -> None:
     html = "<html><head><title>地方动态</title></head><body>content</body></html>"
     monkeypatch.setattr(
-        "harness.tools.scrape.fetch_html_tiered_with_meta",
+        "bot100.harness.tools.scrape.fetch_html_tiered_with_meta",
         lambda url: _fetch(html, method="requests"),
     )
     monkeypatch.setattr(
-        "harness.tools.scrape.html_to_markdown",
+        "bot100.harness.tools.scrape.html_to_markdown",
         lambda html, url="", title="": "医保药品集中采购执行通知" * 30,
     )
 
@@ -334,11 +334,11 @@ def test_scrape_auto_sniffs_web_when_keywords_below_threshold(
 ) -> None:
     html = "<html><head><title>Python</title></head><body>content</body></html>"
     monkeypatch.setattr(
-        "harness.tools.scrape.fetch_html_tiered_with_meta",
+        "bot100.harness.tools.scrape.fetch_html_tiered_with_meta",
         lambda url: _fetch(html, method="requests"),
     )
     monkeypatch.setattr(
-        "harness.tools.scrape.html_to_markdown",
+        "bot100.harness.tools.scrape.html_to_markdown",
         lambda html, url="", title="": "Python release notes and documentation " * 20,
     )
 
@@ -359,11 +359,11 @@ def test_policy_validation_unvalidated_returns_failed_with_artifact(
 ) -> None:
     html = "<html><head><title>普通新闻</title></head><body>content</body></html>"
     monkeypatch.setattr(
-        "harness.tools.scrape.fetch_html_tiered_with_meta",
+        "bot100.harness.tools.scrape.fetch_html_tiered_with_meta",
         lambda url: _fetch(html, method="curl_cffi"),
     )
     monkeypatch.setattr(
-        "harness.tools.scrape.html_to_markdown",
+        "bot100.harness.tools.scrape.html_to_markdown",
         lambda html, url="", title="": "普通网页正文" * 80,
     )
 
@@ -392,11 +392,11 @@ def test_web_validation_saves_partial_success(
 ) -> None:
     html = "<html><head><title>Short</title></head><body>short</body></html>"
     monkeypatch.setattr(
-        "harness.tools.scrape.fetch_html_tiered_with_meta",
+        "bot100.harness.tools.scrape.fetch_html_tiered_with_meta",
         lambda url: _fetch(html, method="requests"),
     )
     monkeypatch.setattr(
-        "harness.tools.scrape.html_to_markdown",
+        "bot100.harness.tools.scrape.html_to_markdown",
         lambda html, url="", title="": "short",
     )
 
@@ -419,11 +419,11 @@ def test_alias_scrape_web_uses_canonical_tool(
 ) -> None:
     html = "<html><head><title>Alias Web</title></head><body>content</body></html>"
     monkeypatch.setattr(
-        "harness.tools.scrape.fetch_html_tiered_with_meta",
+        "bot100.harness.tools.scrape.fetch_html_tiered_with_meta",
         lambda url: _fetch(html, method="requests"),
     )
     monkeypatch.setattr(
-        "harness.tools.scrape.html_to_markdown",
+        "bot100.harness.tools.scrape.html_to_markdown",
         lambda html, url="", title="": "Alias web body " * 30,
     )
 
@@ -445,11 +445,11 @@ def test_alias_scrape_policy_uses_canonical_tool(
 ) -> None:
     html = "<html><head><title>Alias Policy</title></head><body>content</body></html>"
     monkeypatch.setattr(
-        "harness.tools.scrape.fetch_html_tiered_with_meta",
+        "bot100.harness.tools.scrape.fetch_html_tiered_with_meta",
         lambda url: _fetch(html, method="requests"),
     )
     monkeypatch.setattr(
-        "harness.tools.scrape.html_to_markdown",
+        "bot100.harness.tools.scrape.html_to_markdown",
         lambda html, url="", title="": "医保药品集中采购政策通知 " * 30,
     )
 
@@ -471,11 +471,11 @@ def test_scrape_policy_country_tw_fallback_records_metadata(
 ) -> None:
     html = "<html><head><title>TW Stub</title></head><body>content</body></html>"
     monkeypatch.setattr(
-        "harness.tools.scrape.fetch_html_tiered_with_meta",
+        "bot100.harness.tools.scrape.fetch_html_tiered_with_meta",
         lambda url: _fetch(html, method="requests"),
     )
     monkeypatch.setattr(
-        "harness.tools.scrape.html_to_markdown",
+        "bot100.harness.tools.scrape.html_to_markdown",
         lambda html, url="", title="": "医保药品集中采购政策通知 " * 30,
     )
 
@@ -510,7 +510,7 @@ def test_pdf_too_small_fails_and_records_checkpoint(
             "error": "pdf download too small: 120 bytes",
         }
 
-    monkeypatch.setattr("harness.tools.scrape.download_binary_with_meta", fake_download)
+    monkeypatch.setattr("bot100.harness.tools.scrape.download_binary_with_meta", fake_download)
 
     out_dir = tmp_path / "policies"
     result = ScrapeTool(tool_config).execute(

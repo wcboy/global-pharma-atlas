@@ -7,7 +7,7 @@
 | BOT003 Flask | 5001 | `BOT003` | `.venv` (3.14) | `python -m bot003.dashboard.app` |
 | BOT003 Vite | 5173 | `BOT003/web` | — | `npm run dev` |
 | BOT050 FastAPI | 8050 | `BOT003/backend/bot050` | `.venv` (3.11) | `uvicorn bot050.api.main:create_app --factory --host 127.0.0.1 --port 8050` |
-| BOT100 chat server | 8100 | `BOT003/backend/bot100` | `venv` (3.11) | `BOT100_HOME=$PWD PYTHONPATH=$PWD/src uvicorn server.chat_server:app --host 127.0.0.1 --port 8100` |
+| BOT100 chat server | 8100 | `BOT003/backend/bot100` | `venv` (3.11) | `BOT100_HOME=$PWD PYTHONPATH=$PWD/src uvicorn bot100.server.chat_server:app --host 127.0.0.1 --port 8100` |
 
 Pre-flight: `lsof -nP -iTCP:5001,5173,8050,8100 -sTCP:LISTEN` to detect partial-restart leftovers. Health endpoints: `/api/health` (BOT003), `/` (Vite, via `localhost` not `127.0.0.1` because Vite binds IPv6), `/api/health` (BOT050), `/api/bot100/health` (BOT100). Full doc: `README.md` § Quick start.
 

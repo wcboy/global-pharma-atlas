@@ -18,7 +18,7 @@ import pytest
 BOT100_ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(BOT100_ROOT / "src"))
 
-from harness.system_prompt import (  # noqa: E402
+from bot100.harness.system_prompt import (  # noqa: E402
     VERSION,
     BuilderContext,
     PromptLayer,
@@ -251,7 +251,7 @@ def test_dynamic_block_helpers_match_legacy_text() -> None:
     """The three module-level helpers (used as backward-compat thin wrappers
     in chat_server task #5) should preserve key phrases from the original
     _agentic_* functions."""
-    from harness.system_prompt import (
+    from bot100.harness.system_prompt import (
         _baidu_search_block,
         _turn_budget_block,
         _web_search_block,

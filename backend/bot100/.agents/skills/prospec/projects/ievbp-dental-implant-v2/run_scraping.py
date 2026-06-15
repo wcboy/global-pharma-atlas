@@ -16,7 +16,7 @@ project_root = Path(os.environ.get("BOT100_HOME") or Path(__file__).resolve().pa
 sys.path.append(str(project_root / "src"))
 
 try:
-    from src.harness.tools.incremental_scraper import fetch_html_tiered, html_to_markdown
+    from bot100.harness.tools.incremental_scraper import fetch_html_tiered, html_to_markdown
     print("✅ 成功导入 incremental_scraper")
 except ImportError as e:
     print(f"❌ 导入 incremental_scraper 失败: {e}")

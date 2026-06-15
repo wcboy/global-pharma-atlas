@@ -24,7 +24,7 @@ sys.path.insert(0, str(BOT100_ROOT / "src"))
 os.environ.setdefault("BOT100_HOME", str(BOT100_ROOT))
 
 from fastapi.testclient import TestClient  # noqa: E402
-from server import chat_server  # noqa: E402
+from bot100.server import chat_server  # noqa: E402
 
 client = TestClient(chat_server.app)
 
@@ -159,7 +159,7 @@ def test_tokens_count_compact_smaller_than_full() -> None:
 
 def test_ctx_from_request_replace_clears_extra() -> None:
     """system_replace should clear extra_user_system to avoid double-injection."""
-    from server.chat_server import ChatMessage, ChatRequest, _ctx_from_request
+    from bot100.server.chat_server import ChatMessage, ChatRequest, _ctx_from_request
 
     req = ChatRequest(
         messages=[ChatMessage(role="user", content="x")],
@@ -172,7 +172,7 @@ def test_ctx_from_request_replace_clears_extra() -> None:
 
 
 def test_ctx_from_request_copies_expert_route_metadata() -> None:
-    from server.chat_server import ChatMessage, ChatRequest, _ctx_from_request
+    from bot100.server.chat_server import ChatMessage, ChatRequest, _ctx_from_request
 
     req = ChatRequest(messages=[ChatMessage(role="user", content="分析集采政策效果")])
     ctx = _ctx_from_request(

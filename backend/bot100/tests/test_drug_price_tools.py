@@ -13,11 +13,11 @@ _BOT100_SRC = Path(__file__).resolve().parents[1] / "src"
 if str(_BOT100_SRC) not in sys.path:
     sys.path.insert(0, str(_BOT100_SRC))
 
-from harness.integration import _register_drug_price_tools  # noqa: E402
-from harness.models import ToolPermission  # noqa: E402
-from harness.runtime import HarnessRuntime  # noqa: E402
-from harness.tools.config import ToolConfig  # noqa: E402
-from harness.tools.drug_price import (  # noqa: E402
+from bot100.harness.integration import _register_drug_price_tools  # noqa: E402
+from bot100.harness.models import ToolPermission  # noqa: E402
+from bot100.harness.runtime import HarnessRuntime  # noqa: E402
+from bot100.harness.tools.config import ToolConfig  # noqa: E402
+from bot100.harness.tools.drug_price import (  # noqa: E402
     DRUG_PRICE_TOOL_CLASSES,
     DrugPriceExportCrossCountryTool,
     DrugPriceGetChartTool,
@@ -34,7 +34,7 @@ from harness.tools.drug_price import (  # noqa: E402
     DrugPriceRunPricingAdapterTool,
     DrugPriceSearchDrugsTool,
 )
-from mcp_server import MCPServer  # noqa: E402
+from bot100.mcp_server import MCPServer  # noqa: E402
 
 EXPECTED_TOOL_NAMES = {
     "drug_price_search_drugs",

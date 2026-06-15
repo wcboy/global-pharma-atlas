@@ -170,7 +170,7 @@ uvicorn bot050.api.main:create_app --factory --host 127.0.0.1 --port 8050
 # 4. bot100 chat server (research agent) → http://127.0.0.1:8100
 cd backend/bot100 && source venv/bin/activate
 export BOT100_HOME="$PWD" PYTHONPATH="$PWD/src"   # sandbox guard requires both
-uvicorn server.chat_server:app --host 127.0.0.1 --port 8100
+uvicorn bot100.server.chat_server:app --host 127.0.0.1 --port 8100
 ```
 
 ### Health-check the full stack

@@ -55,7 +55,7 @@
       "port": 8100,
       "cwd": "backend/bot100",
       "venv": "venv",
-      "command": "source venv/bin/activate && BOT100_HOME=\"$PWD\" PYTHONPATH=\"$PWD/src\" uvicorn server.chat_server:app --host 127.0.0.1 --port 8100",
+      "command": "source venv/bin/activate && BOT100_HOME=\"$PWD\" PYTHONPATH=\"$PWD/src\" uvicorn bot100.server.chat_server:app --host 127.0.0.1 --port 8100",
       "health": {
         "method": "GET",
         "url": "http://127.0.0.1:8100/api/bot100/health",
