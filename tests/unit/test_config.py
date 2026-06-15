@@ -15,9 +15,8 @@ def test_settings_falls_back_to_relative_db_path(monkeypatch, tmp_path):
     from bot003.config import Settings
 
     s = Settings.from_env()
-    # Post-merge default falls back to BOT003/data/04_warehouse/master_database_v3.duckdb
+    # Default falls back to <repo-root>/data/04_warehouse/master_database_v3.duckdb
     assert s.bot002_db_path.endswith("data/04_warehouse/master_database_v3.duckdb")
-    assert "BOT003" in s.bot002_db_path
 
 
 def test_settings_cors_origins_parses_csv(monkeypatch):

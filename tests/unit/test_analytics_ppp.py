@@ -3,6 +3,19 @@
 import pytest
 
 
+def _ppp_data_loaded() -> bool:
+    """True only when the PPP reference CSV (data/WASHED_DATA/003_PPP.csv) is present."""
+    from bot003.analytics.ppp import PPPAdjuster
+
+    return bool(PPPAdjuster()._factors.get("CHN"))
+
+
+requires_ppp_data = pytest.mark.skipif(
+    not _ppp_data_loaded(),
+    reason="PPP reference CSV (data/WASHED_DATA/003_PPP.csv) not present; ships separately from the repo",
+)
+
+
 def test_ppp_adjuster_imports():
     from bot003.analytics.ppp import PPPAdjuster
 
@@ -10,6 +23,7 @@ def test_ppp_adjuster_imports():
     assert ppp is not None
 
 
+@requires_ppp_data
 def test_ppp_adjust_identity_for_us():
     from bot003.analytics.ppp import PPPAdjuster
 
@@ -20,6 +34,7 @@ def test_ppp_adjust_identity_for_us():
     assert isinstance(result, (int, float))
 
 
+@requires_ppp_data
 def test_ppp_factor_falls_back_for_future_years():
     from bot003.analytics.ppp import PPPAdjuster
 
@@ -39,6 +54,7 @@ def test_ppp_factor_falls_back_for_future_years():
     )
 
 
+@requires_ppp_data
 def test_ppp_factor_maps_us_nadac_to_usa():
     from bot003.analytics.ppp import PPPAdjuster
 
