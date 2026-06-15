@@ -41,9 +41,9 @@
   </Settings>
   <Actions Context="Author">
     <Exec>
-      <Command>C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\BfArM_Festbetraege_AutoUpdate\run_daily_update.bat</Command>
+      <Command>C:\Users\user\OneDrive\Projects\AutoUpdate\BfArM_Festbetraege_AutoUpdate\run_daily_update.bat</Command>
       <Arguments>scheduled</Arguments>
-      <WorkingDirectory>C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\BfArM_Festbetraege_AutoUpdate</WorkingDirectory>
+      <WorkingDirectory>C:\Users\user\OneDrive\Projects\AutoUpdate\BfArM_Festbetraege_AutoUpdate</WorkingDirectory>
     </Exec>
   </Actions>
 </Task>

@@ -2,10 +2,10 @@
 
 ## 📦 项目信息
 
-**项目名称**: NHS Drug Tariff Part VIIIA 自动数据爬虫  
-**版本**: v1.0.0  
-**创建日期**: 2026-02-09  
-**作者**: 毕业设计项目  
+**项目名称**: NHS Drug Tariff Part VIIIA 自动数据爬虫
+**版本**: v1.0.0
+**创建日期**: 2026-02-09
+**作者**: Global Pharma Atlas
 **用途**: 自动抓取NHS药品价格数据，用于学术研究
 
 ## 🎯 项目目标
@@ -83,7 +83,7 @@ NHS_DrugTariff_Scraper/
 └── __init__.py            # 包初始化
 ```
 
-**总代码量**: 约1500+行  
+**总代码量**: 约1500+行
 **文档量**: 约850+行
 
 ## 🔄 工作流程
@@ -117,7 +117,7 @@ scraper.py
     ↓ (处理)
 CSV文件
     ↓ (存储)
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\
+C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\UK\
 ```
 
 ## 📈 性能指标
@@ -179,7 +179,7 @@ C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\
 
 1. **学术研究**: 药品价格趋势分析
 2. **数据分析**: 市场价格比较
-3. **毕业设计**: 数据采集案例
+3. **研究项目**: 数据采集案例
 4. **价格监控**: 药品价格变化追踪
 
 ## 🚀 快速部署（3步）
@@ -204,7 +204,7 @@ NHS_DrugTariff_Scraper/logs/scraper_YYYYMMDD_HHMMSS.log
 
 ### 输出位置
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\002_UK_Raw_YYYYMMDD.csv
+C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\UK\002_UK_Raw_YYYYMMDD.csv
 ```
 
 ### 任务管理
@@ -255,7 +255,7 @@ C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\002_
 
 ## 📄 许可说明
 
-本项目仅用于学术研究和毕业设计，请遵守：
+本项目仅用于学术研究，请遵守：
 - NHS网站使用条款
 - 数据使用规范
 - 学术诚信原则
@@ -275,6 +275,6 @@ C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\002_
 
 ---
 
-**项目状态**: ✅ 已完成，可投入使用  
-**最后更新**: 2026-02-09  
+**项目状态**: ✅ 已完成，可投入使用
+**最后更新**: 2026-02-09
 **版本**: v1.0.0

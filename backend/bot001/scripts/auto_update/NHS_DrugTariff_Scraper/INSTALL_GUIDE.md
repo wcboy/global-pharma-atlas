@@ -12,7 +12,7 @@
 
 ```
 请帮我运行爬虫脚本：
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_Scraper\scraper.py
+C:\Users\user\OneDrive\Projects\AutoUpdate\NHS_DrugTariff_Scraper\scraper.py
 ```
 
 ### 方法2: 安装系统Python
@@ -29,7 +29,7 @@ C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_
 
 3. **运行爬虫**
    ```bash
-   cd "C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_Scraper"
+   cd "C:\Users\user\OneDrive\Projects\AutoUpdate\NHS_DrugTariff_Scraper"
    python scraper.py
    ```
 
@@ -84,7 +84,7 @@ CSV_FILENAME_TEMPLATE = "002_UK_Raw_{date}.csv"
 ## 📂 输出位置
 
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\
+C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\UK\
 ```
 
 每次运行都会在此目录生成新的CSV文件，文件名包含运行日期。
@@ -118,19 +118,19 @@ print(f"今天的文件名: {filename}")
 1. **测试配置**
    ```
    请运行配置测试：
-   python C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_Scraper\test_config.py
+   python C:\Users\user\OneDrive\Projects\AutoUpdate\NHS_DrugTariff_Scraper\test_config.py
    ```
 
 2. **运行爬虫**
    ```
    请运行爬虫脚本：
-   python C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_Scraper\scraper.py
+   python C:\Users\user\OneDrive\Projects\AutoUpdate\NHS_DrugTariff_Scraper\scraper.py
    ```
 
 3. **配置定时任务**
    ```
    请以管理员权限运行：
-   python C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_Scraper\setup_scheduler.py
+   python C:\Users\user\OneDrive\Projects\AutoUpdate\NHS_DrugTariff_Scraper\setup_scheduler.py
    ```
 
 ## 📊 数据字段
@@ -174,6 +174,6 @@ CSV文件包含以下7个字段：
 
 ---
 
-**版本**: v1.0.1  
-**最后更新**: 2026-02-09  
+**版本**: v1.0.1
+**最后更新**: 2026-02-09
 **状态**: ✅ 功能完整，可正常使用

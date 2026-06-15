@@ -40,7 +40,7 @@ if exist pdf_links.json (
 echo.
 
 echo [4/4] Checking download directory...
-set "DOWNLOAD_DIR=C:\Users\28372\OneDrive - TianMiao\_Graduation Design\???\RAW_DATA\DE"
+set "DOWNLOAD_DIR=C:\Users\user\OneDrive\Projects\???\RAW_DATA\DE"
 if exist "%DOWNLOAD_DIR%" (
     echo OK Download directory exists
 ) else (

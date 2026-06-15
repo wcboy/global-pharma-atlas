@@ -2,7 +2,7 @@
   "task_name": "BfArM_Festbetraege_AutoUpdate",
   "description": "自动监控并下载德国 BfArM Festbeträge PDF 文件",
   "source_url": "https://www.bfarm.de/DE/Arzneimittel/Arzneimittelinformationen/Festbetraege-und-Zuzahlungen/Festbetraege/Archiv/_node.html",
-  "download_directory": "C:\\Users\\28372\\OneDrive - TianMiao\\_Graduation Design\\数据集\\RAW_DATA\\DE",
+  "download_directory": "C:\\Users\\user\\OneDrive\\Projects\\数据集\\RAW_DATA\\DE",
   "check_interval_hours": 24,
   "last_check_time": "2026-05-18T01:58:19.881669",
   "downloaded_files": [

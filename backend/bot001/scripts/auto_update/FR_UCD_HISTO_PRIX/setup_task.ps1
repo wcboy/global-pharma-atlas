@@ -2,7 +2,7 @@
 # 支持错过时间后补运行
 
 $TaskName = "AutoUpdate_FR_UCD_HISTO_PRIX"
-$ScriptPath = "C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\FR_UCD_HISTO_PRIX\run_check.bat"
+$ScriptPath = "C:\Users\user\OneDrive\Projects\AutoUpdate\FR_UCD_HISTO_PRIX\run_check.bat"
 $Description = "FR_UCD_HISTO_PRIX - 每日检查并下载法国医保 UCD_HISTO_PRIX DBF 文件更新。如果错过执行时间，开机后会自动补运行。"
 
 Write-Host "=" * 80

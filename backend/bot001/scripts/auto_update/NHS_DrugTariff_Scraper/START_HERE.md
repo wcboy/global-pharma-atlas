@@ -25,14 +25,14 @@ pip install selenium
 
 #### 运行爬虫
 ```bash
-cd "C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_Scraper"
+cd "C:\Users\user\OneDrive\Projects\AutoUpdate\NHS_DrugTariff_Scraper"
 python scraper.py
 ```
 
 #### 配置定时任务
 ```bash
 # 以管理员身份运行PowerShell
-cd "C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_Scraper"
+cd "C:\Users\user\OneDrive\Projects\AutoUpdate\NHS_DrugTariff_Scraper"
 python setup_scheduler.py
 ```
 
@@ -60,7 +60,7 @@ filename = f"002_UK_Raw_{date_str}.csv"       # 生成文件名
 ## 📂 文件输出位置
 
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\
+C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\UK\
 ```
 
 每次运行都会在此目录生成新的CSV文件。
@@ -127,5 +127,5 @@ python test_config.py
 
 ---
 
-**最后更新**: 2026-02-09  
+**最后更新**: 2026-02-09
 **版本**: v1.0.1

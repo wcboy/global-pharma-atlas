@@ -2,12 +2,12 @@
 
 ## 📋 任务概述
 
-**任务名称**: FR_UCD_HISTO_PRIX  
-**功能**: 每日自动检查并下载法国医保网站的 UCD_HISTO_PRIX DBF 文件更新  
-**目标网站**: http://www.codage.ext.cnamts.fr/codif/bdm_it/index_tele_ucd.php?p_site=AMELI  
-**监控文件**: UCD_HISTO_PRIX (ucd_histo_prix_*.dbf)  
-**文件说明**: 包含所有 UCD 代码药品的价格历史记录  
-**执行时间**: 每天早上 9:00  
+**任务名称**: FR_UCD_HISTO_PRIX
+**功能**: 每日自动检查并下载法国医保网站的 UCD_HISTO_PRIX DBF 文件更新
+**目标网站**: http://www.codage.ext.cnamts.fr/codif/bdm_it/index_tele_ucd.php?p_site=AMELI
+**监控文件**: UCD_HISTO_PRIX (ucd_histo_prix_*.dbf)
+**文件说明**: 包含所有 UCD 代码药品的价格历史记录
+**执行时间**: 每天早上 9:00
 **创建日期**: 2026-02-04
 
 ---
@@ -15,7 +15,7 @@
 ## 📁 文件结构
 
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\FR_UCD_HISTO_PRIX\
+C:\Users\user\OneDrive\Projects\AutoUpdate\FR_UCD_HISTO_PRIX\
 │
 ├── check_update.py          # 主检查脚本
 ├── run_check.bat            # 启动批处理
@@ -28,7 +28,7 @@ C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\FR_UCD_HISTO_PR
 
 **数据文件保存位置**:
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\FR\www.codage.ext.cnamts.fr codif bdm_it index_tele_ucd.phpp_site=AMELI\
+C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\FR\www.codage.ext.cnamts.fr codif bdm_it index_tele_ucd.phpp_site=AMELI\
 └── ucd_histo_prix_*.dbf     # 下载的 DBF 文件
 ```
 
@@ -96,12 +96,12 @@ schtasks /Run /TN "AutoUpdate_FR_UCD_HISTO_PRIX"
 
 **日志文件位置**:
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\FR_UCD_HISTO_PRIX\update_check.log
+C:\Users\user\OneDrive\Projects\AutoUpdate\FR_UCD_HISTO_PRIX\update_check.log
 ```
 
 **查看最新日志**:
 ```powershell
-Get-Content "C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\FR_UCD_HISTO_PRIX\update_check.log" -Tail 50
+Get-Content "C:\Users\user\OneDrive\Projects\AutoUpdate\FR_UCD_HISTO_PRIX\update_check.log" -Tail 50
 ```
 
 **日志示例**:
@@ -206,7 +206,7 @@ schtasks /Change /TN "AutoUpdate_FR_UCD_HISTO_PRIX" /ST 14:00
 
 **解决方案**:
 ```powershell
-C:\Users\28372\AppData\Local\Microsoft\WindowsApps\python.exe -m pip install requests beautifulsoup4
+C:\Users\user\AppData\Local\Microsoft\WindowsApps\python.exe -m pip install requests beautifulsoup4
 ```
 
 ---
@@ -350,11 +350,11 @@ DOWNLOAD_TIMEOUT = 120  # 改为更长的超时时间（秒），如 300
 
 如有问题或建议，请查看日志文件或联系管理员。
 
-**日志文件**: `C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\FR_UCD_HISTO_PRIX\update_check.log`
+**日志文件**: `C:\Users\user\OneDrive\Projects\AutoUpdate\FR_UCD_HISTO_PRIX\update_check.log`
 
 ---
 
-**创建日期**: 2026-02-04  
-**最后更新**: 2026-02-04  
-**维护者**: 用户 28372  
+**创建日期**: 2026-02-04
+**最后更新**: 2026-02-04
+**维护者**: maintainer
 **任务名称**: AutoUpdate_FR_UCD_HISTO_PRIX

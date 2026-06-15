@@ -28,7 +28,7 @@ NHS_DrugTariff_Scraper/
         └── scraper_YYYYMMDD_HHMMSS.log
 
 输出目录（外部）:
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\
+C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\UK\
 └── 002_UK_Raw_YYYYMMDD.csv    # 每日输出的CSV文件
 ```
 
@@ -82,14 +82,14 @@ C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\
   - CSV配置测试
   - 浏览器配置检查
   - 日志配置验证
-- **使用场景**: 
+- **使用场景**:
   - 首次安装后验证
   - 修改配置后测试
   - 故障排查
 
 #### run_scraper.bat
 - **功能**: Windows批处理脚本，一键运行爬虫
-- **特点**: 
+- **特点**:
   - 自动切换到脚本目录
   - 设置UTF-8编码
   - 显示执行进度

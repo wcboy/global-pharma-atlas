@@ -8,12 +8,12 @@
 
 ## 项目位置
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_Scraper\
+C:\Users\user\OneDrive\Projects\AutoUpdate\NHS_DrugTariff_Scraper\
 ```
 
 ## 数据输出位置
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\
+C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\UK\
 ```
 
 ---
@@ -144,7 +144,7 @@ pip install -r requirements.txt
 #### 步骤3: 配置定时任务
 以管理员身份运行PowerShell：
 ```bash
-cd "C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_Scraper"
+cd "C:\Users\user\OneDrive\Projects\AutoUpdate\NHS_DrugTariff_Scraper"
 python setup_scheduler.py
 ```
 
@@ -162,7 +162,7 @@ python test_config.py
 
 #### 路径配置
 ```python
-OUTPUT_DIR = Path(r"C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK")
+OUTPUT_DIR = Path(r"C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\UK")
 ```
 
 #### 定时配置
@@ -255,28 +255,28 @@ schtasks /Change /TN NHS_DrugTariff_Daily_Scraper /ST 03:00
 ### 常见问题
 
 #### 1. ChromeDriver错误
-**症状**: 提示找不到ChromeDriver或版本不匹配  
-**解决**: 
+**症状**: 提示找不到ChromeDriver或版本不匹配
+**解决**:
 - 确保Chrome浏览器已安装
 - 更新Selenium: `pip install --upgrade selenium`
 - Selenium会自动下载匹配的驱动
 
 #### 2. 页面加载超时
-**症状**: 日志显示TimeoutException  
+**症状**: 日志显示TimeoutException
 **解决**:
 - 检查网络连接
 - 增加等待时间（编辑config.py）
 - 设置HEADLESS_MODE=False观察
 
 #### 3. 数据不完整
-**症状**: 记录数少于预期  
+**症状**: 记录数少于预期
 **解决**:
 - 查看日志确定哪些字母失败
 - 增加SCROLL_PAUSE_TIME
 - 检查网站结构是否变化
 
 #### 4. 定时任务未执行
-**症状**: 没有生成新的CSV文件  
+**症状**: 没有生成新的CSV文件
 **解决**:
 - 检查任务计划程序中任务状态
 - 确认以管理员权限创建任务
@@ -318,7 +318,7 @@ schtasks /Change /TN NHS_DrugTariff_Daily_Scraper /ST 03:00
 - ✅ 仅用于学术研究
 
 ### 使用限制
-- ⚠️ 仅用于学术研究和毕业设计
+- ⚠️ 仅用于学术研究
 - ⚠️ 遵守NHS网站使用条款
 - ⚠️ 不得用于商业用途
 - ⚠️ 尊重数据版权
@@ -375,9 +375,9 @@ schtasks /Change /TN NHS_DrugTariff_Daily_Scraper /ST 03:00
 4. 查看检查清单（CHECKLIST.md）
 
 ### 联系方式
-- **项目位置**: C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_Scraper\
+- **项目位置**: C:\Users\user\OneDrive\Projects\AutoUpdate\NHS_DrugTariff_Scraper\
 - **日志位置**: logs/
-- **数据位置**: C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\
+- **数据位置**: C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\UK\
 
 ---
 
@@ -413,9 +413,9 @@ schtasks /Change /TN NHS_DrugTariff_Daily_Scraper /ST 03:00
 
 ## 🎉 项目状态
 
-**状态**: ✅ 已完成，可投入使用  
-**版本**: v1.0.0  
-**交付日期**: 2026-02-09  
+**状态**: ✅ 已完成，可投入使用
+**版本**: v1.0.0
+**交付日期**: 2026-02-09
 **质量等级**: 生产就绪
 
 ---
@@ -434,6 +434,6 @@ schtasks /Change /TN NHS_DrugTariff_Daily_Scraper /ST 03:00
 
 ---
 
-*本文档由NHS Drug Tariff爬虫项目自动生成*  
-*最后更新: 2026-02-09*  
+*本文档由NHS Drug Tariff爬虫项目自动生成*
+*最后更新: 2026-02-09*
 *版本: v1.0.0*

@@ -14,7 +14,7 @@ pip install -r requirements.txt
 ### 步骤3: 配置自动任务
 右键以**管理员身份**运行PowerShell，然后执行：
 ```bash
-cd "C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_Scraper"
+cd "C:\Users\user\OneDrive\Projects\AutoUpdate\NHS_DrugTariff_Scraper"
 python setup_scheduler.py
 ```
 
@@ -54,7 +54,7 @@ HEADLESS_MODE = False  # 改为False可看到浏览器
 
 ### 文件位置
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\
+C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\UK\
 ```
 
 ### 文件命名
@@ -102,7 +102,7 @@ schtasks /Change /TN NHS_DrugTariff_Daily_Scraper /ST 03:00
 **A**: 检查 `logs/` 目录下的日志文件，查看哪个字母失败
 
 ### Q: 计划任务不执行
-**A**: 
+**A**:
 1. 检查任务计划程序中的任务状态
 2. 确认以管理员权限创建任务
 3. 查看任务历史记录

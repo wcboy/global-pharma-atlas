@@ -2,7 +2,7 @@
 # 支持错过时间后补运行
 
 $TaskName = "AutoUpdate_AU_PBS_XML"
-$ScriptPath = "C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\AU_PBS_XML\run_check.bat"
+$ScriptPath = "C:\Users\user\OneDrive\Projects\AutoUpdate\AU_PBS_XML\run_check.bat"
 $Description = "AU_PBS_XML - 每日检查并下载澳大利亚 PBS XML V3 文件更新。如果错过执行时间，开机后会自动补运行。"
 
 Write-Host "=" * 80

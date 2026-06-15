@@ -1,15 +1,16 @@
 """
 启动脚本 - 使用系统Python运行爬虫
 """
+
 import subprocess
 import sys
 from pathlib import Path
 
 # 尝试找到系统Python
 system_pythons = [
-    r"C:\Users\28372\AppData\Local\Programs\Python\Python313\python.exe",
-    r"C:\Users\28372\AppData\Local\Programs\Python\Python312\python.exe",
-    r"C:\Users\28372\AppData\Local\Programs\Python\Python311\python.exe",
+    r"C:\Users\user\AppData\Local\Programs\Python\Python313\python.exe",
+    r"C:\Users\user\AppData\Local\Programs\Python\Python312\python.exe",
+    r"C:\Users\user\AppData\Local\Programs\Python\Python311\python.exe",
     r"C:\Python313\python.exe",
     r"C:\Python312\python.exe",
     r"C:\Python311\python.exe",
@@ -27,10 +28,10 @@ if not python_exe:
     try:
         result = subprocess.run(["where", "python"], capture_output=True, text=True)
         if result.returncode == 0:
-            pythons = result.stdout.strip().split('\n')
+            pythons = result.stdout.strip().split("\n")
             # 过滤掉StepFun的Python
             for py in pythons:
-                if 'StepFun' not in py and 'WindowsApps' not in py:
+                if "StepFun" not in py and "WindowsApps" not in py:
                     python_exe = py.strip()
                     break
     except:
@@ -54,7 +55,7 @@ print("检查selenium...")
 result = subprocess.run(
     [python_exe, "-c", "import selenium; print(selenium.__version__)"],
     capture_output=True,
-    text=True
+    text=True,
 )
 
 if result.returncode != 0:
@@ -72,10 +73,7 @@ print()
 script_dir = Path(__file__).parent
 scraper_path = script_dir / "scraper.py"
 
-result = subprocess.run(
-    [python_exe, str(scraper_path)],
-    cwd=str(script_dir)
-)
+result = subprocess.run([python_exe, str(scraper_path)], cwd=str(script_dir))
 
 print()
 print("=" * 60)

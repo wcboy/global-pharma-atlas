@@ -69,7 +69,7 @@ python setup_scheduler.py
 
 CSV文件保存路径：
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\
+C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\UK\
 ```
 
 文件命名规则：
@@ -185,7 +185,7 @@ self.driver.implicitly_wait(20)  # 增加到20秒
 **解决方案**: 检查日志文件，查看哪些字母抓取失败，手动重新运行
 
 ### 问题4: 计划任务未执行
-**解决方案**: 
+**解决方案**:
 1. 检查任务计划程序中任务状态
 2. 确认Python路径正确
 3. 查看任务历史记录
@@ -209,4 +209,4 @@ self.driver.implicitly_wait(20)  # 增加到20秒
 
 ## 📄 许可证
 
-本项目仅用于学术研究和毕业设计，请遵守NHS网站使用条款。
+本项目仅用于学术研究，请遵守NHS网站使用条款。

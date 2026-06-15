@@ -3,7 +3,7 @@
 ## System Status: Ready to Use ✅
 
 All files have been created successfully in:
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\BfArM_Festbetraege_AutoUpdate\
+C:\Users\user\OneDrive\Projects\AutoUpdate\BfArM_Festbetraege_AutoUpdate\
 
 ---
 
@@ -32,7 +32,7 @@ Double-click: `download_all_files.bat`
 
 This will:
 - Download 51 PDF files (2024-2026)
-- Save to: C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\DE\
+- Save to: C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\DE\
 - Takes about 10-20 minutes
 
 **Files will be organized as:**
@@ -92,7 +92,7 @@ This file contains:
 ## Troubleshooting
 
 ### Problem: Download fails
-**Solution:** 
+**Solution:**
 1. Make sure LetsVPN is connected
 2. Check internet connection
 3. View `update_log.txt` for error details
@@ -127,6 +127,6 @@ For detailed documentation, see:
 
 ---
 
-**Created:** 2026-02-05  
-**Version:** 1.0.0  
+**Created:** 2026-02-05
+**Version:** 1.0.0
 **Status:** Production Ready ✅

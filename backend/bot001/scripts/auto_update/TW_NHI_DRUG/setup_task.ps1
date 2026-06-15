@@ -2,7 +2,7 @@
 # 支持错过时间后补运行
 
 $TaskName = "AutoUpdate_TW_NHI_DRUG"
-$ScriptPath = "C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\TW_NHI_DRUG\run_check.bat"
+$ScriptPath = "C:\Users\user\OneDrive\Projects\AutoUpdate\TW_NHI_DRUG\run_check.bat"
 $Description = "TW_NHI_DRUG - 每日检查并下载台湾健保药品数据文件更新。如果错过执行时间，开机后会自动补运行。"
 
 Write-Host "=" * 80

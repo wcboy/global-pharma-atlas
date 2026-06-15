@@ -2,13 +2,13 @@
 
 ## 📋 任务概述
 
-**任务名称**: AU_PBS_XML  
-**功能**: 每日自动检查并下载澳大利亚 PBS (Pharmaceutical Benefits Scheme) XML V3 文件更新  
-**目标网站**: https://www.pbs.gov.au/info/publication/schedule/archive  
-**监控文件**: PBS XML V3 file (YYYY-MM-DD-xml-V3.zip)  
-**文件说明**: 澳大利亚药品福利计划完整数据（XML 格式）  
-**执行时间**: 每天早上 9:00  
-**自动解压**: 是  
+**任务名称**: AU_PBS_XML
+**功能**: 每日自动检查并下载澳大利亚 PBS (Pharmaceutical Benefits Scheme) XML V3 文件更新
+**目标网站**: https://www.pbs.gov.au/info/publication/schedule/archive
+**监控文件**: PBS XML V3 file (YYYY-MM-DD-xml-V3.zip)
+**文件说明**: 澳大利亚药品福利计划完整数据（XML 格式）
+**执行时间**: 每天早上 9:00
+**自动解压**: 是
 **创建日期**: 2026-02-04
 
 ---
@@ -16,7 +16,7 @@
 ## 📁 文件结构
 
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\AU_PBS_XML\
+C:\Users\user\OneDrive\Projects\AutoUpdate\AU_PBS_XML\
 │
 ├── check_update.py          # 主检查脚本
 ├── run_check.bat            # 启动批处理
@@ -29,7 +29,7 @@ C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\AU_PBS_XML\
 
 **数据文件保存位置**:
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\AU\
+C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\AU\
 ├── 2026-01-01-xml-V3.zip    # 下载的 ZIP 文件
 ├── 2026-01-01\              # 解压后的文件夹
 │   └── *.xml                # XML 数据文件
@@ -107,12 +107,12 @@ schtasks /Run /TN "AutoUpdate_AU_PBS_XML"
 
 **日志文件位置**:
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\AU_PBS_XML\update_check.log
+C:\Users\user\OneDrive\Projects\AutoUpdate\AU_PBS_XML\update_check.log
 ```
 
 **查看最新日志**:
 ```powershell
-Get-Content "C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\AU_PBS_XML\update_check.log" -Tail 50
+Get-Content "C:\Users\user\OneDrive\Projects\AutoUpdate\AU_PBS_XML\update_check.log" -Tail 50
 ```
 
 **日志示例**:
@@ -145,7 +145,7 @@ URL: https://www.pbs.gov.au/publication/schedule/../../downloads/2026/01/2026-01
 下载进度: 100%
 ✓ 下载完成: 2026-01-01-xml-V3.zip (8.12 MB)
 开始解压文件...
-目标目录: C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\AU\2026-01-01
+目标目录: C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\AU\2026-01-01
 压缩包包含 15 个文件
 ✓ 解压完成: 15 个文件已提取
   - schedule.xml
@@ -250,7 +250,7 @@ schtasks /Change /TN "AutoUpdate_AU_PBS_XML" /ST 14:00
 
 **解决方案**:
 ```powershell
-C:\Users\28372\AppData\Local\Microsoft\WindowsApps\python.exe -m pip install requests beautifulsoup4
+C:\Users\user\AppData\Local\Microsoft\WindowsApps\python.exe -m pip install requests beautifulsoup4
 ```
 
 ---
@@ -425,11 +425,11 @@ PBS XML 文件包含：
 
 如有问题或建议，请查看日志文件或联系管理员。
 
-**日志文件**: `C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\AU_PBS_XML\update_check.log`
+**日志文件**: `C:\Users\user\OneDrive\Projects\AutoUpdate\AU_PBS_XML\update_check.log`
 
 ---
 
-**创建日期**: 2026-02-04  
-**最后更新**: 2026-02-04  
-**维护者**: 用户 28372  
+**创建日期**: 2026-02-04
+**最后更新**: 2026-02-04
+**维护者**: maintainer
 **任务名称**: AutoUpdate_AU_PBS_XML

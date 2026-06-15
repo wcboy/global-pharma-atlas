@@ -28,15 +28,15 @@
 
 ### 步骤4: 配置定时任务
 - [ ] 右键PowerShell，选择"以管理员身份运行"
-- [ ] 执行: `cd "C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_Scraper"`
+- [ ] 执行: `cd "C:\Users\user\OneDrive\Projects\AutoUpdate\NHS_DrugTariff_Scraper"`
 - [ ] 执行: `python setup_scheduler.py`
 - [ ] 确认任务创建成功
 
 ## 🔍 验证检查
 
 ### 文件检查
-- [ ] 项目目录存在: `C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_Scraper`
-- [ ] 输出目录存在: `C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK`
+- [ ] 项目目录存在: `C:\Users\user\OneDrive\Projects\AutoUpdate\NHS_DrugTariff_Scraper`
+- [ ] 输出目录存在: `C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\UK`
 - [ ] 日志目录已创建: `NHS_DrugTariff_Scraper/logs/`
 
 ### 数据检查
@@ -187,8 +187,8 @@
 
 ---
 
-**检查清单版本**: v1.0  
-**最后更新**: 2026-02-09  
+**检查清单版本**: v1.0
+**最后更新**: 2026-02-09
 **适用项目版本**: v1.0.0
 
 ## 🎉 全部完成！

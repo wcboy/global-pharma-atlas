@@ -45,10 +45,10 @@ filename = config.CSV_FILENAME_TEMPLATE.format(date=date_str)  # 生成文件名
 ### 位置
 ```
 项目目录：
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_Scraper\
+C:\Users\user\OneDrive\Projects\AutoUpdate\NHS_DrugTariff_Scraper\
 
 数据输出：
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\
+C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\UK\
 ```
 
 ### 文件清单（19个文件）
@@ -98,7 +98,7 @@ C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\
 pip install selenium
 
 # 切换目录
-cd "C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\NHS_DrugTariff_Scraper"
+cd "C:\Users\user\OneDrive\Projects\AutoUpdate\NHS_DrugTariff_Scraper"
 
 # 运行爬虫
 python scraper.py
@@ -122,7 +122,7 @@ python setup_scheduler.py
 
 ### 输出位置
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\UK\
+C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\UK\
 ```
 
 ### 文件格式
@@ -180,10 +180,10 @@ python scraper.py
 
 ---
 
-**项目完成度**: 100% ✅  
-**CSV文件名变更功能**: 已实现 ✅  
-**文档完整性**: 完整 ✅  
-**代码质量**: 生产就绪 ✅  
+**项目完成度**: 100% ✅
+**CSV文件名变更功能**: 已实现 ✅
+**文档完整性**: 完整 ✅
+**代码质量**: 生产就绪 ✅
 
-**最后更新**: 2026-02-09  
+**最后更新**: 2026-02-09
 **版本**: v1.0.1

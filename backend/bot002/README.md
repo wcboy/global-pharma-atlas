@@ -1,6 +1,6 @@
 # BOT002 — Medical Data Architect (MCP-only)
 
-毕业设计药品数据工程 Agent 的后端工具集。BOT002 以 MCP server 形式被 Claude Code 调用，负责从 BOT001 同步清洗后的原始数据、执行实体解析、价格标准化、DuckDB 仓库构建和只读查询。
+药品数据工程 Agent 的后端工具集。BOT002 以 MCP server 形式被 Claude Code 调用，负责从 BOT001 同步清洗后的原始数据、执行实体解析、价格标准化、DuckDB 仓库构建和只读查询。
 
 ## 快速开始
 

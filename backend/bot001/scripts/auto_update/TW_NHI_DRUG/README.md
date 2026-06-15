@@ -2,16 +2,16 @@
 
 ## 📋 任务概述
 
-**任务名称**: TW_NHI_DRUG  
-**功能**: 每日自动检查并下载台湾健保药品数据文件更新  
-**数据来源**: 台湾政府资料开放平台  
-**信息页面**: https://data.gov.tw/en/datasets/23715  
-**API 地址**: https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001  
-**文件名称**: A21030000I-E41001-001.csv  
-**文件说明**: 台湾全民健康保险药品数据（含药品代码、名称、价格等）  
-**文件大小**: 约 93 MB  
-**执行时间**: 每天早上 9:00  
-**更新检测**: 通过文件哈希值（MD5）判断  
+**任务名称**: TW_NHI_DRUG
+**功能**: 每日自动检查并下载台湾健保药品数据文件更新
+**数据来源**: 台湾政府资料开放平台
+**信息页面**: https://data.gov.tw/en/datasets/23715
+**API 地址**: https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001
+**文件名称**: A21030000I-E41001-001.csv
+**文件说明**: 台湾全民健康保险药品数据（含药品代码、名称、价格等）
+**文件大小**: 约 93 MB
+**执行时间**: 每天早上 9:00
+**更新检测**: 通过文件哈希值（MD5）判断
 **创建日期**: 2026-02-04
 
 ---
@@ -19,7 +19,7 @@
 ## 📁 文件结构
 
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\TW_NHI_DRUG\
+C:\Users\user\OneDrive\Projects\AutoUpdate\TW_NHI_DRUG\
 │
 ├── check_update.py          # 主检查脚本
 ├── run_check.bat            # 启动批处理
@@ -32,7 +32,7 @@ C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\TW_NHI_DRUG\
 
 **数据文件保存位置**:
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\TW\
+C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\TW\
 └── A21030000I-E41001-001.csv    # 台湾健保药品数据（约 93 MB）
 ```
 
@@ -104,12 +104,12 @@ schtasks /Run /TN "AutoUpdate_TW_NHI_DRUG"
 
 **日志文件位置**:
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\TW_NHI_DRUG\update_check.log
+C:\Users\user\OneDrive\Projects\AutoUpdate\TW_NHI_DRUG\update_check.log
 ```
 
 **查看最新日志**:
 ```powershell
-Get-Content "C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\TW_NHI_DRUG\update_check.log" -Tail 50
+Get-Content "C:\Users\user\OneDrive\Projects\AutoUpdate\TW_NHI_DRUG\update_check.log" -Tail 50
 ```
 
 **日志示例（无需更新）**:
@@ -148,7 +148,7 @@ API URL: https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-0
   - 文件哈希: 543e9fc95ce8a933...
 ⚠ 发现文件已更新（哈希值不同）！准备下载...
 正在保存文件...
-目标路径: C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\TW\A21030000I-E41001-001.csv
+目标路径: C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\TW\A21030000I-E41001-001.csv
 ✓ 文件保存成功: A21030000I-E41001-001.csv (93500.12 KB)
 ✓ 任务完成: 文件下载成功
 ```
@@ -434,11 +434,11 @@ DOWNLOAD_TIMEOUT = 120  # 改为更长的超时时间（秒），如 300
 
 如有问题或建议，请查看日志文件或联系管理员。
 
-**日志文件**: `C:\Users\28372\OneDrive - TianMiao\_Graduation Design\AutoUpdate\TW_NHI_DRUG\update_check.log`
+**日志文件**: `C:\Users\user\OneDrive\Projects\AutoUpdate\TW_NHI_DRUG\update_check.log`
 
 ---
 
-**创建日期**: 2026-02-04  
-**最后更新**: 2026-02-04  
-**维护者**: 用户 28372  
+**创建日期**: 2026-02-04
+**最后更新**: 2026-02-04
+**维护者**: maintainer
 **任务名称**: AutoUpdate_TW_NHI_DRUG

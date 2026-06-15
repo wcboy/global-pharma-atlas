@@ -34,7 +34,7 @@ BfArM_Festbetraege_AutoUpdate/
 
 下载的文件将保存到：
 ```
-C:\Users\28372\OneDrive - TianMiao\_Graduation Design\数据集\RAW_DATA\DE\
+C:\Users\user\OneDrive\Projects\数据集\RAW_DATA\DE\
 ├── 2024\
 │   ├── festbetraege-20240101.pdf
 │   ├── festbetraege-20240115.pdf
@@ -106,7 +106,7 @@ python festbetraege_updater.py update
   "task_name": "BfArM_Festbetraege_AutoUpdate",
   "description": "自动监控并下载德国 BfArM Festbeträge PDF 文件",
   "source_url": "https://www.bfarm.de/...",
-  "download_directory": "C:\\Users\\28372\\...",
+  "download_directory": "C:\\Users\\user\\...",
   "check_interval_hours": 24,
   "last_check_time": "2026-02-05T09:00:00",
   "downloaded_files": [...]
@@ -131,41 +131,41 @@ DOWNLOAD_DIR = Path(r"你的自定义路径")
 
 ## 🔍 功能特性
 
-✅ **自动检测更新**: 每日自动检查网站是否有新文件发布  
-✅ **增量下载**: 只下载新文件，避免重复下载  
-✅ **断点续传**: 支持网络中断后继续下载  
-✅ **日志记录**: 详细记录所有操作和错误信息  
-✅ **VPN 检测**: 自动检测网络连接状态  
-✅ **文件组织**: 按年份自动分类存储  
-✅ **任务调度**: 支持 Windows 任务计划程序  
+✅ **自动检测更新**: 每日自动检查网站是否有新文件发布
+✅ **增量下载**: 只下载新文件，避免重复下载
+✅ **断点续传**: 支持网络中断后继续下载
+✅ **日志记录**: 详细记录所有操作和错误信息
+✅ **VPN 检测**: 自动检测网络连接状态
+✅ **文件组织**: 按年份自动分类存储
+✅ **任务调度**: 支持 Windows 任务计划程序
 
 ## 🛠️ 故障排除
 
 ### 问题 1: 下载失败
 
-**原因**: VPN 未连接或网络不稳定  
-**解决**: 
+**原因**: VPN 未连接或网络不稳定
+**解决**:
 1. 确保 LetsVPN 已启动并连接
 2. 检查网络连接
 3. 查看 `update_log.txt` 了解详细错误
 
 ### 问题 2: Python 未找到
 
-**原因**: Python 未安装或未添加到 PATH  
-**解决**: 
+**原因**: Python 未安装或未添加到 PATH
+**解决**:
 1. 下载并安装 Python 3.7+
 2. 安装时勾选 "Add Python to PATH"
 
 ### 问题 3: 任务计划无法创建
 
-**原因**: 权限不足  
-**解决**: 
+**原因**: 权限不足
+**解决**:
 右键点击 `install_task_scheduler.bat`，选择"以管理员身份运行"
 
 ### 问题 4: 文件下载不完整
 
-**原因**: 网络中断  
-**解决**: 
+**原因**: 网络中断
+**解决**:
 删除不完整的文件，重新运行脚本
 
 ## 📊 数据统计
@@ -183,9 +183,9 @@ DOWNLOAD_DIR = Path(r"你的自定义路径")
 
 ## 📄 许可证
 
-本项目仅用于学术研究和毕业设计，请遵守数据来源网站的使用条款。
+本项目仅用于学术研究，请遵守数据来源网站的使用条款。
 
 ---
 
-**最后更新**: 2026-02-05  
+**最后更新**: 2026-02-05
 **版本**: 1.0.0
