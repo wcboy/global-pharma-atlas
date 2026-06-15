@@ -5,7 +5,6 @@
 | Date | 2026-05-10 |
 | Status | DONE — Phase 0/1/2/3 implemented and tested. Ablation runs deferred until the maintainer adds 2 more reference policies (current: 4/6). |
 | Owner | maintainer |
-| Companion | `docs/specs/2026-05-09-hyper-extract-vs-bot050-codex.md` (Codex 对比报告) |
 | Source repo | https://github.com/yifanfeng97/hyper-extract |
 | Target | `backend/bot050/backend/src/bot050/` |
 | Branch | `feature/bot050-hyperextract-borrow` |
@@ -528,7 +527,7 @@ Day 5
 
 | 时间 | Phase | 动作 | Commit / 证据 |
 |---|---|---|---|
-| 2026-05-09 | — | Codex 对比报告完成 | `docs/specs/2026-05-09-hyper-extract-vs-bot050-codex.md` |
+| 2026-05-09 | — | 抽取方案对比分析完成 | — |
 | 2026-05-10 | Spec | 写完 borrowing spec (DRAFT) | `7eec457` |
 | 2026-05-10 | 0 | 修 `_merge_extractions` 漏 issues bug，TDD red→green，3 ingestion 测试 passed | `a935701` |
 | 2026-05-10 | 1 | `split_text` heading-aware 升级，7 chunking 测试 passed | `fce4f95` |
