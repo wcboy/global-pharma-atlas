@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest an enhancement or new capability
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What are you trying to do, and what is currently missing or painful?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What would you like to see happen?
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Which module would this touch?
+      options:
+        - bot001 (scrapers + ETL)
+        - bot002 (entity resolution + warehouse)
+        - bot003 (query/viz core)
+        - bot050 (policy graph)
+        - bot100 (research agent)
+        - web (frontend)
+        - cross-cutting / not sure
+    validations:
+      required: false
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false

@@ -123,7 +123,6 @@ Right-click `install_task_scheduler.bat` and select "Run as administrator"
 
 For detailed documentation, see:
 - `README.md` - Complete user guide
-- `项目总结.md` - Technical summary (Chinese)
 
 ---
 

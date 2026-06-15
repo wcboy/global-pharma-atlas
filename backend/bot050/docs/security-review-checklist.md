@@ -74,7 +74,7 @@
 ## 产品边界与架构说明
 
 - [ ] 约束与接口：`BOT_MANIFEST.json`
-- [ ] 交接与设计（按需对照）：`docs/AGENT_HANDOFF.md`、`docs/superpowers/specs/2026-04-25-bot050-policy-graph-design.md`
+- [ ] 架构与设计（按需对照）：`backend/bot050/README.md`
 
 ---
 

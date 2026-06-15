@@ -1,0 +1,59 @@
+name: Bug report
+description: Report a defect in Global Pharma Atlas
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug! Please fill in the sections below so it can be reproduced.
+
+        ⚠️ **Security vulnerabilities must not be filed as public issues** — see
+        [SECURITY.md](https://github.com/wcboy/global-pharma-atlas/blob/main/SECURITY.md).
+  - type: dropdown
+    id: module
+    attributes:
+      label: Affected module
+      options:
+        - bot001 (scrapers + ETL)
+        - bot002 (entity resolution + warehouse)
+        - bot003 (query/viz core — MCP + Flask)
+        - bot050 (policy graph)
+        - bot100 (research agent)
+        - web (frontend)
+        - other / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, including the full error message or stack trace if any.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start the service with ...
+        2. Run / request ...
+        3. See error ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python/Node version, which service and how you launched it.
+      placeholder: |
+        - OS: macOS 14 / Ubuntu 22.04
+        - Python: 3.11  ·  Node: 20
+        - Service: bot050 FastAPI on :8050
+    validations:
+      required: false

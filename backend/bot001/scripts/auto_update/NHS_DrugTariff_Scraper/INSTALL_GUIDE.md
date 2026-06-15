@@ -169,8 +169,6 @@ CSV文件包含以下7个字段：
 查看其他文档：
 - **README.md** - 完整项目文档
 - **QUICKSTART.md** - 快速开始指南
-- **CHECKLIST.md** - 使用检查清单
-- **DELIVERY.md** - 项目交付文档
 
 ---
 
