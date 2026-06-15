@@ -10,7 +10,7 @@ without changing observable behaviour.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
@@ -22,9 +22,6 @@ from bot050.llm.schemas import (
     ExtractedEntity,
     ExtractionResult,
 )
-
-if TYPE_CHECKING:
-    pass
 
 
 class _RecordingProvider:

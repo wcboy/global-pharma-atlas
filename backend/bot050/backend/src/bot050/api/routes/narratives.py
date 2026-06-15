@@ -19,7 +19,6 @@ from bot050.services.narrative_service import NarrativeService
 if TYPE_CHECKING:
     import duckdb
 
-    from bot050.persistence.models import Narrative
 
 router = APIRouter(prefix="/api/narratives", tags=["narratives"])
 

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Annotated
+from typing import Annotated
 
 import duckdb
 from fastapi import APIRouter, Depends, status
@@ -14,9 +14,6 @@ from bot050.api.schemas.actor_types import ActorTypeCreate, ActorTypeRead
 from bot050.api.schemas.common import ListResponse
 from bot050.persistence.repositories.actor_types import ActorTypesRepo
 from bot050.persistence.repositories.base import NotFoundError as RepoNotFound
-
-if TYPE_CHECKING:
-    from bot050.persistence.models import ActorTypeRecord
 
 router = APIRouter(prefix="/api/actor-types", tags=["actor-types"])
 

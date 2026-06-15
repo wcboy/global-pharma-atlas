@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
-
 import httpx
 import pytest
 
@@ -13,7 +11,6 @@ from bot050.llm.retry import (
     with_transient_retry,
     with_transient_retry_async,
 )
-
 
 # ── synchronous variant ──────────────────────────────────────────────────────
 

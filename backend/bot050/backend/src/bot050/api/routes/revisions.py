@@ -31,7 +31,6 @@ from bot050.api.schemas.revisions import (
     CommitRestoreResponse,
     RevisionRead,
 )
-from bot050.persistence.models import Revision
 from bot050.persistence.repositories.commits import CommitsRepo
 from bot050.persistence.repositories.revisions import RevisionsRepo
 from bot050.services.restore_service import restore_to_commit

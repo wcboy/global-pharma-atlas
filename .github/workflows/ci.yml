@@ -44,6 +44,8 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -e ".[dev]"
+      - name: Install BOT001 deps (core + scrapers; duckdb/pandas/numpy from BOT003 above)
+        run: pip install chardet lxml PyMuPDF beautifulsoup4 pdfplumber requests urllib3 httpx scrapling rebrowser-playwright playwright selenium
       - name: Run BOT001 tests
         working-directory: backend/bot001
         env:
@@ -66,7 +68,7 @@ jobs:
           cache-dependency-path: backend/bot050/uv.lock
       - name: Install (editable + dev extras)
         run: pip install -e ".[dev]"
-      - run: ruff check src tests
+      - run: ruff check backend/src tests
       - name: Run BOT050 tests
         run: pytest tests/ -v --tb=short
 

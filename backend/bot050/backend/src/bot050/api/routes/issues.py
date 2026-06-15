@@ -12,9 +12,9 @@ from bot050.api.dependencies import get_conn
 from bot050.api.errors import NotFoundError
 from bot050.api.scene_guard import assert_scene_alive
 from bot050.api.schemas.common import ListResponse
-from bot050.api.schemas.issues import IssueCreate, IssueRead, IssueUpdate, SolutionRead
+from bot050.api.schemas.issues import IssueCreate, IssueRead, IssueUpdate
 from bot050.persistence.ids import new_id
-from bot050.persistence.models import Issue, Solution
+from bot050.persistence.models import Issue
 from bot050.persistence.repositories.base import NotFoundError as RepoNotFound
 from bot050.persistence.repositories.issues import IssuesRepo
 from bot050.persistence.repositories.solutions import SolutionsRepo
@@ -29,7 +29,6 @@ ConnDep = Annotated["duckdb.DuckDBPyConnection", Depends(get_conn)]
 
 from bot050.api.mappers import (  # noqa: E402
     issue_to_read as _to_read,
-    solution_to_read as _solution_to_read,
 )
 
 

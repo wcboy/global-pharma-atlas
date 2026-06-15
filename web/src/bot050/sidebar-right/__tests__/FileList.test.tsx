@@ -118,7 +118,10 @@ describe("FileList", () => {
         jsonResponse({ items: [attachment()], total: 1, total_bytes: 2048 }),
       )
       .mockResolvedValueOnce(
-        new Response(new Blob(["# policy"], { type: "text/markdown" }), { status: 200 }),
+        // String body (not a jsdom Blob): Response.blob() round-trips cleanly
+        // across Node versions; wrapping a jsdom Blob trips undici's .stream()
+        // on Node 20 (CI) while passing on newer local Node.
+        new Response("# policy", { status: 200, headers: { "content-type": "text/markdown" } }),
       );
     const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
     renderWith("sc_1");

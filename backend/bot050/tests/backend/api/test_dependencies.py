@@ -21,7 +21,7 @@ def test_get_conn_yields_per_request_cursor_and_closes_it() -> None:
             self.closed = False
             self.executed: list[str] = []
 
-        def execute(self, sql: str) -> "FakeCursor":
+        def execute(self, sql: str) -> FakeCursor:
             self.executed.append(sql)
             return self
 

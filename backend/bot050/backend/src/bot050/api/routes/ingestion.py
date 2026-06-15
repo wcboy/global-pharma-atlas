@@ -22,7 +22,6 @@ if TYPE_CHECKING:
 
     import duckdb
 
-    from bot050.persistence.models import IngestionJob
 
 router = APIRouter(prefix="/api/ingestion", tags=["ingestion"])
 

@@ -13,7 +13,7 @@ provider so we can verify orchestration without spinning HTTP.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import Any
 from unittest.mock import MagicMock
 
 import pytest
@@ -29,9 +29,6 @@ from bot050.llm.schemas import (
     ExtractedRelation,
     ExtractionResult,
 )
-
-if TYPE_CHECKING:
-    pass
 
 
 def _entity(label: str, actor_type: str = "government") -> ExtractedEntity:
